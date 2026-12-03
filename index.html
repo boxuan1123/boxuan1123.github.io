@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boxuan Zhang | Robot Perception</title>
+  <meta name="description"
+        content="Research projects by Boxuan Zhang in robot perception, computer vision and sensor fusion.">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px 48px;
+      background: #fff;
+      color: #203331;
+      font: 17px/1.65 "Segoe UI", Arial, sans-serif;
+    }
+
+    a { color: #176957; text-underline-offset: 3px; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid #d5dfdc;
+    }
+
+    nav a:first-child {
+      margin-right: auto;
+      color: #203331;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    header { padding: 48px 0 32px; }
+
+    h1 {
+      margin: 0;
+      font: 500 clamp(42px, 8vw, 68px)/1.1 Georgia, serif;
+      letter-spacing: -0.035em;
+    }
+
+    h2 { margin: 0 0 18px; font-size: 26px; }
+    h3 { margin: 0; font-size: 21px; line-height: 1.35; }
+    p { margin: 10px 0 0; }
+    .degrees { color: #50635f; }
+
+    article {
+      padding: 24px 0;
+      border-bottom: 1px solid #d5dfdc;
+    }
+
+    .thesis {
+      padding: 24px;
+      background: #eff6f3;
+      border: 0;
+      border-left: 4px solid #176957;
+    }
+
+    .role {
+      margin: 0 0 6px;
+      color: #176957;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    details { margin-top: 16px; }
+    summary { color: #176957; cursor: pointer; font-weight: 600; }
+    li + li { margin-top: 6px; }
+    footer { padding-top: 24px; }
+  </style>
+</head>
+
+<body>
+  <nav aria-label="Main navigation">
+    <a href="#about">Boxuan Zhang</a>
+    <a href="#projects">Projects</a>
+    <a href="https://github.com/boxuan1123">GitHub</a>
+  </nav>
+
+  <main>
+    <!-- 个人介绍：以后可以在这里修改研究兴趣。 -->
+    <header id="about">
+      <h1>Boxuan Zhang</h1>
+      <p class="degrees">
+        M.Sc. in Mechanical Engineering and M.Sc. in Computational Engineering
+        · TU Darmstadt
+      </p>
+      <p>
+        I’m interested in how robots perceive people and their surroundings.
+        My work spans human action recognition with depth cameras, image-based
+        sensing and radar mapping.
+      </p>
+    </header>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Selected projects</h2>
+
+      <!-- 项目一：硕士论文 -->
+      <article class="thesis">
+        <p class="role">Master’s thesis</p>
+        <h3>Recognizing human actions with a time-of-flight camera</h3>
+        <p>
+          How can a robot recognize a worker’s actions from depth measurements?
+          For my thesis on industrial human–robot collaboration, I designed and
+          calibrated the sensor setup and built a pipeline that turns a sequence
+          of human poses into an action label.
+        </p>
+
+        <details>
+          <summary>Method and evaluation</summary>
+          <ol>
+            <li>I grouped 3D points with DBSCAN and trained a YOLO-Pose model
+              to estimate human body keypoints.</li>
+            <li>I tracked the keypoints over time with a Kalman filter and
+              extracted motion features to classify actions.</li>
+            <li>I evaluated keypoint localization accuracy, action classification
+              performance and real-time capability.</li>
+          </ol>
+        </details>
+      </article>
+
+      <!-- 项目二：设计项目与 HiWi 经历 -->
+      <article>
+        <p class="role">Advanced design project and research assistantship</p>
+        <h3>Measuring displacement in a camera-based force–torque sensor</h3>
+        <p>
+          I trained and evaluated a convolutional neural network to estimate
+          displacement from images of a dot pattern. I later returned to the
+          project as a research assistant to refactor the code.
+        </p>
+      </article>
+
+      <!-- 项目三：Continental 实习 -->
+      <article>
+        <p class="role">Engineering internship · Continental Engineering Services</p>
+        <h3>Radar mapping and georeferencing</h3>
+        <p>
+          During a six-month internship, I worked with radar measurements,
+          inertial data and GNSS to place radar observations in a common
+          geographic reference frame.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#about">Back to top</a>
+  </footer>
+</body>
+</html>
