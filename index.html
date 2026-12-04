@@ -111,18 +111,6 @@
           calibrated the sensor setup and built a pipeline that turns a sequence
           of human poses into an action label.
         </p>
-
-        <details>
-          <summary>Method and evaluation</summary>
-          <ol>
-            <li>I grouped 3D points with DBSCAN and trained a YOLO-Pose model
-              to estimate human body keypoints.</li>
-            <li>I tracked the keypoints over time with a Kalman filter and
-              extracted motion features to classify actions.</li>
-            <li>I evaluated keypoint localization accuracy, action classification
-              performance and real-time capability.</li>
-          </ol>
-        </details>
       </article>
 
       <!-- 项目二：设计项目与 HiWi 经历 -->
