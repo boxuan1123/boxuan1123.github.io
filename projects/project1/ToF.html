@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Human Action Recognition | Boxuan Zhang</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: #203331;
+      font: 17px/1.65 "Segoe UI", Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 顶部导航 */
+    nav {
+      padding: 18px 0;
+      border-bottom: 1px solid #d5dfdc;
+    }
+
+    a {
+      color: #176957;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* 标题区域 */
+    .hero {
+      padding: 48px 0 32px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.25;
+      margin: 0 0 18px;
+      font-weight: 700;
+    }
+
+    .author {
+      font-size: 21px;
+      margin: 10px 0;
+    }
+
+    .institution {
+      color: #666;
+      font-size: 16px;
+      margin: 8px 0;
+    }
+
+    .project-type {
+      color: #176957;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    /* 链接按钮 */
+    .links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .project-button {
+      padding: 7px 20px;
+      border: 1px solid #176957;
+      border-radius: 4px;
+      color: #176957;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .project-button:hover {
+      background: #176957;
+      color: white;
+      text-decoration: none;
+    }
+
+    /* 页面内容区域 */
+    section {
+      padding: 38px 0;
+    }
+
+    h2 {
+      font-size: 28px;
+      text-align: center;
+      margin: 0 0 24px;
+    }
+
+    h3 {
+      font-size: 20px;
+      margin-top: 24px;
+    }
+
+    p {
+      margin: 12px 0;
+    }
+
+    .tinted {
+      background: #eff6f3;
+    }
+
+    /* 图片与视频 */
+    figure {
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 600px;
+      background: #000;
+      border-radius: 4px;
+    }
+
+    /* 双栏图片 */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    /* 页脚 */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid #d5dfdc;
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="container">
+    <a href="/#projects">← Back to Academic Portfolio</a>
+  </nav>
+
+  <!-- 标题、作者、机构 -->
+  <header class="hero container">
+
+    <p class="project-type">Master’s Thesis</p>
+
+    <h1>
+      Human Action Recognition Using a ToF Sensor
+      in Human-Robot Collaborative Applications
+    </h1>
+
+    <p class="author">
+      <a href="/">Boxuan Zhang</a>
+    </p>
+
+    <p class="institution">
+      Institute for Mechatronic Systems (IMS)<br>
+      TU Darmstadt, Germany
+    </p>
+
+    <div class="links">
+
+      <a class="project-button"
+         href="#demo">Demo</a>
+
+      <!-- 上传论文后取消注释并修改文件名
+      <a class="project-button"
+         href="thesis.pdf"
+         target="_blank"
+         rel="noopener">PDF</a>
+      -->
+
+      <!-- 上传代码后添加真实的仓库链接
+      <a class="project-button"
+         href="YOUR_GITHUB_REPOSITORY"
+         target="_blank"
+         rel="noopener">Code</a>
+      -->
+
+    </div>
+
+  </header>
+
+
+  <!-- 项目封面 -->
+  <div class="container">
+
+    <figure>
+      <img src="ToF_cover.png"
+           alt="Human action recognition project overview">
+
+      <figcaption>
+        Overview of ToF-based human action recognition
+        for industrial human–robot collaboration.
+      </figcaption>
+    </figure>
+
+  </div>
+
+
+  <!-- 摘要 -->
+  <section class="tinted">
+    <div class="container">
+
+      <h2>Abstract</h2>
+
+      <p>
+        This project investigates human action recognition
+        using a time-of-flight sensor in industrial
+        human–robot collaborative applications.
+        The developed system combines point cloud processing,
+        human pose estimation, temporal tracking, and
+        action classification to recognize human activities.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- 实验系统 -->
+  <section>
+    <div class="container">
+
+      <h2>Experimental Setup</h2>
+
+      <p>
+        A ToF sensor was mounted above the collaborative
+        robot workspace to capture depth information
+        during human–robot interaction.
+      </p>
+
+      <!-- 上传实验装置图片后取消注释
+      <figure>
+        <img src="setup.png" alt="Experimental setup">
+        <figcaption>
+          Experimental setup with a collaborative robot
+          and an overhead ToF sensor.
+        </figcaption>
+      </figure>
+      -->
+
+    </div>
+  </section>
+
+
+  <!-- 方法 -->
+  <section class="tinted">
+    <div class="container">
+
+      <h2>Methodology</h2>
+
+      <h3>Point Cloud Processing</h3>
+      <p>
+        DBSCAN-based clustering was applied to process
+        the acquired point cloud data.
+      </p>
+
+      <h3>Human Pose Estimation</h3>
+      <p>
+        A custom-trained YOLO-Pose model was used
+        to estimate human body keypoints.
+      </p>
+
+      <h3>Temporal Tracking</h3>
+      <p>
+        Kalman filtering was employed to track
+        human keypoints across consecutive frames.
+      </p>
+
+      <h3>Action Classification</h3>
+      <p>
+        Kinematic features extracted from the tracked
+        keypoints were used for action classification.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- 演示视频 -->
+  <section id="demo">
+    <div class="container">
+
+      <h2>Demonstration</h2>
+
+      <video controls playsinline preload="metadata">
+        <source src="demo.mp4" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
+
+    </div>
+  </section>
+
+
+  <!-- 实验结果 -->
+  <section class="tinted">
+    <div class="container">
+
+      <h2>Evaluation</h2>
+
+      <p>
+        The developed system was evaluated in terms of
+        keypoint localization accuracy, action classification
+        performance, and real-time capability.
+      </p>
+
+      <!-- 在这里添加真实实验数据、表格和结果图片 -->
+
+    </div>
+  </section>
+
+
+  <footer>
+    <a href="/#projects">← Back to Academic Portfolio</a>
+  </footer>
+
+</body>
+</html>
