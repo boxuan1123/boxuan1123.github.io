@@ -50,18 +50,6 @@
     p { margin: 10px 0 0; }
     .degrees { color: #50635f; }
 
-    article {
-      padding: 24px 0;
-      border-bottom: 1px solid #d5dfdc;
-    }
-
-    .thesis {
-      padding: 24px;
-      background: #eff6f3;
-      border: 0;
-      border-left: 4px solid #176957;
-      margin-bottom: 32px;
-    }
     details { margin-top: 16px; }
     summary { color: #176957; cursor: pointer; font-weight: 600; }
     li + li { margin-top: 6px; }
@@ -129,6 +117,92 @@
         justify-self: center;
       }
     }
+    
+    /* Projects */
+    article {
+      padding: 24px 0;
+      border-bottom: 1px solid #d5dfdc;
+    }
+
+    .thesis {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      align-items: center;
+      gap: 24px;
+    
+      padding: 24px;
+      background: #eff6f3;
+      border: 0;
+      border-left: 4px solid #176957;
+      margin-bottom: 32px;
+    }
+
+    .project-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    
+    .project-content .role {
+      margin: 0 0 6px;
+      color: #176957;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    
+    .project-content h3 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    
+    .project-content .institution {
+      margin: 6px 0 10px;
+      color: #777777;
+      font-size: 14px;
+      font-weight: 400;
+    }
+    
+    .project-description {
+      margin: 10px 0 0;
+      font-size: 17px;
+      line-height: 1.65;
+      font-weight: 400;
+    }
+    
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .project-button {
+      display: inline-block;
+      padding: 4px 18px;
+      border: 1px solid #176957;
+      border-radius: 4px;
+      color: #176957;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    
+    .project-button:hover,
+    .project-button:focus-visible {
+      background: #176957;
+      color: white;
+    }
+
+    /* Projects Mobile Phone */
+    @media (max-width: 640px) {
+      .thesis {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
   </style>
 </head>
 
@@ -187,39 +261,44 @@
     <section id="projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Selected Projects</h2>
 
-      <!-- 项目一：硕士论文 -->
+      <!-- Project 1：Master Thesis -->
       <article class="thesis">
-        <p class="role">Master’s thesis</p>
-        <h3>Recognizing human actions with a time-of-flight camera</h3>
-        <p>
-          How can a robot recognize a worker’s actions from depth measurements?
-          For my thesis on industrial human–robot collaboration, I designed and
-          calibrated the sensor setup and built a pipeline that turns a sequence
-          of human poses into an action label.
-        </p>
-      </article>
+        <img
+          class="project-image"
+          src="tof.png"
+          alt="ToF-based human action recognition"
+        >
 
-      <!-- 项目二：设计项目与 HiWi 经历 -->
-      <article class="thesis">
-        <p class="role">Advanced design project and research assistantship</p>
-        <h3>Measuring displacement in a camera-based force–torque sensor</h3>
-        <p>
-          I trained and evaluated a convolutional neural network to estimate
-          displacement from images of a dot pattern. I later returned to the
-          project as a research assistant to refactor the code.
-        </p>
-      </article>
+        <div class="project-content">
+          <p class="role">Master’s thesis</p>
+         
+          <h3> Recognizing human actions with a time-of-flight camera </h3>
+         
+          <p class="institution"> TU Darmstadt, Germany </p>
+         
+          <p class="project-description">
+            How can a robot recognize a worker’s actions from depth
+            measurements? For my thesis on industrial human–robot
+            collaboration, I designed and calibrated the sensor setup
+            and built a pipeline that turns a sequence of human poses
+            into an action label.
+          </p>
 
-      <!-- 项目三：Continental 实习 -->
-      <article class="thesis">
-        <p class="role">Engineering internship · Continental Engineering Services</p>
-        <h3>Radar mapping and georeferencing</h3>
-        <p>
-          During a six-month internship, I worked with radar measurements,
-          inertial data and GNSS to place radar observations in a common
-          geographic reference frame.
-        </p>
+          <div class="project-links">
+            <a class="project-button"
+               href="thesis.pdf"
+               target="_blank"
+               rel="noopener">PDF</a>
+            <a class="project-button"
+               href="thesis.mp4"
+               target="_blank"
+               rel="noopener">Video</a>
+          </div>
+
+        </div>
+      
       </article>
+      
     </section>
   </main>
 
