@@ -120,12 +120,9 @@
 
   <!-- Titel -->
   <header class="hero container">
-
     <h1>
-      Human Action Recognition Using a ToF Sensor
-      in Human-Robot Collaborative Applications
+      Human Action Recognition Using a ToF Sensor in Human-Robot Collaborative Applications
     </h1>
-
   </header>
 
 
@@ -200,7 +197,330 @@
   </section>
 
 
-  <!-- 方法 -->
+  <!-- Flowchart -->
+  <style>
+    .tof-diagram {
+      position: relative;
+    }
+  
+    .tof-diagram-scroll {
+      overflow-x: auto;
+    }
+  
+    .tof-diagram svg {
+      display: block;
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      font: 16px "Segoe UI", Arial, sans-serif;
+    }
+  
+    .tof-diagram .group {
+      fill: #eff6f3;
+      stroke: #92aaa3;
+      stroke-dasharray: 6 4;
+    }
+  
+    .tof-diagram .connector {
+      fill: none;
+      stroke: #176957;
+      stroke-width: 2;
+    }
+  
+    .tof-diagram .node {
+      cursor: help;
+      touch-action: manipulation;
+    }
+  
+    .tof-diagram .node rect {
+      fill: #fff;
+      stroke: #176957;
+      stroke-width: 1.5;
+    }
+  
+    .tof-diagram .node:hover rect,
+    .tof-diagram .node:focus-visible rect {
+      fill: #dceee7;
+      stroke-width: 3;
+    }
+  
+    .tof-diagram text {
+      fill: #203331;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+  
+    .tof-diagram .tooltip {
+      position: absolute;
+      z-index: 5;
+      width: min(320px, 100%);
+      padding: 14px;
+      background: #fff;
+      color: #203331;
+      border: 1px solid #92aaa3;
+      border-radius: 6px;
+      box-shadow: 0 6px 20px #20333126;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+  
+    .tof-diagram .tooltip p {
+      margin: 6px 0 0;
+    }
+  
+    .tof-diagram .tooltip img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: 10px;
+    }
+  </style>
+  
+  <section aria-labelledby="tof-framework-title">
+    <div class="container">
+      <h2 id="tof-framework-title">Conceptual Framework</h2>
+  
+      <div class="tof-diagram" id="tof-framework">
+        <div class="tof-diagram-scroll">
+          <svg viewBox="0 0 1040 385"
+               aria-label="Time-of-flight human action recognition pipeline">
+            <defs>
+              <marker id="tof-arrow" viewBox="0 0 10 10"
+                      refX="9" refY="5" markerWidth="7" markerHeight="7"
+                      orient="auto">
+                <path d="M0 0 L10 5 L0 10 Z" fill="#176957"/>
+              </marker>
+            </defs>
+  
+            <rect class="group" x="500" y="24"
+                  width="270" height="226" rx="8"/>
+            <text x="635" y="48">Spatial processing</text>
+  
+            <!-- 连线。上排向右，下排向左。 -->
+            <g class="connector">
+              <path d="M136 136 H165" marker-end="url(#tof-arrow)"/>
+  
+              <path d="M240 110 V90 H340" marker-end="url(#tof-arrow)"/>
+              <path d="M240 162 V182 H340" marker-end="url(#tof-arrow)"/>
+  
+              <path d="M456 90 H475 V182 H456"/>
+              <path d="M475 136 H520 V90 H540" marker-end="url(#tof-arrow)"/>
+              <path d="M520 136 V182 H540" marker-end="url(#tof-arrow)"/>
+  
+              <path d="M730 90 H750 V182 H730"/>
+              <path d="M750 136 H840" marker-end="url(#tof-arrow)"/>
+              <path d="M930 162 V329 H875" marker-end="url(#tof-arrow)"/>
+  
+              <path d="M680 329 H630" marker-end="url(#tof-arrow)"/>
+              <path d="M425 329 H370" marker-end="url(#tof-arrow)"/>
+              <path d="M165 329 H136" marker-end="url(#tof-arrow)"/>
+            </g>
+  
+            <g class="node" data-detail="sensor" tabindex="0"
+               role="button" aria-label="ToF sensor">
+              <rect x="16" y="110" width="120" height="52" rx="5"/>
+              <text x="76" y="136">ToF sensor</text>
+            </g>
+  
+            <g class="node" data-detail="sampling" tabindex="0"
+               role="button" aria-label="Data sampling">
+              <rect x="165" y="110" width="150" height="52" rx="5"/>
+              <text x="240" y="136">Data sampling</text>
+            </g>
+  
+            <g class="node" data-detail="ir" tabindex="0"
+               role="button" aria-label="IR data">
+              <rect x="340" y="70" width="116" height="40" rx="5"/>
+              <text x="398" y="90">IR data</text>
+            </g>
+  
+            <g class="node" data-detail="depth" tabindex="0"
+               role="button" aria-label="Depth data">
+              <rect x="340" y="162" width="116" height="40" rx="5"/>
+              <text x="398" y="182">Depth data</text>
+            </g>
+  
+            <g class="node" data-detail="skeleton" tabindex="0"
+               role="button" aria-label="Skeleton extraction">
+              <rect x="540" y="64" width="190" height="52" rx="5"/>
+              <text x="635" y="90">Skeleton extraction</text>
+            </g>
+  
+            <g class="node" data-detail="cloud" tabindex="0"
+               role="button" aria-label="Point cloud processing">
+              <rect x="540" y="156" width="190" height="52" rx="5"/>
+              <text x="635" y="182">Point cloud processing</text>
+            </g>
+  
+            <g class="node" data-detail="keypoints" tabindex="0"
+               role="button" aria-label="Keypoints in a single frame">
+              <rect x="840" y="110" width="180" height="52" rx="5"/>
+              <text x="930" y="127">Keypoints in</text>
+              <text x="930" y="146">a single frame</text>
+            </g>
+  
+            <g class="node" data-detail="temporal" tabindex="0"
+               role="button" aria-label="Temporal processing">
+              <rect x="680" y="303" width="195" height="52" rx="5"/>
+              <text x="777.5" y="329">Temporal processing</text>
+            </g>
+  
+            <g class="node" data-detail="features" tabindex="0"
+               role="button" aria-label="Kinematic features">
+              <rect x="425" y="303" width="205" height="52" rx="5"/>
+              <text x="527.5" y="329">Kinematic features</text>
+            </g>
+  
+            <g class="node" data-detail="classification" tabindex="0"
+               role="button" aria-label="Action classification">
+              <rect x="165" y="303" width="205" height="52" rx="5"/>
+              <text x="267.5" y="329">Action classification</text>
+            </g>
+  
+            <g class="node" data-detail="action" tabindex="0"
+               role="button" aria-label="Action class">
+              <rect x="16" y="303" width="120" height="52" rx="5"/>
+              <text x="76" y="329">Action class</text>
+            </g>
+          </svg>
+        </div>
+  
+        <div class="tooltip" id="tof-tooltip" role="tooltip" hidden>
+          <strong></strong>
+          <p></p>
+          <img alt="" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <script>
+    (() => {
+      const diagram = document.getElementById("tof-framework");
+      const tooltip = document.getElementById("tof-tooltip");
+      const title = tooltip.querySelector("strong");
+      const body = tooltip.querySelector("p");
+      const image = tooltip.querySelector("img");
+      let activeNode = null;
+  
+      // 在这里修改每个节点的说明，或给它加图片。
+      const details = {
+        sensor: {
+          text: "A single time-of-flight camera captures infrared intensity and depth data from the robot workspace."
+        },
+        sampling: {
+          text: "The camera provides an infrared image and a depth map for each sampled frame."
+        },
+        ir: {
+          text: "The infrared image records the intensity of the returned infrared signal."
+        },
+        depth: {
+          text: "The depth map records the distance from the sensor to observed surfaces."
+        },
+        skeleton: {
+          text: "A custom-trained YOLO-Pose model detects human body keypoints."
+        },
+        cloud: {
+          text: "The point cloud processing route uses DBSCAN to group 3D points for keypoint localization."
+          // 图片上传后，给上一行末尾加逗号，再取消下一行的注释。
+          // image: "point-cloud.png", alt: "Clustered ToF point cloud"
+        },
+        keypoints: {
+          text: "Both routes estimate human keypoint positions for individual frames."
+        },
+        temporal: {
+          text: "Kalman filtering reduces measurement noise and estimates velocities. It also predicts keypoint positions when measurements are missing."
+        },
+        features: {
+          text: "Tracked keypoint positions and velocities provide the kinematic features used for classification."
+        },
+        classification: {
+          text: "The classifier compares the kinematic features with predefined thresholds to distinguish the actions defined for this task."
+        },
+        action: {
+          text: "The output is the action class assigned by the classifier."
+        }
+      };
+  
+      function hide() {
+        if (activeNode) {
+          activeNode.removeAttribute("aria-describedby");
+        }
+        activeNode = null;
+        tooltip.hidden = true;
+      }
+  
+      function show(node) {
+        hide();
+        activeNode = node;
+        const detail = details[node.dataset.detail];
+  
+        title.textContent = node.getAttribute("aria-label");
+        body.textContent = detail.text;
+        image.hidden = true;
+        if (detail.image) {
+          image.alt = detail.alt;
+          image.src = detail.image;
+        } else {
+          image.removeAttribute("src");
+        }
+  
+        tooltip.hidden = false;
+        node.setAttribute("aria-describedby", tooltip.id);
+  
+        const area = diagram.getBoundingClientRect();
+        const bounds = node.getBoundingClientRect();
+        const centered = bounds.left - area.left
+          + (bounds.width - tooltip.offsetWidth) / 2;
+        const rightEdge = area.width - tooltip.offsetWidth;
+  
+        tooltip.style.left = `${Math.max(0, Math.min(centered, rightEdge))}px`;
+        tooltip.style.top = `${bounds.bottom - area.top + 8}px`;
+      }
+  
+      image.addEventListener("load", () => { image.hidden = false; });
+      image.addEventListener("error", () => { image.hidden = true; });
+  
+      diagram.querySelectorAll(".node").forEach(node => {
+        node.addEventListener("pointerenter", event => {
+          if (event.pointerType === "mouse") show(node);
+        });
+        node.addEventListener("pointerleave", event => {
+          if (event.pointerType === "mouse" && activeNode === node) hide();
+        });
+        node.addEventListener("focusin", () => {
+          if (node.matches(":focus-visible")) show(node);
+        });
+        node.addEventListener("focusout", () => {
+          if (activeNode === node) hide();
+        });
+        node.addEventListener("pointerup", event => {
+          if (event.pointerType === "mouse") return;
+          if (activeNode === node) hide();
+          else show(node);
+        });
+        node.addEventListener("keydown", event => {
+          if (event.key === "Escape") hide();
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            if (activeNode === node) hide();
+            else show(node);
+          }
+        });
+      });
+  
+      document.addEventListener("pointerdown", event => {
+        if (activeNode && !diagram.contains(event.target)) hide();
+      });
+  
+      diagram.querySelector(".tof-diagram-scroll")
+        .addEventListener("scroll", hide);
+      window.addEventListener("resize", hide);
+    })();
+  </script>
+
+  
   <section class="tinted">
     <div class="container">
 
