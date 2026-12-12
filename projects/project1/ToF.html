@@ -24,20 +24,6 @@
       padding: 0 24px;
     }
 
-    /* 顶部导航 */
-    nav {
-      padding: 18px 0;
-      border-bottom: 1px solid #d5dfdc;
-    }
-
-    a {
-      color: #176957;
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
 
     /* 标题区域 */
     .hero {
@@ -52,46 +38,6 @@
       font-weight: 700;
     }
 
-    .author {
-      font-size: 21px;
-      margin: 10px 0;
-    }
-
-    .institution {
-      color: #666;
-      font-size: 16px;
-      margin: 8px 0;
-    }
-
-    .project-type {
-      color: #176957;
-      font-weight: 600;
-      font-size: 15px;
-    }
-
-    /* 链接按钮 */
-    .links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    .project-button {
-      padding: 7px 20px;
-      border: 1px solid #176957;
-      border-radius: 4px;
-      color: #176957;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .project-button:hover {
-      background: #176957;
-      color: white;
-      text-decoration: none;
-    }
 
     /* 页面内容区域 */
     section {
@@ -174,54 +120,18 @@
 
 <body>
 
-  <nav class="container">
-    <a href="/#projects">← Back to Academic Portfolio</a>
-  </nav>
-
-  <!-- 标题、作者、机构 -->
+  <!-- Titel -->
   <header class="hero container">
-
-    <p class="project-type">Master’s Thesis</p>
 
     <h1>
       Human Action Recognition Using a ToF Sensor
       in Human-Robot Collaborative Applications
     </h1>
 
-    <p class="author">
-      <a href="/">Boxuan Zhang</a>
-    </p>
-
-    <p class="institution">
-      Institute for Mechatronic Systems (IMS)<br>
-      TU Darmstadt, Germany
-    </p>
-
-    <div class="links">
-
-      <a class="project-button"
-         href="#demo">Demo</a>
-
-      <!-- 上传论文后取消注释并修改文件名
-      <a class="project-button"
-         href="thesis.pdf"
-         target="_blank"
-         rel="noopener">PDF</a>
-      -->
-
-      <!-- 上传代码后添加真实的仓库链接
-      <a class="project-button"
-         href="YOUR_GITHUB_REPOSITORY"
-         target="_blank"
-         rel="noopener">Code</a>
-      -->
-
-    </div>
-
   </header>
 
 
-  <!-- 项目封面 -->
+  <!-- Abstract -->
   <div class="container">
 
     <figure>
@@ -347,11 +257,6 @@
 
     </div>
   </section>
-
-
-  <footer>
-    <a href="/#projects">← Back to Academic Portfolio</a>
-  </footer>
 
 </body>
 </html>
