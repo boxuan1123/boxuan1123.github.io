@@ -25,7 +25,7 @@
     }
 
 
-    /* 标题区域 */
+    /* title */
     .hero {
       padding: 48px 0 32px;
       text-align: center;
@@ -39,7 +39,7 @@
     }
 
 
-    /* 页面内容区域 */
+    /* content */
     section {
       padding: 38px 0;
     }
@@ -63,7 +63,7 @@
       background: #eff6f3;
     }
 
-    /* 图片与视频 */
+    /* picture and vedio */
     figure {
       margin: 20px 0;
       text-align: center;
@@ -91,20 +91,13 @@
       border-radius: 4px;
     }
 
-    /* 双栏图片 */
+    /* double image */
     .media-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
     }
 
-    /* 页脚 */
-    footer {
-      text-align: center;
-      padding: 32px 24px;
-      border-top: 1px solid #d5dfdc;
-      font-size: 14px;
-    }
 
     @media (max-width: 640px) {
       .media-grid {
@@ -118,6 +111,11 @@
   </style>
 </head>
 
+
+
+
+
+  
 <body>
 
   <!-- Titel -->
@@ -131,7 +129,7 @@
   </header>
 
 
-  <!-- Abstract -->
+  <!-- Cover Image -->
   <div class="container">
 
     <figure>
@@ -139,27 +137,37 @@
            alt="Human action recognition project overview">
 
       <figcaption>
-        Overview of ToF-based human action recognition
-        for industrial human–robot collaboration.
+
       </figcaption>
     </figure>
 
   </div>
 
 
-  <!-- 摘要 -->
+  <!-- Abstract -->
   <section class="tinted">
     <div class="container">
 
       <h2>Abstract</h2>
 
       <p>
-        This project investigates human action recognition
-        using a time-of-flight sensor in industrial
-        human–robot collaborative applications.
-        The developed system combines point cloud processing,
-        human pose estimation, temporal tracking, and
-        action classification to recognize human activities.
+        Human–robot collaboration (HRC) has the potential to improve flexibility and efficiency in industrial production. 
+        However, the cost and complexity of perception hardware can limit its adoption. This thesis investigates the 
+        feasibility of using a single low-cost time-of-flight (ToF) camera for human action recognition (HAR) in industrial 
+        HRC scenarios, given the camera’s limited spatial resolution, depth noise, and inherent measurement errors.
+      </p>
+      
+      <p>
+        A sensor setup was designed and calibrated, and an action recognition pipeline was developed to process the acquired 
+        depth data. The pipeline combines point cloud clustering, human pose estimation, and temporal keypoint tracking. It 
+        then extracts kinematic features from the tracked keypoints to classify human actions. 
+      </p>
+      
+      <p>
+        The system was evaluated in terms of keypoint localization accuracy, action classification performance, and real-time 
+        capability. Under the tested conditions, it achieved reasonable keypoint localization accuracy and high action 
+        classification accuracy, supporting the feasibility of using a single low-cost ToF camera for HAR in the studied 
+        HRC scenarios.
       </p>
 
     </div>
