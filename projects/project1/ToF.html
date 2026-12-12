@@ -422,13 +422,15 @@
         },
         
         skeleton: {
-          text: "A custom-trained YOLO-Pose model detects human body keypoints."
+          text: "A custom-trained YOLO-Pose model detects human body keypoints.",
+          image: "Yolo.png"
         },
+        
         cloud: {
-          text: "The point cloud processing route uses DBSCAN to group 3D points for keypoint localization."
-          // 图片上传后，给上一行末尾加逗号，再取消下一行的注释。
-          // image: "point-cloud.png", alt: "Clustered ToF point cloud"
+          text: "DBSCAN-based point cloud segmentation. Points identified as noise are shown in black and excluded from subsequent processing. The remaining clusters correspond to the human body (blue), the two hands (magenta and green), and the robot (red).",
+          image: "DBSCAN.png"
         },
+        
         keypoints: {
           text: "Both routes estimate human keypoint positions for individual frames."
         },
