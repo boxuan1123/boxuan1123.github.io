@@ -435,11 +435,13 @@
           text: "For each frame, point cloud and skeleton data are fused to estimate the 3D positions of three keypoints: the midpoint between the shoulders, the left hand, and the right hand.",
           image: "keypoints.png"
         },
-
         
         temporal: {
-          text: "Kalman filtering reduces measurement noise and estimates velocities. It also predicts keypoint positions when measurements are missing."
+          text: "Kalman filtering reduces measurement noise and estimates velocities. It also predicts keypoint positions when measurements are missing.",
+          image: "kf.png"
         },
+
+        
         features: {
           text: "Tracked keypoint positions and velocities provide the kinematic features used for classification."
         },
