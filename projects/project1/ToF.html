@@ -126,6 +126,8 @@
   </header>
 
 
+
+  
   <!-- Cover Image -->
   <div class="container">
 
@@ -141,6 +143,8 @@
   </div>
 
 
+  
+  
   <!-- Abstract -->
   <section class="tinted">
     <div class="container">
@@ -171,30 +175,7 @@
   </section>
 
 
-  <!-- 实验系统 -->
-  <section>
-    <div class="container">
-
-      <h2>Experimental Setup</h2>
-
-      <p>
-        A ToF sensor was mounted above the collaborative
-        robot workspace to capture depth information
-        during human–robot interaction.
-      </p>
-
-      <!-- 上传实验装置图片后取消注释
-      <figure>
-        <img src="setup.png" alt="Experimental setup">
-        <figcaption>
-          Experimental setup with a collaborative robot
-          and an overhead ToF sensor.
-        </figcaption>
-      </figure>
-      -->
-
-    </div>
-  </section>
+ 
 
 
   <!-- Flowchart -->
@@ -275,6 +256,16 @@
       height: auto;
       margin-top: 10px;
     }
+
+    .tof-diagram .node.node-text-only rect {
+      fill: transparent;
+      stroke: none;
+    }
+    .tof-diagram .node.node-text-only:hover text,
+    .tof-diagram .node.node-text-only:focus-visible text {
+      fill: #176957;
+      text-decoration: underline;
+    }
   </style>
   
   <section aria-labelledby="tof-framework-title">
@@ -297,7 +288,7 @@
                   width="270" height="226" rx="8"/>
             <text x="635" y="48">Spatial processing</text>
   
-            <!-- 连线。上排向右，下排向左。 -->
+            <!-- lines -->
             <g class="connector">
               <path d="M136 136 H165" marker-end="url(#tof-arrow)"/>
   
@@ -317,7 +308,7 @@
               <path d="M165 329 H136" marker-end="url(#tof-arrow)"/>
             </g>
   
-            <g class="node" data-detail="sensor" tabindex="0"
+            <g class="node node-text-only" data-detail="ir" tabindex="0"
                role="button" aria-label="ToF sensor">
               <rect x="16" y="110" width="120" height="52" rx="5"/>
               <text x="76" y="136">ToF sensor</text>
@@ -403,8 +394,6 @@
       const body = tooltip.querySelector("p");
       const image = tooltip.querySelector("img");
       let activeNode = null;
-  
-      // 在这里修改每个节点的说明，或给它加图片。
       const details = {
         sensor: {
           text: "A single time-of-flight camera captures infrared intensity and depth data from the robot workspace."
@@ -568,7 +557,31 @@
     </div>
   </section>
 
+ <!-- 实验系统 -->
+  <section>
+    <div class="container">
 
+      <h2>Experimental Setup</h2>
+
+      <p>
+        A ToF sensor was mounted above the collaborative
+        robot workspace to capture depth information
+        during human–robot interaction.
+      </p>
+
+      <!-- 上传实验装置图片后取消注释
+      <figure>
+        <img src="setup.png" alt="Experimental setup">
+        <figcaption>
+          Experimental setup with a collaborative robot
+          and an overhead ToF sensor.
+        </figcaption>
+      </figure>
+      -->
+
+    </div>
+  </section>
+  
   <!-- 实验结果 -->
   <section class="tinted">
     <div class="container">
