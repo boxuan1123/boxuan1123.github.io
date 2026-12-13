@@ -534,7 +534,7 @@
     })();
   </script>
 
-  
+  <!-- ToF Sensor Deployment and Calibration -->
   <section class="tinted">
     <div class="container">
 
@@ -542,16 +542,14 @@
 
       <h3>Deployment</h3>
       <p>
-        A single ToF sensor was mounted above the robot arm 
-        and tilted downward to reduce occlusion while keeping 
-        both the robot workspace and the workbench in view. 
-        The mounting position and tilt angle were optimized to maximize 
-        coverage, subject to the sensor’s measurement range and field of 
-        view, as well as the dimensions of the operator and the workbench.
+        A single ToF sensor was mounted above the robot arm and tilted downward to reduce occlusion while keeping 
+        both the robot workspace and the workbench in view. The mounting position and tilt angle were optimized to 
+        maximize coverage, subject to the sensor’s measurement range and field of view, as well as the dimensions 
+        of the operator and the workbench.
       </p>
       <div class="media-grid">
         <figure>
-          <img src="monitoring.png"
+          <img src="optimierung.png"
                alt="ToF sensor mounted above the collaborative robot"
                loading="lazy">
           <figcaption>
@@ -569,24 +567,35 @@
         </figure>
       </div>  
       
-      <h3>Human Pose Estimation</h3>
+      <h3>Calibration</h3>
       <p>
-        A custom-trained YOLO-Pose model was used
-        to estimate human body keypoints.
+        The infrared intensity channel was used to calibrate the ToF camera. Calibration estimated 
+        the intrinsic matrix, which defines the relationship between pixel coordinates and viewing 
+        rays in the camera coordinate system, and the extrinsic transformation, which maps 3D points 
+        from the camera coordinate system to the robot coordinate system. Each pixel’s depth measurement 
+        was then combined with the calibrated intrinsic and extrinsic parameters to recover the 
+        corresponding 3D point in the robot coordinate system.
       </p>
-
-      <h3>Temporal Tracking</h3>
-      <p>
-        Kalman filtering was employed to track
-        human keypoints across consecutive frames.
-      </p>
-
-      <h3>Action Classification</h3>
-      <p>
-        Kinematic features extracted from the tracked
-        keypoints were used for action classification.
-      </p>
-
+      <div class="media-grid">
+        <figure>
+          <img src="Cin.png"
+               alt="Intrinsic calibration"
+               loading="lazy">
+          <figcaption>
+            Intrinsic calibration.
+          </figcaption>
+        </figure>
+      
+        <figure>
+          <img src="Cex.png"
+               alt="Extrinsic calibration"
+               loading="lazy">
+          <figcaption>
+            Extrinsic calibration.
+          </figcaption>
+        </figure>
+      </div>  
+  
     </div>
   </section>
 
