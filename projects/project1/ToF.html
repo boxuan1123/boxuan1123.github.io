@@ -538,14 +538,37 @@
   <section class="tinted">
     <div class="container">
 
-      <h2>Methodology</h2>
+      <h2>ToF Sensor Deployment and Calibration</h2>
 
-      <h3>Point Cloud Processing</h3>
+      <h3>Deployment</h3>
       <p>
-        DBSCAN-based clustering was applied to process
-        the acquired point cloud data.
+        A single ToF sensor was mounted above the robot arm 
+        and tilted downward to reduce occlusion while keeping 
+        both the robot workspace and the workbench in view. 
+        The mounting position and tilt angle were optimized to maximize 
+        coverage, subject to the sensor’s measurement range and field of 
+        view, as well as the dimensions of the operator and the workbench.
       </p>
-
+      <div class="media-grid">
+        <figure>
+          <img src="monitoring.png"
+               alt="ToF sensor mounted above the collaborative robot"
+               loading="lazy">
+          <figcaption>
+            Geometric formulation of the sensor placement optimization problem.
+          </figcaption>
+        </figure>
+      
+        <figure>
+          <img src="monitoring.png"
+               alt="Diagram showing the sensor's field of view over the workspace and workbench"
+               loading="lazy">
+          <figcaption>
+            Monitoring area at the optimal sensor position and tilt angle.
+          </figcaption>
+        </figure>
+      </div>  
+      
       <h3>Human Pose Estimation</h3>
       <p>
         A custom-trained YOLO-Pose model was used
