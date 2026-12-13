@@ -609,24 +609,57 @@
       </p>
       <div class="media-grid">
         <figure>
-          <img src="optimierung.png"
-               alt="ToF sensor mounted above the collaborative robot"
+          <img src="EXP_fix_trajetory.png"
+               alt="Fixed trajectory"
                loading="lazy">
           <figcaption>
-            Geometric formulation of the sensor placement optimization problem.
+            Fixed trajectory.
           </figcaption>
         </figure>
       
         <figure>
-          <img src="monitoring.png"
-               alt="Diagram showing the sensor's field of view over the workspace and workbench"
+          <img src="fix_result.png"
+               alt="Experimental Results"
                loading="lazy">
           <figcaption>
-            Monitoring area at the optimal sensor position and tilt angle.
+            Experimental Results.
           </figcaption>
         </figure>
       </div>  
+      
+      
+      <h3>Keypoint Localization Accuracy During Free Movement</h3>
+      <p>
+        The localization accuracy of three keypoints—the midpoint between the shoulders, the left hand, and the
+        right hand—was evaluated during free movement. The ground-truth trajectories were derived from the smartphone 
+        pose estimates logged by PIX4Dcatch, a mobile 3D scanning app that uses the phone’s LiDAR sensor,
+        RGB camera, and inertial measurement unit (IMU). The logged positions were transformed into the robot coordinate 
+        system and synchronized with the corresponding ToF estimates.
+      </p>
+      <div class="media-grid">
+        <figure>
+          <img src="PIX4Dcatch.png"
+               alt="3D scanning app PIX4Dcatch"
+               loading="lazy">
+          <figcaption>
+            3D scanning app PIX4Dcatch.
+          </figcaption>
+        </figure>
+      
+        <figure>
+          <img src="free_result.png"
+               alt="Experimental Results"
+               loading="lazy">
+          <figcaption>
+            Experimental Results.
+          </figcaption>
+        </figure>
+      </div>
 
+
+
+
+      
     </div>
   </section>
 
