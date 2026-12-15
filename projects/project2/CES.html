@@ -1,1 +1,203 @@
-11
+<!-- CES FLOWCHART START -->
+<style>
+#ces-flow {color:#203331; font:16px/1.55 "Segoe UI",Arial,sans-serif; padding:40px 0; max-width:1100px; margin:auto}
+#ces-flow h2 {text-align:center; font:700 28px/1.25 "Segoe UI",Arial,sans-serif; margin:0 0 10px}
+#ces-flow .hint {text-align:center; font-size:15px; color:#526662; margin:0 12px 26px}
+#ces-flow .canvas {overflow-x:auto; padding:0 8px}
+#ces-flow svg {display:block; width:100%; min-width:900px; height:auto; font:17px "Segoe UI",Arial,sans-serif}
+#ces-flow .zones {font-size:15px; font-weight:600}
+#ces-flow .step {cursor:pointer; outline:none}
+#ces-flow .step rect {fill:transparent; stroke:none}
+#ces-flow .process rect {fill:white; stroke:#176957; stroke-width:1.7}
+#ces-flow .step text {fill:#203331; text-anchor:middle; dominant-baseline:central; pointer-events:none}
+#ces-flow .process text {font-weight:600}
+#ces-flow .step:is(:hover,:focus-visible,.active) rect {fill:#ddf0e9; stroke:#176957; stroke-width:2.6}
+#ces-flow .tip {position:fixed; z-index:9999; pointer-events:none; width:min(320px,calc(100vw - 24px)); box-sizing:border-box; background:white; border:1px solid #99afa9; border-radius:8px; padding:14px 16px; box-shadow:0 6px 20px #163c3026; font:15px/1.5 "Segoe UI",Arial,sans-serif}
+#ces-flow .tip strong {display:block; margin-bottom:5px; color:#176957}
+#ces-flow .tip img {display:block; width:100%; max-height:24vh; object-fit:contain; margin-top:10px}
+#ces-flow [hidden] {display:none!important}
+</style>
+<section id="ces-flow" aria-labelledby="ces-heading">
+  <h2 id="ces-heading">Conceptual Framework</h2>
+  <p class="hint">Hover over or tap any step to explore the radar SLAM pipeline.</p>
+  <div class="canvas">
+  <svg viewBox="0 0 1100 472" xmlns="http://www.w3.org/2000/svg" aria-label="Radar SLAM with georeferencing">
+    <defs>
+      <marker id="ces-arrow" markerWidth="7" markerHeight="7" refX="6.8" refY="3.5" orient="auto-start-reverse">
+        <path d="M0 0L7 3.5L0 7Z" fill="#176957"/>
+      </marker>
+    </defs>
+    <!-- Coordinate systems -->
+    <g class="zones">
+      <path d="M182 10H868V143H1075V448H880V226H182Z" fill="#eff6f3" stroke="#8baaa0" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <path d="M169 10H10V460H1090V10H888V135H486V235H169Z" fill="none" stroke="#b4855b" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="24" y="34" fill="#86582e">World coordinates</text>
+      <text x="24" y="56" fill="#86582e">Lat./Lon. or UTM</text>
+      <text x="202" y="35" fill="#176957">Image coordinates</text>
+    </g>
+    <!-- Connections -->
+    <g fill="none" stroke="#176957" stroke-width="2.1" stroke-linejoin="round">
+      <path d="M151 182H230" marker-end="url(#ces-arrow)"/>
+      <path d="M191 182V85H765V148" marker-end="url(#ces-arrow)"/>
+      <path d="M430 182H515" marker-end="url(#ces-arrow)"/>
+      <path d="M206 252H466V182"/>
+      <path d="M637 182H698" marker-end="url(#ces-arrow)"/>
+      <path d="M832 182H911" marker-end="url(#ces-arrow)"/>
+      <path d="M576 162V107H904" marker-end="url(#ces-arrow)"/>
+      <path d="M978 52V87" marker-end="url(#ces-arrow)" marker-start="url(#ces-arrow)"/>
+      <path d="M978 202V357" marker-end="url(#ces-arrow)"/>
+      <path d="M898 391H839" marker-end="url(#ces-arrow)"/>
+      <path d="M107 361H160" marker-end="url(#ces-arrow)"/>
+      <path d="M116 421H160" marker-end="url(#ces-arrow)"/>
+      <path d="M336 391H381" marker-end="url(#ces-arrow)"/>
+      <path d="M470 364V317" marker-end="url(#ces-arrow)"/>
+      <path d="M753 364V317" marker-end="url(#ces-arrow)"/>
+      <path d="M576 249V202" marker-end="url(#ces-arrow)"/>
+      <circle cx="191" cy="182" r="3" fill="#176957"/>
+      <circle cx="466" cy="182" r="3" fill="#176957"/>
+    </g>
+    <g class="step" data-detail="tiles" tabindex="0" role="button" aria-label="Radar tiles" aria-describedby="ces-tiles" transform="translate(90 182)">
+      <desc id="ces-tiles">Successive radar images provide the input for both motion estimation and map stitching.</desc>
+      <rect x="-61" y="-20" width="122" height="40" rx="6"/>
+      <text y="0">Radar tiles</text>
+    </g>
+    <g class="step process" data-detail="motion" tabindex="0" role="button" aria-label="Ego-motion estimation using computer vision" aria-describedby="ces-motion" transform="translate(330 182)">
+      <desc id="ces-motion">Changes between consecutive radar tiles are used to estimate how the vehicle moves relative to its surroundings.</desc>
+      <rect x="-100" y="-34" width="200" height="68" rx="6"/>
+      <text y="-11">Ego-motion estimation</text>
+      <text y="11">using computer vision</text>
+    </g>
+    <g class="step" data-detail="dynamics" tabindex="0" role="button" aria-label="Vehicle dynamics" aria-describedby="ces-dynamics" transform="translate(119 252)">
+      <desc id="ces-dynamics">Vehicle motion measurements complement the displacement estimated from radar images.</desc>
+      <rect x="-87" y="-20" width="174" height="40" rx="6"/>
+      <text y="0">Vehicle dynamics</text>
+    </g>
+    <g class="step" data-detail="ego" tabindex="0" role="button" aria-label="Ego-motion" aria-describedby="ces-ego" transform="translate(576 182)">
+      <desc id="ces-ego">The estimated change in vehicle pose is used to align radar tiles and update the vehicle location.</desc>
+      <rect x="-61" y="-20" width="122" height="40" rx="6"/>
+      <text y="0">Ego-motion</text>
+    </g>
+    <g class="step process" data-detail="stitch" tabindex="0" role="button" aria-label="Stitching" aria-describedby="ces-stitch" transform="translate(765 182)">
+      <desc id="ces-stitch">Successive radar tiles are aligned using the estimated ego-motion and combined into a single map.</desc>
+      <rect x="-67" y="-34" width="134" height="68" rx="6"/>
+      <text y="0">Stitching</text>
+    </g>
+    <g class="step" data-detail="map" tabindex="0" role="button" aria-label="Radar map" aria-describedby="ces-map" transform="translate(978 182)">
+      <desc id="ces-map">The stitched radar map provides a wider view of the road than a single radar tile.</desc>
+      <rect x="-67" y="-20" width="134" height="40" rx="6"/>
+      <text y="0">Radar map</text>
+    </g>
+    <g class="step" data-detail="location" tabindex="0" role="button" aria-label="Localization" aria-describedby="ces-location" transform="translate(978 107)">
+      <desc id="ces-location">The vehicle position is updated from the estimated motion and compared with the DGPS reference.</desc>
+      <rect x="-74" y="-20" width="148" height="40" rx="6"/>
+      <text y="0">Localization</text>
+    </g>
+    <g class="step" data-detail="dgps" tabindex="0" role="button" aria-label="DGPS" aria-describedby="ces-dgps" transform="translate(978 32)">
+      <desc id="ces-dgps">Differential GPS provides a reference trajectory for evaluating localization accuracy.</desc>
+      <rect x="-52" y="-20" width="104" height="40" rx="6"/>
+      <text y="0">DGPS</text>
+    </g>
+    <g class="step process" data-detail="detect" tabindex="0" role="button" aria-label="Road detection" aria-describedby="ces-detect" transform="translate(978 391)">
+      <desc id="ces-detect">Road features are detected in the stitched radar map for comparison with the HD map.</desc>
+      <rect x="-80" y="-34" width="160" height="68" rx="6"/>
+      <text y="0">Road detection</text>
+    </g>
+    <g class="step" data-detail="observed" tabindex="0" role="button" aria-label="Road features from radar" aria-describedby="ces-observed" transform="translate(753 391)">
+      <desc id="ces-observed">These features describe the road as observed by the radar system.</desc>
+      <rect x="-86" y="-27" width="172" height="54" rx="6"/>
+      <text y="-11">Road features</text>
+      <text y="11">from radar</text>
+    </g>
+    <g class="step" data-detail="gps" tabindex="0" role="button" aria-label="GPS" aria-describedby="ces-gps" transform="translate(71 361)">
+      <desc id="ces-gps">The GPS position identifies the relevant area of the HD map.</desc>
+      <rect x="-36" y="-20" width="72" height="40" rx="6"/>
+      <text y="0">GPS</text>
+    </g>
+    <g class="step" data-detail="hd" tabindex="0" role="button" aria-label="HD map" aria-describedby="ces-hd" transform="translate(71 421)">
+      <desc id="ces-hd">The high-definition map provides georeferenced road geometry.</desc>
+      <rect x="-45" y="-20" width="90" height="40" rx="6"/>
+      <text y="0">HD map</text>
+    </g>
+    <g class="step process" data-detail="extract" tabindex="0" role="button" aria-label="Road feature extraction" aria-describedby="ces-extract" transform="translate(248 391)">
+      <desc id="ces-extract">Road features are extracted from the HD map near the GPS position to form a geographic reference.</desc>
+      <rect x="-88" y="-34" width="176" height="68" rx="6"/>
+      <text y="-11">Road feature</text>
+      <text y="11">extraction</text>
+    </g>
+    <g class="step" data-detail="reference" tabindex="0" role="button" aria-label="Road features from the HD map" aria-describedby="ces-reference" transform="translate(470 391)">
+      <desc id="ces-reference">These map features provide the reference geometry against which radar observations are compared.</desc>
+      <rect x="-89" y="-27" width="178" height="54" rx="6"/>
+      <text y="-11">Road features</text>
+      <text y="11">from the HD map</text>
+    </g>
+    <g class="step process" data-detail="correct" tabindex="0" role="button" aria-label="Feature comparison and georeferencing correction" aria-describedby="ces-correct" transform="translate(610 283)">
+      <desc id="ces-correct">Road features detected in the radar map are compared with the HD map reference. The resulting correction feeds back into the motion estimate.</desc>
+      <rect x="-171" y="-34" width="342" height="68" rx="6"/>
+      <text y="-11">Feature comparison and</text>
+      <text y="11">georeferencing correction</text>
+    </g>
+  </svg>
+  </div>
+  <div class="tip" hidden aria-hidden="true"></div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('ces-flow');
+  const tip = root.querySelector('.tip');
+  // 可选配图。去掉下一行的 // 并改成实际文件名。路径相对于 CES 页面。
+  const images = {
+    // stitch: ['stitching.png', 'Radar tiles aligned into a map'],
+    // detect: ['road.png', 'Road features detected in the radar map'],
+  };
+  let current;
+  function hide() {
+    current?.classList.remove('active');
+    current = null;
+    tip.hidden = true;
+    tip.replaceChildren();
+  }
+  function position() {
+    if (!current) return;
+    const r = current.getBoundingClientRect();
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    const x = Math.max(12, Math.min(innerWidth-w-12, r.left+(r.width-w)/2));
+    const y = r.bottom+h+20 < innerHeight ? r.bottom+9 : r.top-h-9;
+    tip.style.left = x+'px';
+    tip.style.top = Math.max(8,y)+'px';
+  }
+  function show(node) {
+    hide();
+    current = node;
+    node.classList.add('active');
+    const title = document.createElement('strong');
+    title.textContent = node.getAttribute('aria-label');
+    tip.append(title, node.querySelector('desc').textContent);
+    const photo = images[node.dataset.detail];
+    if (photo) {
+      const img = new Image();
+      img.alt = photo[1];
+      img.onload = position;
+      img.onerror = () => { img.remove(); position(); };
+      img.src = photo[0];
+      tip.append(img);
+    }
+    tip.hidden = false;
+    position();
+  }
+  root.querySelectorAll('.step').forEach(node => {
+    node.onpointerenter = e => { if (e.pointerType === 'mouse') show(node); };
+    node.onpointerleave = e => { if (e.pointerType === 'mouse' && current === node) hide(); };
+    node.onfocus = () => { if (node.matches(':focus-visible')) show(node); };
+    node.onblur = () => { if (current === node) hide(); };
+    node.onclick = e => current === node && e.pointerType === 'touch' ? hide() : show(node);
+    node.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(node); }
+    };
+  });
+  document.addEventListener('pointerdown', e => { if (!root.contains(e.target) || !e.target.closest('.step')) hide(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  window.addEventListener('resize', hide);
+  window.addEventListener('scroll', () => { if (current) hide(); }, true);
+})();
+</script>
+<!-- CES FLOWCHART END -->
