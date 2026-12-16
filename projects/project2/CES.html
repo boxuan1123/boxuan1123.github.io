@@ -208,9 +208,9 @@
         <path d="M107 361H160" marker-end="url(#ces-arrow)"/>
         <path d="M116 421H160" marker-end="url(#ces-arrow)"/>
         <path d="M336 391H381" marker-end="url(#ces-arrow)"/>
-        <path d="M470 364V317" marker-end="url(#ces-arrow)"/>
-        <path d="M753 364V317" marker-end="url(#ces-arrow)"/>
-        <path d="M576 249V202" marker-end="url(#ces-arrow)"/>
+        <path d="M470 364V333" marker-end="url(#ces-arrow)"/>
+        <path d="M753 364V333" marker-end="url(#ces-arrow)"/>
+        <path d="M576 265V202" marker-end="url(#ces-arrow)"/>
         <circle cx="191" cy="182" r="3" fill="#176957"/>
         <circle cx="466" cy="182" r="3" fill="#176957"/>
       </g>
@@ -288,7 +288,7 @@
         <text y="-11">Road features</text>
         <text y="11">from the HD map</text>
       </g>
-      <g class="step process" data-detail="correct" tabindex="0" role="button" aria-label="Feature comparison and georeferencing correction" aria-describedby="ces-correct" transform="translate(610 283)">
+      <g class="step process" data-detail="correct" tabindex="0" role="button" aria-label="Feature comparison and georeferencing correction" aria-describedby="ces-correct" transform="translate(610 299)">
         <desc id="ces-correct">Road features detected in the radar map are compared with the HD map reference. The resulting correction feeds back into the motion estimate.</desc>
         <rect x="-171" y="-34" width="342" height="68" rx="6"/>
         <text y="-11">Feature comparison and</text>
@@ -373,10 +373,6 @@
 
       <h3>Deployment</h3>
       <p>
-        A single ToF sensor was mounted above the robot arm and tilted downward to reduce occlusion while keeping 
-        both the robot workspace and the workbench in view. The mounting position and tilt angle were optimized to 
-        maximize coverage, subject to the sensor’s measurement range and field of view, as well as the dimensions 
-        of the operator and the workbench.
       </p>
       <div class="media-grid">
         <figure>
@@ -397,35 +393,6 @@
           </figcaption>
         </figure>
       </div>  
-      
-      <h3>Calibration</h3>
-      <p>
-        The infrared intensity channel was used to calibrate the ToF camera. Calibration estimated 
-        the intrinsic matrix, which defines the relationship between pixel coordinates and viewing 
-        rays in the camera coordinate system, and the extrinsic transformation, which maps 3D points 
-        from the camera coordinate system to the robot coordinate system. Each pixel’s depth measurement 
-        was then combined with the calibrated intrinsic and extrinsic parameters to recover the 
-        corresponding 3D point in the robot coordinate system.
-      </p>
-      <div class="media-grid">
-        <figure>
-          <img src="Cin.png"
-               alt="Intrinsic calibration"
-               loading="lazy">
-          <figcaption>
-            Intrinsic calibration.
-          </figcaption>
-        </figure>
-      
-        <figure>
-          <img src="Cex.png"
-               alt="Extrinsic calibration"
-               loading="lazy">
-          <figcaption>
-            Extrinsic calibration.
-          </figcaption>
-        </figure>
-      </div>  
   
     </div>
   </section>
@@ -439,9 +406,6 @@
 
       <h3>Keypoint Localization Accuracy Along a Fixed Path</h3>
       <p>
-        To evaluate 3D keypoint localization accuracy, a human operator walked along a predefined 
-        path within the workspace. The operator paused briefly at each marker while the system 
-        estimated the 3D position of the midpoint between the shoulders.
       </p>
       <div class="media-grid">
         <figure>
@@ -462,63 +426,9 @@
           </figcaption>
         </figure>
       </div>  
-      
-      
-      <h3>Keypoint Localization Accuracy During Free Movement</h3>
-      <p>
-        The localization accuracy of three keypoints—the midpoint between the shoulders, the left hand, and the
-        right hand—was evaluated during free movement. The ground-truth trajectories were derived from the smartphone 
-        pose estimates logged by PIX4Dcatch, a mobile 3D scanning app that uses the phone’s LiDAR sensor,
-        RGB camera, and inertial measurement unit (IMU). The logged positions were transformed into the robot coordinate 
-        system and synchronized with the corresponding ToF estimates.
-      </p>
-      <div class="media-grid">
-        <figure>
-          <img src="PIX4Dcatch.png"
-               alt="3D scanning app PIX4Dcatch"
-               loading="lazy">
-          <figcaption>
-            3D scanning app PIX4Dcatch.
-          </figcaption>
-        </figure>
-      
-        <figure>
-          <img src="free_result.png"
-               alt="Experimental Results"
-               loading="lazy">
-          <figcaption>
-            Experimental Results.
-          </figcaption>
-        </figure>
-      </div>
 
-
-      <h3>Action Classification Evaluation</h3>
-      <p>
-        To evaluate the human action recognition (HAR) system, an operator performed a predefined set of actions 
-        in the workspace. A total of 966 frames were collected, and the predicted action label for each frame 
-        was compared with its manually annotated ground-truth label. 
-      </p>
-
-      <div style="max-width: 580px; margin: 24px auto;">
-        <figure>
-          <img src="Action-Classification.png"
-               alt="Confusion matrix of action classification evaluation"
-               loading="lazy">
-          <figcaption>
-            Confusion matrix of action classification evaluation.
-          </figcaption>
-        </figure>
-      </div>
-
-      
     </div>
   </section>
-
-
-
-  
-
 
 
 </body>
