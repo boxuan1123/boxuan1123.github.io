@@ -201,18 +201,18 @@
       </g>
       <!-- Connections -->
       <g fill="none" stroke="#176957" stroke-width="2.1" stroke-linejoin="round">
-        <path d="M151 182H230" marker-end="url(#ces-arrow)"/>
+        <path d="M125 182H230" marker-end="url(#ces-arrow)"/>
         <path d="M191 182V85H765V148" marker-end="url(#ces-arrow)"/>
         <path d="M430 182H515" marker-end="url(#ces-arrow)"/>
-        <path d="M206 252H466V182"/>
+        <path d="M115 252H466V182"/>
         <path d="M637 182H698" marker-end="url(#ces-arrow)"/>
         <path d="M832 182H911" marker-end="url(#ces-arrow)"/>
         <path d="M576 162V107H904" marker-end="url(#ces-arrow)"/>
         <path d="M978 52V87" marker-end="url(#ces-arrow)" marker-start="url(#ces-arrow)"/>
         <path d="M978 202V357" marker-end="url(#ces-arrow)"/>
         <path d="M898 391H839" marker-end="url(#ces-arrow)"/>
-        <path d="M107 361H160" marker-end="url(#ces-arrow)"/>
-        <path d="M116 421H160" marker-end="url(#ces-arrow)"/>
+        <path d="M80 361H160" marker-end="url(#ces-arrow)"/>
+        <path d="M110 421H160" marker-end="url(#ces-arrow)"/>
         <path d="M336 391H381" marker-end="url(#ces-arrow)"/>
         <path d="M470 364V333" marker-end="url(#ces-arrow)"/>
         <path d="M753 364V333" marker-end="url(#ces-arrow)"/>
@@ -222,7 +222,7 @@
       </g>
       <g class="step" data-detail="tiles" tabindex="0" role="button" aria-label="Radar tiles" aria-describedby="ces-tiles" transform="translate(90 182)">
         <desc id="ces-tiles">Successive radar images provide the input for both motion estimation and map stitching.</desc>
-        <rect x="-61" y="-20" width="122" height="40" rx="6"/>
+        <rect x="-63" y="-20" width="95" height="40" rx="6"/>
         <text x="-55" y="0">Radar tiles</text>
       </g>
       <g class="step process" data-detail="motion" tabindex="0" role="button" aria-label="Ego-motion estimation using computer vision" aria-describedby="ces-motion" transform="translate(330 182)">
@@ -233,7 +233,7 @@
       </g>
       <g class="step" data-detail="dynamics" tabindex="0" role="button" aria-label="Vehicle dynamics" aria-describedby="ces-dynamics" transform="translate(119 252)">
         <desc id="ces-dynamics">Vehicle motion measurements complement the displacement estimated from radar images.</desc>
-        <rect x="-87" y="-20" width="174" height="40" rx="6"/>
+        <rect x="-92" y="-20" width="85" height="40" rx="6"/>
         <text x="-84" y="0">IMU data</text>
       </g>
       <g class="step" data-detail="ego" tabindex="0" role="button" aria-label="Ego-motion" aria-describedby="ces-ego" transform="translate(576 182)">
@@ -257,7 +257,7 @@
         <text y="0">Localization</text>
       </g>
       <g class="step" data-detail="dgps" tabindex="0" role="button" aria-label="DGPS" aria-describedby="ces-dgps" transform="translate(978 32)">
-        <desc id="ces-dgps">Differential GPS provides a reference trajectory for evaluating localization accuracy.</desc>
+        <desc id="ces-dgps">As the ground truth, differential GPS (DGPS) provides a reference trajectory for evaluating localization accuracy.</desc>
         <rect x="-52" y="-20" width="104" height="40" rx="6"/>
         <text y="0">DGPS</text>
       </g>
@@ -274,12 +274,12 @@
       </g>
       <g class="step" data-detail="gps" tabindex="0" role="button" aria-label="GPS" aria-describedby="ces-gps" transform="translate(71 361)">
         <desc id="ces-gps">The GPS position identifies the relevant area of the HD map.</desc>
-        <rect x="-36" y="-20" width="72" height="40" rx="6"/>
+        <rect x="-44" y="-20" width="50" height="40" rx="6"/>
         <text x="-36" y="0">GPS</text>
       </g>
       <g class="step" data-detail="hd" tabindex="0" role="button" aria-label="HD map" aria-describedby="ces-hd" transform="translate(71 421)">
         <desc id="ces-hd">The high-definition map provides georeferenced road geometry.</desc>
-        <rect x="-45" y="-20" width="90" height="40" rx="6"/>
+        <rect x="-44" y="-20" width="80" height="40" rx="6"/>
         <text x="-36" y="0">HD map</text>
       </g>
       <g class="step process" data-detail="extract" tabindex="0" role="button" aria-label="Road feature extraction" aria-describedby="ces-extract" transform="translate(248 391)">
