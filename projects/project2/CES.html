@@ -173,6 +173,8 @@
     #ces-flow .tip {position:fixed; z-index:9999; pointer-events:none; width: min(500px, calc(100vw - 24px)); box-sizing:border-box; background:white; border:1px solid #99afa9; border-radius:8px; padding:14px 16px; box-shadow:0 6px 20px #163c3026; font:15px/1.5 "Segoe UI",Arial,sans-serif}
     #ces-flow .tip strong {display:block; margin-bottom:5px; color:#176957}
     #ces-flow .tip img {display: block; width: 100%; max-height: 50vh; object-fit: contain; margin-top: 10px;}
+    #ces-flow .tip[data-detail="ego"] {width: min(650px, calc(100vw - 24px));}
+    #ces-flow .tip[data-detail="ego"] img {max-height: 60vh;}
     #ces-flow [hidden] {display:none!important}
     #ces-flow .step[data-detail="dgps"] text {fill: #d32f2f; font-weight: 600}
     #ces-flow .step[data-detail="tiles"] text,
@@ -330,6 +332,7 @@
     function show(node) {
       hide();
       current = node;
+      tip.dataset.detail = node.dataset.detail;
       node.classList.add('active');
       const title = document.createElement('strong');
       title.textContent = node.getAttribute('aria-label');
