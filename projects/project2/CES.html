@@ -155,7 +155,7 @@
 
 
 
-  
+  <!-- Conceptual Framework -->
   <!-- CES FLOWCHART START -->
   <style>
     #ces-flow {color:#203331; font:16px/1.55 "Segoe UI",Arial,sans-serif; padding:40px 0; max-width:1100px; margin:auto}
@@ -370,13 +370,301 @@
 
   
 
-  <!-- ToF Sensor Deployment and Calibration -->
+  <!-- Ego-motion Estimation -->
   <section class="tinted">
     <div class="container">
 
-      <h2>ToF Sensor Deployment and Calibration</h2>
+      <h2>Ego-motion Estimation</h2>
 
-      <h3>Deployment</h3>
+      <h3>Conceptual Flowchart</h3>
+      
+      <!-- Ego-motion Estimation Flowchart -->
+        <style>
+          #ces-ego {position: relative; max-width: 680px; margin: 30px auto;}
+          #ces-ego .diagram-scroll {overflow-x: auto;}
+          #ces-ego svg {display: block; width: 100%; min-width: 450px; height: auto; font: 17px "Segoe UI", Arial, sans-serif;}
+          #ces-ego .connector {fill: none; stroke: #176957; stroke-width: 2; stroke-linejoin: round;}
+          #ces-ego .step {cursor: pointer; outline: none;}
+          #ces-ego .step rect {fill: #ffffff; stroke: #176957; stroke-width: 1.6;}
+          #ces-ego .step text {fill: #203331; text-anchor: middle; dominant-baseline: central; font-weight: 600; pointer-events: none;}
+          #ces-ego .text-only rect {fill: transparent; stroke: none;}
+          #ces-ego .text-only text {font-weight: 400;}
+          #ces-ego .step: hover rect,
+          #ces-ego .step:focus-visible rect {fill: #ddf0e9; stroke: #176957; stroke-width: 2.5;}
+          #ces-ego .tip {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            width: min(400px, calc(100vw - 24px));
+            box-sizing: border-box;
+            background: white;
+            border: 1px solid #99afa9;
+            border-radius: 8px;
+            padding: 14px 16px;
+            box-shadow: 0 6px 20px #163c3026;
+            color: #203331;
+            font: 15px/1.5 "Segoe UI", Arial, sans-serif;
+            text-align: left;
+          }
+          #ces-ego .tip strong {display: block; margin-bottom: 5px; color: #176957;}
+          #ces-ego .tip img {display: block; width: 100%; max-height: 45vh; object-fit: contain; margin-top: 10px;}
+          #ces-ego [hidden] {display: none !important;}
+        </style>
+        
+        <p style="text-align: center; font-size: 15px; color: #50635f;"> Hover over a label to see more details. </p>
+      
+            <div id="ces-ego">
+              <div class="diagram-scroll">
+                <svg viewBox="0 0 600 610" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Arrow definition -->
+                  <defs>
+                    <marker id="ego-arrow" markerWidth="7"  markerHeight="7"  refX="6.9"  refY="3.5"  orient="auto">
+                      <path d="M0 0 L7 3.5 L0 7 Z" fill="#176957"/>
+                    </marker>
+                  </defs>
+                  <!-- Connections -->
+                  <g class="connector">
+                    <!-- Radar tiles → Raw Data Preprocessing -->
+                    <path d="M145 37 H240" marker-end="url(#ego-arrow)"/>
+                    <!-- IMU data → Branch -->
+                    <path d="M145 320 H190"/>
+                    <!-- IMU data → Raw Data Preprocessing -->
+                    <path d="M190 320 V63 H240" marker-end="url(#ego-arrow)"/>
+                    <!-- IMU data → Keypoint Matching -->
+                    <path d="M190 320 H240" marker-end="url(#ego-arrow)"/>
+                    <!-- IMU data → IMU Correction -->
+                    <path d="M190 320 V500 H240"  marker-end="url(#ego-arrow)"/>
+                    <!-- Branch point -->
+                    <circle cx="190" cy="320" r="4" fill="#176957" stroke="none"/>
+                    <!-- Raw Data Preprocessing → Image Processing -->
+                    <path d="M390 78 V112"  marker-end="url(#ego-arrow)"/>
+                    <!-- Image Processing → Keypoint Detection -->
+                    <path d="M390 168 V202" marker-end="url(#ego-arrow)"/>
+                    <!-- Keypoint Detection → Keypoint Matching -->
+                    <path d="M390 258 V292"  marker-end="url(#ego-arrow)"/>
+                    <!-- Keypoint Matching → RANSAC -->
+                    <path d="M390 348 V382"  marker-end="url(#ego-arrow)"/>
+                    <!-- RANSAC → IMU Correction -->
+                    <path d="M390 438 V472"  marker-end="url(#ego-arrow)"/>
+                    <!-- IMU Correction → Ego-motion -->
+                    <path d="M390 528 V562"   marker-end="url(#ego-arrow)"/>
+                  </g>
+        
+                  <!-- Radar tiles -->
+                  <g class="step text-only" data-detail="tiles" tabindex="0" role="button" aria-label="Radar tiles" transform="translate(85 37)">
+                    <desc> Sequential radar tiles capture the surrounding environment as the vehicle moves. </desc>
+                    <rect x="-60" y="-20"  width="120" height="40" rx="6"/>
+                    <text y="0">Radar tiles</text>
+                  </g>
+                  <!-- IMU data -->
+                  <g class="step text-only" data-detail="imu" tabindex="0" role="button" aria-label="IMU data" transform="translate(85 320)">
+                    <desc>
+                      Inertial measurements provide additional motion information for raw data preprocessing, keypoint
+                      matching and ego-motion correction.
+                    </desc>
+                    <rect x="-60" y="-20" width="120" height="40" rx="6"/>
+                    <text y="0">IMU data</text>
+                  </g>
+                  <!-- Raw Data Preprocessing -->
+                  <g class="step" data-detail="raw" tabindex="0"  role="button"  aria-label="Raw Data Preprocessing" transform="translate(390 50)">
+                    <desc> Raw radar and IMU measurements are preprocessed to prepare the input data for ego-motion estimation. </desc>
+                    <rect x="-150" y="-28" width="300" height="56" rx="6"/>
+                    <text y="0">Raw Data Preprocessing</text>
+                  </g>
+                  <!-- Image Processing -->
+                  <g class="step" data-detail="image"  tabindex="0" role="button" aria-label="Image Processing" transform="translate(390 140)">
+                    <desc> Radar images are processed to enhance distinctive features and facilitate subsequent keypoint detection.
+                    </desc>
+                    <rect x="-150" y="-28" width="300" height="56" rx="6"/>
+                    <text y="0">Image Processing</text>
+                  </g>
+                  <!-- Keypoint Detection -->
+                  <g class="step" data-detail="detect"  tabindex="0"   role="button"  aria-label="Keypoint Detection" transform="translate(390 230)">
+                    <desc> Distinctive and repeatable keypoints are extracted from the processed radar images. </desc>
+                    <rect x="-150" y="-28" width="300" height="56" rx="6"/>
+                    <text y="0">Keypoint Detection</text>
+                  </g>
+                  <!-- Keypoint Matching -->
+                  <g class="step"  data-detail="match" tabindex="0"  role="button" aria-label="Keypoint Matching"  transform="translate(390 320)">
+                    <desc> Corresponding keypoints are identified across consecutive radar tiles with the aid of IMU measurements. </desc>
+                    <rect x="-150" y="-28"  width="300" height="56" rx="6"/>
+                    <text y="0">Keypoint Matching</text>
+                  </g>
+                  <!-- RANSAC -->
+                  <g class="step" data-detail="ransac"  tabindex="0" role="button" aria-label="RANSAC" transform="translate(390 410)">
+                    <desc> Random Sample Consensus (RANSAC) is used to reject incorrect keypoint correspondences and estimate the geometric 
+                      transformation between consecutive radar tiles.
+                    </desc>
+                    <rect x="-150" y="-28"  width="300" height="56" rx="6"/>
+                    <text y="0">RANSAC</text>
+                  </g>
+                  <!-- IMU Correction -->
+                  <g class="step" data-detail="correction"  tabindex="0" role="button" aria-label="IMU Correction" transform="translate(390 500)">
+                    <desc> IMU measurements are used to refine the radar-based ego-motion estimate. </desc>
+                    <rect x="-150" y="-28" width="300" height="56" rx="6"/>
+                    <text y="0">IMU Correction</text>
+                  </g>
+                  <!-- Ego-motion -->
+                  <g class="step text-only" data-detail="ego"  tabindex="0" role="button" aria-label="Ego-motion" transform="translate(390 582)">
+                    <desc> The estimated translation and rotation describe the relative motion of the vehicle between consecutive radar frames. </desc>
+                    <rect x="-75" y="-20"  width="150" height="40" rx="6"/>
+                    <text y="0">Ego-motion</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="tip" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive Tooltips   -->
+        <script>
+        (() => {
+          const root = document.getElementById('ces-ego');
+          const tip = root.querySelector('.tip');
+          const images = {
+            // tiles: ['tiles.png', 'Radar tiles'],
+            // imu: ['imu.png', 'IMU data'],
+            // raw: ['raw.png', 'Raw data preprocessing'],
+            // image: ['image.png', 'Image processing'],
+            // detect: ['detect.png', 'Keypoint detection'],
+            // match: ['match.png', 'Keypoint matching'],
+            // ransac: ['ransac.png', 'RANSAC'],
+            // correction: ['correction.png', 'IMU correction'],
+            // ego: ['ego.png', 'Ego-motion'],
+          };
+        
+          let current;
+          function hide() {
+            current = null;
+            tip.hidden = true;
+            tip.replaceChildren();
+          }
+        
+          function position() {
+            if (!current) return;
+            const r = current.getBoundingClientRect();
+            const w = tip.offsetWidth;
+            const h = tip.offsetHeight;
+            const x = Math.max(
+              12,
+              Math.min(
+                innerWidth - w - 12,
+                r.left + (r.width - w) / 2
+              )
+            );
+        
+            const y = r.bottom + h + 20 < innerHeight
+              ? r.bottom + 9
+              : r.top - h - 9;
+        
+            tip.style.left = x + 'px';
+            tip.style.top = Math.max(8, y) + 'px';
+        
+          }
+        
+          function show(node) {
+        
+            hide();
+        
+            current = node;
+            tip.dataset.detail = node.dataset.detail;
+        
+            const title = document.createElement('strong');
+        
+            title.textContent = node.getAttribute('aria-label');
+        
+            tip.append(
+              title,
+              node.querySelector('desc').textContent.trim()
+            );
+        
+            const photo = images[node.dataset.detail];
+        
+            if (photo) {
+        
+              const img = new Image();
+        
+              img.alt = photo[1];
+              img.onload = position;
+        
+              img.onerror = () => {
+                img.remove();
+                position();
+              };
+        
+              img.src = photo[0];
+        
+              tip.append(img);
+        
+            }
+        
+            tip.hidden = false;
+            position();
+        
+          }
+        
+          root.querySelectorAll('.step').forEach(node => {
+        
+            node.onpointerenter = e => {
+              if (e.pointerType === 'mouse') show(node);
+            };
+        
+            node.onpointerleave = e => {
+              if (e.pointerType === 'mouse' && current === node)
+                hide();
+            };
+        
+            node.onfocus = () => {
+              if (node.matches(':focus-visible')) show(node);
+            };
+        
+            node.onblur = () => {
+              if (current === node) hide();
+            };
+        
+            node.onclick = e => {
+              if (e.pointerType === 'touch' && current === node)
+                hide();
+              else
+                show(node);
+            };
+        
+            node.onkeydown = e => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                show(node);
+              }
+            };
+        
+          });
+        
+          document.addEventListener('pointerdown', e => {
+            if (!root.contains(e.target) || !e.target.closest('.step'))
+              hide();
+          });
+        
+          document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') hide();
+          });
+        
+          window.addEventListener('resize', hide);
+          window.addEventListener('scroll', hide, true);
+        
+        })();
+        </script>
+              
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       <p>
       </p>
       <div class="media-grid">
