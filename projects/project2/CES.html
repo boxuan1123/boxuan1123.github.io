@@ -389,7 +389,7 @@
           #ces-ego .step text {fill: #203331; text-anchor: middle; dominant-baseline: central; font-weight: 600; pointer-events: none;}
           #ces-ego .text-only rect {fill: transparent; stroke: none;}
           #ces-ego .text-only text {font-weight: 400;}
-          #ces-ego .step: hover rect,
+          #ces-ego .step:hover rect,
           #ces-ego .step:focus-visible rect {fill: #ddf0e9; stroke: #176957; stroke-width: 2.5;}
           #ces-ego .tip {
             position: fixed;
@@ -636,14 +636,13 @@
             };
         
           });
-        
-          document.addEventListener('pointerdown', e => {
-            if (!root.contains(e.target) || !e.target.closest('.step'))
-              hide();
+          
+          node.addEventListener('mouseenter', () => {
+            show(node);
           });
-        
-          document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') hide();
+          
+          node.addEventListener('mouseleave', () => {
+            if (current === node) hide();
           });
         
           window.addEventListener('resize', hide);
