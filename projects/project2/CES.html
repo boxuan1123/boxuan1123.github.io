@@ -170,9 +170,9 @@
     #ces-flow .step text {fill:#203331; text-anchor:middle; dominant-baseline:central; pointer-events:none}
     #ces-flow .process text {font-weight:600}
     #ces-flow .step:is(:hover,:focus-visible,.active) rect {fill:#ddf0e9; stroke:#176957; stroke-width:2.6}
-    #ces-flow .tip {position:fixed; z-index:9999; pointer-events:none; width:min(320px,calc(100vw - 24px)); box-sizing:border-box; background:white; border:1px solid #99afa9; border-radius:8px; padding:14px 16px; box-shadow:0 6px 20px #163c3026; font:15px/1.5 "Segoe UI",Arial,sans-serif}
+    #ces-flow .tip {position:fixed; z-index:9999; pointer-events:none; width: min(500px, calc(100vw - 24px)); box-sizing:border-box; background:white; border:1px solid #99afa9; border-radius:8px; padding:14px 16px; box-shadow:0 6px 20px #163c3026; font:15px/1.5 "Segoe UI",Arial,sans-serif}
     #ces-flow .tip strong {display:block; margin-bottom:5px; color:#176957}
-    #ces-flow .tip img {display:block; width:100%; max-height:24vh; object-fit:contain; margin-top:10px}
+    #ces-flow .tip img {display: block; width: 100%; max-height: 50vh; object-fit: contain; margin-top: 10px;}
     #ces-flow [hidden] {display:none!important}
     #ces-flow .step[data-detail="dgps"] text {fill: #d32f2f; font-weight: 600}
     #ces-flow .step[data-detail="tiles"] text,
@@ -309,7 +309,7 @@
     const root = document.getElementById('ces-flow');
     const tip = root.querySelector('.tip');
     const images = {
-      motion: ['Fig 2.2.2.PNG', 'Ego-motion estimation'],
+      ego: ['Fig 2.2.2.PNG', 'Ego-motion estimation'],
     };
     let current;
     function hide() {
