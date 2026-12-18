@@ -463,36 +463,28 @@
                   <!-- IMU data -->
                   <g class="step text-only" data-detail="imu" tabindex="0" role="button" aria-label="IMU data" transform="translate(85 320)">
                     <desc>
-                      Inertial measurements provide additional motion information for raw data preprocessing, keypoint
-                      matching and ego-motion correction.
+                      Inertial measurements provide additional motion information for raw data preprocessing, keypoint matching and ego-motion correction.
                     </desc>
                     <rect x="-60" y="-20" width="120" height="40" rx="6"/>
                     <text y="0">IMU data</text>
                   </g>
                   <!-- Raw Data Preprocessing -->
                   <g class="step" data-detail="raw" tabindex="0"  role="button"  aria-label="Raw Data Preprocessing" transform="translate(390 50)">
-                    <desc> Multiple raw radar tiles are pre-stitched using IMU-based motion estimates when the relative translation and rotation
-                           are below 5 m and 15°, respectively. This enhances spatial detail, improves feature consistency between consecutive
-                           pre-stitched tiles, and reduces computational time. As shown in the figure, red indicates radar-detected obstacles, 
-                           green represents free space, and black denotes unknown regions.
+                    <desc> Multiple raw radar tiles are pre-stitched using IMU-based motion estimates when the relative translation and rotation are below 5 m and 15°, respectively. This enhances spatial detail, improves feature consistency between consecutive pre-stitched tiles, and reduces computational time. As shown in the figure, red indicates radar-detected obstacles, green represents free space, and black denotes unknown regions.
                     </desc>
                     <rect x="-150" y="-28" width="300" height="56" rx="6"/>
                     <text y="0">Raw Data Preprocessing</text>
                   </g>
                   <!-- Image Processing -->
                   <g class="step" data-detail="image"  tabindex="0" role="button" aria-label="Image Processing" transform="translate(390 140)">
-                    <desc> To prepare the pre-stitched radar tiles for keypoint detection, free-space pixels (green) are reassigned to unknown regions
-                           (black). The resulting images are then converted to grayscale and subsequently binarized to isolate radar-detected obstacles.
+                    <desc> To prepare the pre-stitched radar tiles for keypoint detection, free-space pixels (green) are reassigned to unknown regions (black). The resulting images are then converted to grayscale and subsequently binarized to isolate radar-detected obstacles.
                     </desc>
                     <rect x="-150" y="-28" width="300" height="56" rx="6"/>
                     <text y="0">Image Processing</text>
                   </g>
                   <!-- Keypoint Detection -->
                   <g class="step" data-detail="detect"  tabindex="0"   role="button"  aria-label="Keypoint Detection" transform="translate(390 230)">
-                    <desc> Distinctive keypoints are extracted from the processed radar images. Several widely used feature detection and description
-                           algorithms were evaluated, including SIFT (Scale-Invariant Feature Transform), ORB (Oriented FAST and Rotated BRIEF),
-                           BRISK (Binary Robust Invariant Scalable Keypoints), and AKAZE (Accelerated KAZE). The evaluation considered keypoint
-                           detection performance, computational time, and storage requirements associated with descriptor dimensionality.</desc>
+                    <desc> Distinctive keypoints are extracted from the processed radar images. Several widely used feature detection and description algorithms were evaluated, including SIFT (Scale-Invariant Feature Transform), ORB (Oriented FAST and Rotated BRIEF), BRISK (Binary Robust Invariant Scalable Keypoints), and AKAZE (Accelerated KAZE). The evaluation considered keypoint detection performance, computational time, and storage requirements associated with descriptor dimensionality.</desc>
                     <rect x="-150" y="-28" width="300" height="56" rx="6"/>
                     <text y="0">Keypoint Detection</text>
                   </g>
