@@ -410,6 +410,8 @@
           #ces-ego .tip strong {display: block; margin-bottom: 5px; color: #176957;}
           #ces-ego .tip img {display: block; width: 100%; max-height: 45vh; object-fit: contain; margin-top: 10px;}
           #ces-ego [hidden] {display: none !important;}
+          #ces-ego .tip[data-detail="match"] { width: min(800px, calc(100vw - 24px)); }
+          #ces-ego .tip[data-detail="match"] img { max-height: 60vh; }
         </style>
         
         <p style="text-align: center; font-size: 15px; color: #50635f;"> Hover over a label to see more details. </p>
@@ -495,7 +497,19 @@
                   </g>
                   <!-- Keypoint Matching -->
                   <g class="step"  data-detail="match" tabindex="0"  role="button" aria-label="Keypoint Matching"  transform="translate(390 320)">
-                    <desc> Corresponding keypoints are identified across consecutive radar tiles with the aid of IMU measurements. </desc>
+                    <desc> Five conventional feature matching methods were evaluated across different keypoint detectors: Brute-Force (BF), BF with cross-checking, 
+                           BF with k-nearest neighbors (KNN), and FLANN (Fast Library for Approximate Nearest Neighbors) with either KD-tree or Locality-Sensitive
+                           Hashing (LSH).
+                          
+                           Matching performance was evaluated using the inlier ratio, with a distance threshold of 10 pixels, based on ground-truth
+                           transformations derived from DGPS data.
+
+                           Since all five methods exhibited unsatisfactory performance on the radar data, a custom feature matcher was developed. Given the relatively 
+                           small ego-motion between consecutive radar tiles, the search space was restricted to the vicinity of keypoint positions predicted using 
+                           IMU-based motion estimates. KNN matching was then performed within these local search regions.
+
+                           The search radius was further tuned to improve matching performance. The resulting keypoint correspondences are shown in the figure.
+                    </desc>
                     <rect x="-150" y="-28"  width="300" height="56" rx="6"/>
                     <text y="0">Keypoint Matching</text>
                   </g>
@@ -534,7 +548,7 @@
             raw: ['Fig 4.1.1.b.jpg', 'Raw data preprocessing'],
             image: ['imageprocessing.png', 'Image processing'],
             detect: ['keypoints.png', 'Keypoint detection'],
-            // match: ['match.png', 'Keypoint matching'],
+            match: ['Fig 3.2.64.jpg', 'Keypoint matching'],
             // ransac: ['ransac.png', 'RANSAC'],
             // correction: ['correction.png', 'IMU correction'],
             // ego: ['ego.png', 'Ego-motion'],
