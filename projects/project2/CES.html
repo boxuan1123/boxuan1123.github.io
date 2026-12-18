@@ -470,14 +470,16 @@
                   <g class="step" data-detail="raw" tabindex="0"  role="button"  aria-label="Raw Data Preprocessing" transform="translate(390 50)">
                     <desc> Multiple raw radar tiles are pre-stitched using IMU-based motion estimates when the relative translation and rotation
                            are below 5 m and 15°, respectively. This enhances spatial detail, improves feature consistency between consecutive
-                           pre-stitched tiles, and reduces computational time. 
+                           pre-stitched tiles, and reduces computational time. As shown in the figure, red indicates radar-detected obstacles, 
+                           green represents free space, and black denotes unknown regions.
                     </desc>
                     <rect x="-150" y="-28" width="300" height="56" rx="6"/>
                     <text y="0">Raw Data Preprocessing</text>
                   </g>
                   <!-- Image Processing -->
                   <g class="step" data-detail="image"  tabindex="0" role="button" aria-label="Image Processing" transform="translate(390 140)">
-                    <desc> Radar images are processed to enhance distinctive features and facilitate subsequent keypoint detection.
+                    <desc> To prepare the pre-stitched radar tiles for keypoint detection, free-space pixels (green) are reassigned to unknown regions
+                           (black). The resulting images are then converted to grayscale and subsequently binarized to isolate radar-detected obstacles.
                     </desc>
                     <rect x="-150" y="-28" width="300" height="56" rx="6"/>
                     <text y="0">Image Processing</text>
@@ -526,9 +528,8 @@
           const tip = root.querySelector('.tip');
           const images = {
             tiles: ['Fig 1.0.1.jpg', 'Radar tiles'],
-            // imu: ['imu.png', 'IMU data'],
             raw: ['Fig 4.1.1.b.jpg', 'Raw data preprocessing'],
-            // image: ['image.png', 'Image processing'],
+            image: ['imageprocessing.png', 'Image processing'],
             // detect: ['detect.png', 'Keypoint detection'],
             // match: ['match.png', 'Keypoint matching'],
             // ransac: ['ransac.png', 'RANSAC'],
