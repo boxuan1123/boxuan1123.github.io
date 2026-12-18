@@ -468,7 +468,10 @@
                   </g>
                   <!-- Raw Data Preprocessing -->
                   <g class="step" data-detail="raw" tabindex="0"  role="button"  aria-label="Raw Data Preprocessing" transform="translate(390 50)">
-                    <desc> Raw radar and IMU measurements are preprocessed to prepare the input data for ego-motion estimation. </desc>
+                    <desc> Multiple raw radar tiles are pre-stitched using IMU-based motion estimates when the relative translation and rotation
+                           are below 5 m and 15°, respectively. This enhances spatial detail, improves feature consistency between consecutive
+                           pre-stitched tiles, and reduces computational time. 
+                    </desc>
                     <rect x="-150" y="-28" width="300" height="56" rx="6"/>
                     <text y="0">Raw Data Preprocessing</text>
                   </g>
@@ -524,7 +527,7 @@
           const images = {
             tiles: ['Fig 1.0.1.jpg', 'Radar tiles'],
             // imu: ['imu.png', 'IMU data'],
-            // raw: ['raw.png', 'Raw data preprocessing'],
+            raw: ['Fig 4.1.1.b.jpg', 'Raw data preprocessing'],
             // image: ['image.png', 'Image processing'],
             // detect: ['detect.png', 'Keypoint detection'],
             // match: ['match.png', 'Keypoint matching'],
