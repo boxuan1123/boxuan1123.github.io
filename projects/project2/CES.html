@@ -722,19 +722,35 @@
       <h2>Stitching</h2>
 
       <p>
-        To evaluate the performance of the proposed ego-motion estimation pipeline, vehicle trajectories from a single
-        driving sequence were visualized and compared. The blue trajectory represents the result obtained using the
-        proposed pipeline, while the green and black trajectories were derived from IMU data alone and a combination of IMU
-        and GPS data, respectively. The red trajectory, obtained from differential GPS (DGPS) measurements, serves as the
-        ground truth.
+        Radar tiles are spatially aligned using the estimated ego-motion and subsequently fused using Dempster–Shafer Theory (DST). 
+        For each overlapping grid cell, evidence of occupied, free, and unknown space is combined to update the occupancy map. 
+        This approach explicitly accounts for measurement uncertainty and reinforces consistent observations across consecutive radar tiles.
       </p>
       <p>
-        In addition, the localization and course deviations of all three methods were evaluated against the DGPS ground truth. 
-        The results indicate that the proposed pipeline substantially reduces cumulative errors compared with the IMU-only approach, 
-        while exhibiting smaller random fluctuations and smoother estimates than the IMU+GPS approach.
+        The figures below compare the DST-based radar map stitching results obtained using transformation matrices derived from different ego-motion estimation methods.
       </p>
       
       <div class="media-grid">
+        <figure>
+          <img src="EXP_fix_trajetory.png"
+               alt="Fixed trajectory"
+               loading="lazy">
+          <figcaption>
+            Fixed trajectory.
+          </figcaption>
+        </figure>
+      
+        <figure>
+          <img src="fix_result.png"
+               alt="Experimental Results"
+               loading="lazy">
+          <figcaption>
+            Experimental Results.
+          </figcaption>
+        </figure>
+      
+      </div> 
+            <div class="media-grid">
         <figure>
           <img src="EXP_fix_trajetory.png"
                alt="Fixed trajectory"
