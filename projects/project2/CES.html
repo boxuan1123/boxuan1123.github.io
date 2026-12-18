@@ -236,8 +236,8 @@
         <rect x="-92" y="-20" width="85" height="40" rx="6"/>
         <text x="-84" y="0">IMU data</text>
       </g>
-      <g class="step" data-detail="ego" tabindex="0" role="button" aria-label="Ego-motion" aria-describedby="ces-ego" transform="translate(576 182)">
-        <desc id="ces-ego">The estimated change in vehicle pose is used to align radar tiles and update the vehicle location.</desc>
+      <g class="step" data-detail="ego" tabindex="0" role="button" aria-label="Ego-motion" aria-describedby="ces-ego-desc" transform="translate(576 182)">
+        <desc id="ces-ego-desc">The estimated change in vehicle pose is used to align radar tiles and update the vehicle location.</desc>
         <rect x="-61" y="-20" width="122" height="40" rx="6"/>
         <text y="0">Ego-motion</text>
       </g>
@@ -636,14 +636,6 @@
               }
             };
         
-          });
-          
-          node.addEventListener('mouseenter', () => {
-            show(node);
-          });
-          
-          node.addEventListener('mouseleave', () => {
-            if (current === node) hide();
           });
         
           window.addEventListener('resize', hide);
