@@ -503,15 +503,14 @@
                   </g>
                   <!-- RANSAC -->
                   <g class="step" data-detail="ransac"  tabindex="0" role="button" aria-label="RANSAC" transform="translate(390 410)">
-                    <desc> Random Sample Consensus (RANSAC) is used to reject incorrect keypoint correspondences and estimate the geometric 
-                      transformation between consecutive radar tiles.
+                    <desc> To estimate ego-motion from matched keypoint pairs, a Random Sample Consensus (RANSAC) algorithm was implemented. At each iteration, three matched keypoint pairs are randomly selected to compute an affine transformation between two consecutive radar tiles. The transformation is then evaluated based on the inlier ratio across all matched keypoint pairs. After multiple iterations, the affine transformation with the highest inlier ratio is selected to estimate ego-motion.
                     </desc>
                     <rect x="-150" y="-28"  width="300" height="56" rx="6"/>
                     <text y="0">RANSAC</text>
                   </g>
                   <!-- IMU Correction -->
                   <g class="step" data-detail="correction"  tabindex="0" role="button" aria-label="IMU Correction" transform="translate(390 500)">
-                    <desc> IMU measurements are used to refine the radar-based ego-motion estimate. </desc>
+                    <desc> A threshold-based decision mechanism was implemented to correct unreliable ego-motion estimates obtained through the aforementioned computer vision pipeline. The estimated translation and rotation are compared with those derived from IMU data. If either discrepancy exceeds its predefined threshold, the system switches to IMU-based estimation, deriving ego-motion directly from the IMU data. </desc>
                     <rect x="-150" y="-28" width="300" height="56" rx="6"/>
                     <text y="0">IMU Correction</text>
                   </g>
@@ -537,9 +536,8 @@
             image: ['imageprocessing.png', 'Image processing'],
             detect: ['keypoints.png', 'Keypoint detection'],
             match: ['Fig 3.2.64.jpg', 'Keypoint matching'],
-            // ransac: ['ransac.png', 'RANSAC'],
-            // correction: ['correction.png', 'IMU correction'],
-            // ego: ['ego.png', 'Ego-motion'],
+            ransac: ['RANSAC.png', 'RANSAC'],
+            ego: ['Fig 2.2.2.PNG', 'Ego-motion'],
           };
         
           let current;
