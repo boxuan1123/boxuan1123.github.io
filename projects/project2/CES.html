@@ -714,13 +714,17 @@
   </section>
 
 
+
+
+
+
+  
+
   <!-- Road Detection -->
   <section class="tinted">
     <div class="container">
 
       <h2>Road Detection</h2>
-      
-      
       
       <!-- Road Detection Flowchart -->
       <style>
@@ -900,6 +904,70 @@
   </section>
 
 
+
+
+
+
+
+
+    
+ <!-- Stitching -->
+  <section>
+    <div class="container">
+
+      <h2>Stitching</h2>
+
+      <p>
+        Radar tiles are spatially aligned using the estimated ego-motion and subsequently fused using Dempster–Shafer Theory (DST). 
+        For each overlapping grid cell, evidence of occupied, free, and unknown space is combined to update the occupancy map. 
+        This approach explicitly accounts for measurement uncertainty and reinforces consistent observations across consecutive radar tiles.
+      </p>
+      <p>
+        The figures below compare the DST-based radar map stitching results obtained using transformation matrices derived from different ego-motion estimation methods.
+      </p>
+      
+      <div class="media-grid">
+        <figure>
+          <img src="Fig 5.3.2.jpg"
+               alt=" DST-based stitching with transformation matrices derived from DGPS (ground truth)"
+               loading="lazy">
+          <figcaption>
+            DST-based stitching with transformation matrices derived from DGPS (ground truth).
+          </figcaption>
+        </figure>
+      
+        <figure>
+          <img src="Fig 5.3.12.png"
+               alt="DST-based stitching with transformation matrices derived from proposed ego-motion estimation pipeline"
+               loading="lazy">
+          <figcaption>
+            DST-based stitching with transformation matrices derived from proposed ego-motion estimation pipeline.
+          </figcaption>
+        </figure>
+      
+      </div> 
+            <div class="media-grid">
+        <figure>
+          <img src="Fig 5.3.5.jpg"
+               alt="DST-based stitching with transformation matrices derived from IMU"
+               loading="lazy">
+          <figcaption>
+            DST-based stitching with transformation matrices derived from IMU.
+          </figcaption>
+        </figure>
+      
+        <figure>
+          <img src="Fig 5.3.8.jpg"
+               alt="DST-based stitching with transformation matrices derived from IMU + GPS"
+               loading="lazy">
+          <figcaption>
+            DST-based stitching with transformation matrices derived from IMU + GPS.
+          </figcaption>
+        </figure>
+      </div>  
+      
+    </div>
+  </section>
 
 </body>
 </html>
