@@ -776,8 +776,693 @@
         </figure>
       </div>  
 
-    </div>
-  </section>
+
+
+
+
+
+  
+  <!-- Road Detection -->
+      <!-- Road Centerline Extraction -->
+      <style>
+        #rc3 { background: #eff6f3; color: #203638; padding: 40px 16px; font: 16px/1.5 "Segoe UI", Arial, sans-serif; }
+        #rc3 .rc3-wrap { max-width: 950px; margin: auto; }
+        #rc3 h2 { text-align: center; font-size: 27px; margin: 0 0 30px; }
+        #rc3 h3 { font-size: 20px; margin: 0; text-align: left;}
+        #rc3 p { text-align: center; color: #506461; font-size: 14px; margin: 22px 0; }
+        #rc3 .rc3-scroll { overflow-x: auto; }
+        #rc3 svg {display: block; width: 100%; min-width: 800px; max-width: 920px; margin: auto; height: auto; }
+        #rc3 [data-rc] { cursor: pointer; }
+        #rc3 [data-rc]:hover rect,
+        #rc3 [data-rc]:focus-visible rect,
+        #rc3 [data-rc][aria-expanded="true"] rect { fill: #dbefe8; stroke: #176957; stroke-width: 2.4; }
+        #rc3 .rc-process rect { fill: white; stroke: #176957; stroke-width: 1.6;}
+        #rc3 .rc-process text { font-weight: 600; text-anchor: middle;}
+        #rc3 .rc-text rect { fill: transparent; stroke: none; }
+        #rc3 .rc-text text { text-anchor: middle; }
+        #rc3 .rc-connector { fill: none; stroke: #176957; stroke-width: 2; stroke-linejoin: round;}
+        /* Popup window */
+        #rc3tip { position: fixed; z-index: 2147483600; background: white; box-sizing: border-box; width: min(410px, calc(100vw - 24px));
+                  padding: 15px; border-radius: 8px; border: 1px solid #9db4ad; box-shadow: 0 6px 20px #163a3020; color: #203638; font: 15px/1.5 "Segoe UI", Arial, sans-serif;
+                  max-height: calc(100dvh - 24px); overflow: auto; pointer-events: none }
+        #rc3tip strong { display: block; color: #176957; margin-bottom: 6px;}
+        #rc3tip img { display: block; width: 100%; height: auto; max-height: 42dvh; object-fit: contain; margin: 10px auto 0;}
+        #rc3tip[hidden],
+        #rc3tip img[hidden] { display: none;}
+      </style>
+
+
+      <section id="rc3" lang="en">
+        <div class="rc3-wrap">
+          
+          <h2>Road Detection</h2>
+          
+          <p style="text-align: center; font-size: 15px; color: #50635f;"> Hover over a label to see more details. </p>
+      
+          <div class="rc3-scroll">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 794" width="920" height="794" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#203638">
+              
+              <!-- Arrow definition -->
+              <defs>
+                <marker id="rc3arr" viewBox="0 0 10 10" refX="10" refY="5" orient="auto"  markerWidth="7" markerHeight="7">
+                  <path d="M0 0L10 5 0 10Z" fill="#176957"/>
+                </marker>
+              </defs>
+      
+              <!-- Background -->
+              <rect width="920" height="794" fill="#eff6f3"/>
+      
+              <!-- Skeleton-based comparison background -->
+              <rect x="598" y="265" width="300" height="449" rx="8" fill="#e6f0ed" stroke="#88a99e" stroke-dasharray="6 5"/>
+              
+              <!-- Pipeline titles -->
+              <g text-anchor="middle" fill="#176957" font-size="15" font-weight="600">
+                <text x="380" y="20"> Main Pipeline </text>
+                <text x="748" y="291"> Skeleton-based Comparison </text>
+              </g>
+      
+              <!-- Connecting arrows  -->
+              <g class="rc-connector" marker-end="url(#rc3arr)">
+                <path d="M190 66 H230"/>
+                <path d="M380 94 V122"/>
+                <path d="M380 178 V206"/>
+                <path d="M380 262 V306"/>
+                <path d="M380 362 V390"/>
+                <path d="M380 446 V474"/>
+                <path d="M380 530 V558"/>
+                <path d="M380 614 V642"/>
+                <path d="M380 698 V729"/>
+                <path d="M190 334 H230" stroke-dasharray="5 4"/>
+                <path d="M530 234 H748 V306"/>
+                <path d="M748 362 V390"/>
+                <path d="M748 446 V474"/>
+                <path d="M748 530 V558"/>
+                <path d="M748 614 V642"/>
+              </g>
+      
+              <!-- Retry mechanism -->
+              <path d="M230 670 H220 V626 H103 V610" stroke="#176957" stroke-width="1.7" fill="none" stroke-dasharray="5 4" marker-end="url(#rc3arr)"/>
+              <text x="103" y="598" font-size="15" text-anchor="middle" fill="#176957"> Adjust segmentation </text>
+      
+              <!-- Consistency check labels -->
+              <g font-size="14" fill="#46635d">
+                <text x="395" y="718"> ≥ 82% inside mask </text>
+                <text x="210" y="656" text-anchor="end"> Below 82% in auto mode </text>
+                <text x="210" y="677" text-anchor="end"> Retry if settings remain </text>
+              </g>
+      
+              <!-- Input -->
+              <g class="rc-text" data-rc="0" tabindex="0" role="button" aria-label="Stitched radar map" transform="translate(103 66)">
+                <rect x="-91" y="-28" width="182" height="56" rx="6"/>
+                <text y="6">Stitched radar map</text>
+              </g>
+      
+              <!-- Main Pipeline -->
+              <!-- Free Space Segmentation -->
+              <g class="rc-process" data-rc="1" tabindex="0" role="button" aria-label="Free Space Segmentation" transform="translate(380 66)">
+                <rect x="-150" y="-28" width="300" height="56" rx="6"/>
+                <text y="6"> Free Space Segmentation </text>
+              </g>
+              <!-- Morphological Closing -->
+              <g class="rc-process" data-rc="2" tabindex="0" role="button" aria-label="Morphological Closing and Component Selection" transform="translate(380 150)">
+                <rect x="-150" y="-28" width="300" height="56" rx="6"/>
+                <text y="-5"> Morphological Closing </text>
+                <text y="16"> and Component Selection </text>
+              </g>
+              <!-- Euclidean Distance Transform -->
+              <g class="rc-process" data-rc="3" tabindex="0" role="button" aria-label="Euclidean Distance Transform" transform="translate(380 234)">
+                <rect x="-150" y="-28" width="300" height="56" rx="6"/>
+                <text y="6"> Euclidean Distance Transform </text>
+              </g>
+              <!-- Four-corner Prior -->
+              <g class="rc-text" data-rc="4" tabindex="0" role="button" aria-label="Four-corner Prior" transform="translate(103 334)">
+                <rect x="-96" y="-28" width="192" height="56" rx="6"/>
+                <text y="-5"> Four-corner prior </text>
+                <text y="16"> (optional) </text>
+              </g>
+              <!-- Radial Sampling and Scoring -->
+              <g class="rc-process" data-rc="5" tabindex="0" role="button" aria-label="Radial Sampling and Scoring" transform="translate(380 334)">
+                <rect x="-150" y="-28" width="300" height="56" rx="6"/>
+                <text y="6"> Radial Sampling and Scoring </text>
+              </g>
+              <!-- Closed-Loop Dynamic Programming -->
+              <g class="rc-process" data-rc="6" tabindex="0" role="button" aria-label="Closed-Loop Dynamic Programming" transform="translate(380 418)">
+                <rect x="-150" y="-28"  width="300" height="56" rx="6"/>
+                <text y="6"> Closed-Loop Dynamic Programming </text>
+              </g>
+              <!-- Gaussian Smoothing -->
+              <g class="rc-process" data-rc="7" tabindex="0" role="button" aria-label="Gaussian Smoothing" transform="translate(380 502)">
+                <rect x="-150" y="-28" width="300" height="56" rx="6"/>
+                <text y="6"> Gaussian Smoothing </text>
+              </g>
+              <!-- Uniform Resampling -->
+              <g class="rc-process" data-rc="8" tabindex="0" role="button" aria-label="Uniform Resampling" transform="translate(380 586)">
+                <rect x="-150" y="-28" width="300" height="56" rx="6"/>
+                <text y="6"> Uniform Resampling </text
+              </g>
+              <!-- Mask Consistency Check -->
+              <g class="rc-process" data-rc="9" tabindex="0" role="button" aria-label="Mask Consistency Check" transform="translate(380 670)">
+                <rect x="-150" y="-28" width="300" height="56" rx="6"/>
+                <text y="6"> Mask Consistency Check</text>
+              </g>
+      
+      
+              <!-- Final Output -->
+              <g class="rc-text"  data-rc="10" tabindex="0" role="button" aria-label="Estimated Road Centerline" transform="translate(380 750)">
+                <rect x="-150" y="-28" width="300" height="56" rx="6"/>
+                <text y="6"> Estimated road centerline </text>
+              </g>
+      
+              <!-- Skeleton-based Comparison  -->
+              <!-- Corridor Extraction -->
+              <g class="rc-process" data-rc="11" tabindex="0" role="button" aria-label="Corridor Extraction" transform="translate(748 334)">
+                <rect x="-124" y="-28" width="248" height="56" rx="6"/>
+                <text y="6"> Corridor Extraction </text>
+              </g>
+              <!-- Zhang-Suen Thinning -->
+              <g class="rc-process" data-rc="12" tabindex="0" role="button" aria-label="Zhang–Suen Thinning" transform="translate(748 418)">
+                <rect x="-124" y="-28" width="248" height="56" rx="6"/>
+                <text y="6"> Zhang–Suen Thinning </text>
+              </g>
+              <!-- Branch Pruning -->
+              <g class="rc-process" data-rc="13" tabindex="0" role="button" aria-label="Iterative Branch Pruning" transform="translate(748 502)">
+                <rect x="-124" y="-28" width="248" height="56" rx="6"/>
+                <text y="6"> Iterative Branch Pruning </text>
+              </g>
+              <!-- Loop Tracing -->
+              <g class="rc-process" data-rc="14" tabindex="0" role="button" aria-label="Loop Tracing and Savitzky–Golay Smoothing" transform="translate(748 586)">
+                <rect x="-124" y="-28" width="248" height="56" rx="6"/>
+                <text y="-5"> Loop Tracing and </text>
+                <text y="16"> Savitzky–Golay Smoothing </text>
+              </g>
+      
+              <!-- Baseline Output -->
+              <g class="rc-text" data-rc="15" tabindex="0" role="button" aria-label="Baseline Centerline" transform="translate(748 670)">
+                <rect x="-124" y="-28" width="248" height="56" rx="6"/>
+                <text y="6"> Baseline centerline </text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Popup window -->
+      
+      <div id="rc3tip" role="tooltip" lang="en" hidden>
+        <strong></strong>
+        <div></div>
+        <img hidden alt="">
+      </div>
+
+
+<script>
+(() => {
+  const folder = '';
+
+  // Popup descriptions and images
+
+  const steps = [
+
+    // 0. Stitched radar map
+
+    [
+      "Fig 00-input",
+
+      `The input is a color-coded radar occupancy grid.
+       Green represents observed free space, red represents
+       obstacles, and black represents unknown space.`
+    ],
+
+
+    // 1. Free Space Segmentation
+
+    [
+      "01-green",
+
+      `Pixels with high green intensity and sufficient
+       contrast against the red and blue channels are
+       selected to generate a binary free-space mask.`
+    ],
+
+
+    // 2. Morphological Closing
+
+    [
+      "02-connected",
+
+      `Morphological closing is applied to fill small gaps
+       and discontinuities. The largest connected component
+       is subsequently retained to remove isolated regions.`
+    ],
+
+
+    // 3. Euclidean Distance Transform
+
+    [
+      "03-edt",
+
+      `The Euclidean Distance Transform (EDT) computes the
+       distance from each free-space pixel to the nearest
+       background pixel. Larger distances indicate greater
+       clearance from surrounding boundaries.`
+    ],
+
+
+    // 4. Four-corner Prior
+
+    [
+      "",
+
+      `Four manually estimated corner points define a
+       geometric reference for the road layout. An optional
+       penalty discourages candidate points from deviating
+       excessively from the reference geometry.`
+    ],
+
+
+    // 5. Radial Sampling and Scoring
+
+    [
+      "",
+
+      `A total of 540 radial rays are generated around
+       a predefined reference point. Candidate points
+       are evaluated based on obstacle clearance, color
+       information, background penalties, and an optional
+       geometric prior.`
+    ],
+
+
+    // 6. Closed-Loop Dynamic Programming
+
+    [
+      "07-ordered",
+
+      `Dynamic programming is employed to select one
+       candidate point along each ray while minimizing
+       the cumulative cost. A quadratic penalty is
+       introduced to suppress abrupt radial changes.
+       A second optimization pass enforces loop closure.`
+    ],
+
+
+    // 7. Gaussian Smoothing
+
+    [
+      "",
+
+      `The extracted centerline is uniformly interpolated
+       and subsequently smoothed using a periodic Gaussian
+       filter to reduce local fluctuations while maintaining
+       continuity at the loop closure.`
+    ],
+
+
+    // 8. Uniform Resampling
+
+    [
+      "08-sampled",
+
+      `The smoothed centerline is resampled at approximately
+       uniform spatial intervals to obtain an ordered sequence
+       of waypoints. White points lie inside the free-space
+       mask, while orange points indicate deviations outside
+       the mask.`
+    ],
+
+
+    // 9. Mask Consistency Check
+
+    [
+      "",
+
+      `The proportion of smoothed centerline points located
+       within the free-space mask is evaluated. If this ratio
+       falls below 82%, alternative segmentation parameters
+       are tested automatically when available.`
+    ],
+
+
+    // 10. Estimated Road Centerline
+
+    [
+      "09-overlay",
+
+      `The estimated road centerline is highlighted in
+       magenta and superimposed on the stitched radar map.
+       The extracted waypoints can be used for subsequent
+       HD map matching and georeferencing correction.`
+    ],
+
+
+    // 11. Corridor Extraction
+
+    [
+      "04-corridor",
+
+      `A distance-based threshold is applied to the
+       free-space mask to extract road corridors with
+       sufficient clearance from surrounding obstacles.`
+    ],
+
+
+    // 12. Zhang-Suen Thinning
+
+    [
+      "05-skeleton",
+
+      `The Zhang–Suen thinning algorithm iteratively
+       reduces the extracted road corridors to a
+       single-pixel-wide skeleton while preserving
+       their connectivity.`
+    ],
+
+
+    // 13. Iterative Branch Pruning
+
+    [
+      "06-pruning",
+
+      `Skeleton endpoints and isolated pixels are
+       iteratively removed to eliminate spurious
+       branches caused by noise and irregular road
+       boundaries.`
+    ],
+
+
+    // 14. Loop Tracing
+
+    [
+      "010-previous",
+
+      `Depth-first search (DFS) is employed to identify
+       closed paths within the pruned skeleton. The
+       identified loop with the largest enclosed area
+       is selected and smoothed using a Savitzky–Golay
+       filter.`
+    ],
+
+
+    // 15. Baseline Centerline
+
+    [
+      "010-previous",
+
+      `The centerline obtained using the skeletonization-
+       based approach serves as a baseline for comparison
+       with the radial dynamic programming approach.`
+    ]
+
+  ];
+
+
+  // ==========================================
+  // Popup control
+  // ==========================================
+
+  const root = document.getElementById('rc3');
+
+  const tip = document.getElementById('rc3tip');
+
+  document.body.append(tip);
+
+  let current = null;
+
+  let lock = false;
+
+
+  // Close popup
+
+  function closeTip() {
+
+    if (current) {
+
+      current.setAttribute(
+        'aria-expanded',
+        'false'
+      );
+
+      current.removeAttribute(
+        'aria-describedby'
+      );
+
+    }
+
+    current = null;
+
+    lock = false;
+
+    tip.hidden = true;
+
+  }
+
+
+  // Calculate popup position
+
+  function position() {
+
+    if (!current) return;
+
+    const b = current.getBoundingClientRect();
+
+    const w = tip.offsetWidth;
+
+    const h = tip.offsetHeight;
+
+    let x = b.right + 12;
+
+    let y = b.top + (b.height - h) / 2;
+
+
+    // Display on the left if insufficient space
+
+    if (x + w > window.innerWidth - 12) {
+
+      x = b.left - w - 12;
+
+    }
+
+
+    // Display above or below on small screens
+
+    if (x < 12) {
+
+      x = (window.innerWidth - w) / 2;
+
+      y = b.top > window.innerHeight - b.bottom
+          ? b.top - h - 8
+          : b.bottom + 8;
+
+    }
+
+
+    tip.style.left = Math.max(
+      12,
+      Math.min(x, window.innerWidth - w - 12)
+    ) + 'px';
+
+
+    tip.style.top = Math.max(
+      12,
+      Math.min(y, window.innerHeight - h - 12)
+    ) + 'px';
+
+  }
+
+
+  // Display popup
+
+  function show(el, pin = false) {
+
+    closeTip();
+
+    current = el;
+
+    lock = pin;
+
+    const [file, description] =
+      steps[Number(el.dataset.rc)];
+
+    const label = el.getAttribute('aria-label');
+
+
+    // Popup title
+
+    tip.querySelector('strong').textContent =
+      label;
+
+
+    // Popup description
+
+    tip.querySelector('div').textContent =
+      description;
+
+
+    // Popup image
+
+    const img = new Image();
+
+    img.hidden = true;
+
+    img.alt = label;
+
+    tip.querySelector('img').replaceWith(img);
+
+
+    if (file) {
+
+      img.onload = () => {
+
+        img.hidden = false;
+
+        position();
+
+      };
+
+      img.src = folder + file + '.png';
+
+    }
+
+
+    tip.hidden = false;
+
+    el.setAttribute('aria-expanded', 'true');
+
+    el.setAttribute('aria-describedby', tip.id);
+
+    position();
+
+  }
+
+
+  // Click to pin popup
+
+  function toggle(el) {
+
+    if (current === el && lock) {
+
+      closeTip();
+
+    } else {
+
+      show(el, true);
+
+    }
+
+  }
+
+
+  // Mouse and keyboard interaction
+
+  root.querySelectorAll('[data-rc]').forEach(el => {
+
+    el.addEventListener('pointerenter', e => {
+
+      if (e.pointerType === 'mouse' && !lock) {
+
+        show(el);
+
+      }
+
+    });
+
+
+    el.addEventListener('pointerleave', () => {
+
+      if (current === el && !lock) {
+
+        closeTip();
+
+      }
+
+    });
+
+
+    el.addEventListener('focus', () => {
+
+      if (el.matches(':focus-visible')) {
+
+        show(el);
+
+      }
+
+    });
+
+
+    el.addEventListener('blur', () => {
+
+      if (current === el) {
+
+        closeTip();
+
+      }
+
+    });
+
+
+    el.addEventListener('click', () => {
+
+      toggle(el);
+
+    });
+
+
+    el.addEventListener('keydown', e => {
+
+      if (e.key === 'Enter' || e.key === ' ') {
+
+        e.preventDefault();
+
+        toggle(el);
+
+      }
+
+    });
+
+  });
+
+
+  // Click outside to close
+
+  document.addEventListener('pointerdown', e => {
+
+    if (current && !current.contains(e.target)) {
+
+      closeTip();
+
+    }
+
+  });
+
+
+  // ESC to close
+
+  document.addEventListener('keydown', e => {
+
+    if (e.key === 'Escape') {
+
+      closeTip();
+
+    }
+
+  });
+
+
+  window.addEventListener(
+    'scroll',
+    closeTip,
+    true
+  );
+
+  window.addEventListener(
+    'resize',
+    position
+  );
+
+})();
+
+</script>      
 
 
 </body>
