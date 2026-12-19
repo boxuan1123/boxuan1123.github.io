@@ -893,10 +893,12 @@
             </button>
             <span role="tooltip" id="ces-sk-4">
               <strong>Corridor Extraction</strong>
-              A distance threshold is applied to retain regions
-              with sufficient clearance from surrounding obstacles,
-              suppressing narrow connections and isolating the
-              main road corridor.
+              A distance threshold is applied to the Euclidean
+              distance transform to retain free-space regions
+              with sufficient clearance from obstacles and
+              unknown areas. This suppresses narrow passages
+              and reduces spurious branches during subsequent
+              skeletonization.
               <img src="Fig 6.4-corridor.png" alt="Corridor Extractio">
             </span>
           </li>
@@ -911,6 +913,7 @@
               boundary pixels while preserving the connectivity
               of the road corridor, producing a one-pixel-wide
               skeleton representation.
+              <img src="Fig 6.5-skeleton.png" alt="Zhang–Suen Thinning">
             </span>
           </li>
           <!-- Step 6 -->
@@ -918,13 +921,13 @@
             <button type="button" aria-describedby="ces-sk-6">
               Iterative Branch Pruning
             </button>
-      
             <span role="tooltip" id="ces-sk-6">
               <strong>Iterative Branch Pruning</strong>
               For the closed-loop road configuration considered
               here, terminal branches are iteratively removed
               to suppress spurious skeleton branches and retain
               the main loop.
+              <img src="Fig 6.6-pruning.png" alt="Iterative Branch Pruning">
             </span>
           </li>
           <!-- Step 7 -->
@@ -933,7 +936,6 @@
               Loop Tracing and<br>
               Savitzky–Golay Smoothing
             </button>
-      
             <span role="tooltip" id="ces-sk-7">
               <strong>Loop Tracing and Smoothing</strong>
               The remaining skeleton is traced to obtain an
@@ -951,7 +953,7 @@
               The extracted centerline represents the estimated
               road geometry and serves as a candidate feature
               for subsequent registration with the HD map.
-              <img src="centerline.png" alt="Estimated road centerline">
+              <img src="Fig 6.10-previous.png" alt="Estimated Road Centerline">
             </span>
           </li>
         </ol>
