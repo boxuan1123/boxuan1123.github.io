@@ -549,115 +549,49 @@
             ransac: ['RANSAC.png', 'RANSAC'],
             ego: ['Fig 2.2.2.PNG', 'Ego-motion'],
           };
-        
           let current;
-          function hide() {
-            current = null;
-            tip.hidden = true;
-            tip.replaceChildren();
-          }
-        
+          function hide() { current = null; tip.hidden = true; tip.replaceChildren(); }
           function position() {
             if (!current) return;
             const r = current.getBoundingClientRect();
             const w = tip.offsetWidth;
             const h = tip.offsetHeight;
-            const x = Math.max(
-              12,
-              Math.min(
-                innerWidth - w - 12,
-                r.left + (r.width - w) / 2
-              )
-            );
-        
+            const x = Math.max( 12, Math.min( innerWidth - w - 12, r.left + (r.width - w) / 2 ) );
             const y = r.bottom + h + 20 < innerHeight
               ? r.bottom + 9
               : r.top - h - 9;
-        
             tip.style.left = x + 'px';
             tip.style.top = Math.max(8, y) + 'px';
-        
           }
-        
           function show(node) {
-        
             hide();
-        
             current = node;
             tip.dataset.detail = node.dataset.detail;
-        
             const title = document.createElement('strong');
-        
             title.textContent = node.getAttribute('aria-label');
-        
-            tip.append(
-              title,
-              node.querySelector('desc').textContent.trim()
-            );
-        
+            tip.append( title, node.querySelector('desc').textContent.trim()  );
             const photo = images[node.dataset.detail];
-        
             if (photo) {
-        
               const img = new Image();
-        
               img.alt = photo[1];
               img.onload = position;
-        
-              img.onerror = () => {
-                img.remove();
-                position();
-              };
-        
+              img.onerror = () => { img.remove();  position(); };
               img.src = photo[0];
-        
               tip.append(img);
-        
             }
-        
             tip.hidden = false;
-            position();
-        
+            position()
           }
-        
           root.querySelectorAll('.step').forEach(node => {
-        
-            node.onpointerenter = e => {
-              if (e.pointerType === 'mouse') show(node);
-            };
-        
-            node.onpointerleave = e => {
-              if (e.pointerType === 'mouse' && current === node)
-                hide();
-            };
-        
-            node.onfocus = () => {
-              if (node.matches(':focus-visible')) show(node);
-            };
-        
-            node.onblur = () => {
-              if (current === node) hide();
-            };
-        
-            node.onclick = e => {
-              if (e.pointerType === 'touch' && current === node)
-                hide();
-              else
-                show(node);
-            };
-        
-            node.onkeydown = e => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                show(node);
-              }
-            };
-        
+            node.onpointerenter = e => { if (e.pointerType === 'mouse') show(node); };
+            node.onpointerleave = e => { if (e.pointerType === 'mouse' && current === node) hide(); };
+            node.onfocus = () => { if (node.matches(':focus-visible')) show(node); };
+            node.onblur = () => { if (current === node) hide(); };
+            node.onclick = e => { if (e.pointerType === 'touch' && current === node) hide(); else show(node); };
+            node.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(node); } };
           });
-        
           window.addEventListener('resize', hide);
-          window.addEventListener('scroll', hide, true);
-        
+          window.addEventListener('scroll', hide, true);  
         })();
         </script>
       <!-- Ego-motion Estimation Flowchart END-->
@@ -783,9 +717,12 @@
 
 
 
-  
-  <!-- Road Detection -->
-      <!-- Road Centerline Extraction -->
+
+
+
+
+      <!-- Road Detection -->
+      <!-- Road Centerline Extraction Flowchart Start -->
       <style>
         #rc3 { background: #eff6f3; color: #203638; padding: 40px 16px; font: 16px/1.5 "Segoe UI", Arial, sans-serif; }
         #rc3 .rc3-wrap { max-width: 950px; margin: auto; }
@@ -818,6 +755,8 @@
         <div class="rc3-wrap">
           
           <h2>Road Detection</h2>
+          
+          <h3>Conceptual Flowchart</h3>
           
           <p style="text-align: center; font-size: 15px; color: #50635f;"> Hover over a label to see more details. </p>
       
@@ -985,209 +924,141 @@
   // Popup descriptions and images
 
   const steps = [
-
     // 0. Stitched radar map
-
     [
       "Fig 00-input",
-
-      `The input is a color-coded radar occupancy grid.
-       Green represents observed free space, red represents
-       obstacles, and black represents unknown space.`
+      `The input is a color-coded radar occupancy grid. Green represents observed free space, red represents obstacles, and black represents unknown space.`
     ],
-
-
     // 1. Free Space Segmentation
-
     [
       "Fig 6.1-green",
-
       `Pixels with high green intensity and sufficient
        contrast against the red and blue channels are
        selected to generate a binary free-space mask.`
     ],
-
-
     // 2. Morphological Closing
-
     [
       "Fig 6.2-connected",
-
       `Morphological closing is applied to fill small gaps
        and discontinuities. The largest connected component
        is subsequently retained to remove isolated regions.`
     ],
-
-
     // 3. Euclidean Distance Transform
-
     [
       "Fig 6.3-edt",
-
       `The Euclidean Distance Transform (EDT) computes the
        distance from each free-space pixel to the nearest
        background pixel. Larger distances indicate greater
        clearance from surrounding boundaries.`
     ],
-
-
     // 4. Four-corner Prior
-
     [
       "",
-
       `Four manually estimated corner points define a
        geometric reference for the road layout. An optional
        penalty discourages candidate points from deviating
        excessively from the reference geometry.`
     ],
-
-
     // 5. Radial Sampling and Scoring
-
     [
       "",
-
       `A total of 540 radial rays are generated around
        a predefined reference point. Candidate points
        are evaluated based on obstacle clearance, color
        information, background penalties, and an optional
        geometric prior.`
     ],
-
-
     // 6. Closed-Loop Dynamic Programming
-
     [
       "Fig 6.7-ordered",
-
       `Dynamic programming is employed to select one
        candidate point along each ray while minimizing
        the cumulative cost. A quadratic penalty is
        introduced to suppress abrupt radial changes.
        A second optimization pass enforces loop closure.`
     ],
-
-
     // 7. Gaussian Smoothing
-
     [
       "",
-
       `The extracted centerline is uniformly interpolated
        and subsequently smoothed using a periodic Gaussian
        filter to reduce local fluctuations while maintaining
        continuity at the loop closure.`
     ],
-
-
     // 8. Uniform Resampling
-
     [
       "Fig 6.8-sampled",
-
       `The smoothed centerline is resampled at approximately
        uniform spatial intervals to obtain an ordered sequence
        of waypoints. White points lie inside the free-space
        mask, while orange points indicate deviations outside
        the mask.`
     ],
-
-
     // 9. Mask Consistency Check
-
     [
       "",
-
       `The proportion of smoothed centerline points located
        within the free-space mask is evaluated. If this ratio
        falls below 82%, alternative segmentation parameters
        are tested automatically when available.`
     ],
-
-
     // 10. Estimated Road Centerline
-
     [
       "Fig 6.9-overlay",
-
       `The estimated road centerline is highlighted in
        magenta and superimposed on the stitched radar map.
        The extracted waypoints can be used for subsequent
        HD map matching and georeferencing correction.`
     ],
-
-
     // 11. Corridor Extraction
-
     [
       "Fig 6.4-corridor",
-
       `A distance-based threshold is applied to the
        free-space mask to extract road corridors with
        sufficient clearance from surrounding obstacles.`
     ],
-
-
     // 12. Zhang-Suen Thinning
-
     [
       "Fig 6.5-skeleton",
-
       `The Zhang–Suen thinning algorithm iteratively
        reduces the extracted road corridors to a
        single-pixel-wide skeleton while preserving
        their connectivity.`
     ],
-
-
     // 13. Iterative Branch Pruning
-
     [
       "Fig 6.6-pruning",
-
       `Skeleton endpoints and isolated pixels are
        iteratively removed to eliminate spurious
        branches caused by noise and irregular road
        boundaries.`
     ],
-
-
     // 14. Loop Tracing
-
     [
       "Fig 6.10-previous",
-
       `Depth-first search (DFS) is employed to identify
        closed paths within the pruned skeleton. The
        identified loop with the largest enclosed area
        is selected and smoothed using a Savitzky–Golay
        filter.`
     ],
-
-
     // 15. Baseline Centerline
-
     [
       "Fig 6.10-previous",
-
       `The centerline obtained using the skeletonization-
        based approach serves as a baseline for comparison
        with the radial dynamic programming approach.`
     ]
-
   ];
 
 
-  // ==========================================
   // Popup control
   const root = document.getElementById('rc3');
   const tip = document.getElementById('rc3tip');
   document.body.append(tip);
   let current = null;
   let lock = false;
-
-
+  
   // Close popup
   function closeTip() {
     if (current) { current.setAttribute( 'aria-expanded', 'false' );
