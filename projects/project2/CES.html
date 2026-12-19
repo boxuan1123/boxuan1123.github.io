@@ -728,6 +728,26 @@
     <div class="container">
 
       <h2>Road Detection</h2>
+
+      <p> Reliable road detection using radar occupancy grids alone remains challenging due to the lack of 
+          explicit semantic information, irregular obstacle distributions, and ambiguous free-space geometry. 
+          In particular, parked vehicles, open parking areas, and intersections make it difficult to distinguish 
+          the actual road surface from other accessible regions.
+      </p>
+      <p> To investigate the feasibility of radar-based road centerline extraction, a skeleton-based processing 
+          pipeline was explored, as illustrated in the following flowchart. The investigation was limited to a 
+          closed-loop driving scenario, where the known road topology could be exploited to simplify skeleton 
+          pruning and centerline extraction.
+      </p> 
+      <p> Despite this simplification, the resulting centerline remained sensitive to segmentation parameters, 
+          incomplete road boundaries, and spurious branches. The extraction accuracy and robustness were 
+          insufficient for reliable registration with HD map features.
+      </p>
+      <p> Potential improvements include incorporating vehicle trajectory information as a spatial prior, 
+          introducing road-width and curvature constraints, and integrating additional sensor modalities to improve 
+          road segmentation. Due to the limited duration of the internship, these extensions and the subsequent 
+          geo-referencing correction were not fully implemented or experimentally validated.
+      </p>
       
       <!-- Road Detection Flowchart -->
       <style>
