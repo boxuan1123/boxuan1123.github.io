@@ -784,10 +784,45 @@
         .ces-skel [role="tooltip"] strong { display: block;  color: var(--green);  margin-bottom: 6px; }
         .ces-skel [role="tooltip"] img { display: block;  width: 100%; height: auto; margin-top: 12px; border-radius: 5px; }
         .ces-skel button:hover + span,
-        .ces-skel button:focus + span { display: block; }
-        .ces-skel button.io-label { background: transparent  border: none; min-height: 28px; padding: 3px 8px; font-weight: 400; font-size: 16px; cursor: help;}
+        .ces-skel button:focus-visible + span {  display: block;  }
+        /* Input and output labels */
+        .ces-skel button.io-label {
+          display: block;
+          width: fit-content;
+          min-height: 40px;
+          margin: 0 auto;
+          padding: 8px 20px;
+          background: transparent;
+          border: 2px solid transparent;
+          border-radius: 6px;
+          outline: none;
+          font-size: 16px;
+          font-weight: 400;
+          color: #19363b;
+          cursor: pointer;
+          transition: background 0.15s ease,
+                      border-color 0.15s ease;
+        }
+        
+        /* Hover effect */
         .ces-skel button.io-label:hover,
-        .ces-skel button.io-label:focus { background: #dff1eb; color: #176b57; outline: 1.5px solid #176b57; border-radius: 6px;}
+        .ces-skel button.io-label:focus-visible { background: #dff1eb; border-color: #176b57; outline: none; }
+        /* Tooltip below the label */
+        .ces-skel button.io-label + [role="tooltip"] {
+          position: absolute;
+          top: calc(100% + 8px);
+          left: 50%;
+          transform: translateX(-50%);
+          width: min(400px, 90vw);
+          padding: 15px 16px;
+          background: #fff;
+          border: 1px solid #9db5af;
+          border-radius: 8px;
+          box-shadow: 0 5px 16px rgba(22, 58, 48, 0.13);
+          z-index: 100;
+        }
+
+        
         /* Mobile layout */
         @media (max-width: 1050px) { .ces-skel [role="tooltip"] {  position: static; width: 100%; transform: none; margin-top: 8px; } }
       </style>
