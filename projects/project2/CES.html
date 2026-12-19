@@ -998,7 +998,7 @@
     // 1. Free Space Segmentation
 
     [
-      "01-green",
+      "Fig 6.1-green",
 
       `Pixels with high green intensity and sufficient
        contrast against the red and blue channels are
@@ -1009,7 +1009,7 @@
     // 2. Morphological Closing
 
     [
-      "02-connected",
+      "Fig 6.2-connected",
 
       `Morphological closing is applied to fill small gaps
        and discontinuities. The largest connected component
@@ -1020,7 +1020,7 @@
     // 3. Euclidean Distance Transform
 
     [
-      "03-edt",
+      "Fig 6.3-edt",
 
       `The Euclidean Distance Transform (EDT) computes the
        distance from each free-space pixel to the nearest
@@ -1057,7 +1057,7 @@
     // 6. Closed-Loop Dynamic Programming
 
     [
-      "07-ordered",
+      "Fig 6.7-ordered",
 
       `Dynamic programming is employed to select one
        candidate point along each ray while minimizing
@@ -1082,7 +1082,7 @@
     // 8. Uniform Resampling
 
     [
-      "08-sampled",
+      "Fig 6.8-sampled",
 
       `The smoothed centerline is resampled at approximately
        uniform spatial intervals to obtain an ordered sequence
@@ -1107,7 +1107,7 @@
     // 10. Estimated Road Centerline
 
     [
-      "09-overlay",
+      "Fig 6.9-overlay",
 
       `The estimated road centerline is highlighted in
        magenta and superimposed on the stitched radar map.
@@ -1119,7 +1119,7 @@
     // 11. Corridor Extraction
 
     [
-      "04-corridor",
+      "Fig 6.4-corridor",
 
       `A distance-based threshold is applied to the
        free-space mask to extract road corridors with
@@ -1130,7 +1130,7 @@
     // 12. Zhang-Suen Thinning
 
     [
-      "05-skeleton",
+      "Fig 6.5-skeleton",
 
       `The Zhang–Suen thinning algorithm iteratively
        reduces the extracted road corridors to a
@@ -1142,7 +1142,7 @@
     // 13. Iterative Branch Pruning
 
     [
-      "06-pruning",
+      "Fig 6.6-pruning",
 
       `Skeleton endpoints and isolated pixels are
        iteratively removed to eliminate spurious
@@ -1154,7 +1154,7 @@
     // 14. Loop Tracing
 
     [
-      "010-previous",
+      "Fig 6.10-previous",
 
       `Depth-first search (DFS) is employed to identify
        closed paths within the pruned skeleton. The
@@ -1167,7 +1167,7 @@
     // 15. Baseline Centerline
 
     [
-      "010-previous",
+      "Fig 6.10-previous",
 
       `The centerline obtained using the skeletonization-
        based approach serves as a baseline for comparison
@@ -1179,287 +1179,88 @@
 
   // ==========================================
   // Popup control
-  // ==========================================
-
   const root = document.getElementById('rc3');
-
   const tip = document.getElementById('rc3tip');
-
   document.body.append(tip);
-
   let current = null;
-
   let lock = false;
 
 
   // Close popup
-
   function closeTip() {
-
-    if (current) {
-
-      current.setAttribute(
-        'aria-expanded',
-        'false'
-      );
-
-      current.removeAttribute(
-        'aria-describedby'
-      );
-
+    if (current) { current.setAttribute( 'aria-expanded', 'false' );
+                   current.removeAttribute( 'aria-describedby' );
     }
-
     current = null;
-
     lock = false;
-
     tip.hidden = true;
-
   }
 
-
   // Calculate popup position
-
   function position() {
-
     if (!current) return;
-
     const b = current.getBoundingClientRect();
-
     const w = tip.offsetWidth;
-
     const h = tip.offsetHeight;
-
     let x = b.right + 12;
-
     let y = b.top + (b.height - h) / 2;
-
-
     // Display on the left if insufficient space
-
-    if (x + w > window.innerWidth - 12) {
-
-      x = b.left - w - 12;
-
-    }
-
-
+    if (x + w > window.innerWidth - 12) { x = b.left - w - 12; }
     // Display above or below on small screens
-
-    if (x < 12) {
-
+    if (x < 12) { 
       x = (window.innerWidth - w) / 2;
-
       y = b.top > window.innerHeight - b.bottom
           ? b.top - h - 8
           : b.bottom + 8;
-
     }
-
-
-    tip.style.left = Math.max(
-      12,
-      Math.min(x, window.innerWidth - w - 12)
-    ) + 'px';
-
-
-    tip.style.top = Math.max(
-      12,
-      Math.min(y, window.innerHeight - h - 12)
-    ) + 'px';
-
+    tip.style.left = Math.max( 12, Math.min(x, window.innerWidth - w - 12) ) + 'px';
+    tip.style.top = Math.max( 12, Math.min(y, window.innerHeight - h - 12) ) + 'px';
   }
-
 
   // Display popup
-
   function show(el, pin = false) {
-
     closeTip();
-
     current = el;
-
     lock = pin;
-
-    const [file, description] =
-      steps[Number(el.dataset.rc)];
-
+    const [file, description] = steps[Number(el.dataset.rc)];
     const label = el.getAttribute('aria-label');
-
-
     // Popup title
-
-    tip.querySelector('strong').textContent =
-      label;
-
-
+    tip.querySelector('strong').textContent = label;
     // Popup description
-
-    tip.querySelector('div').textContent =
-      description;
-
-
+    tip.querySelector('div').textContent = description;
     // Popup image
-
     const img = new Image();
-
     img.hidden = true;
-
     img.alt = label;
-
     tip.querySelector('img').replaceWith(img);
-
-
     if (file) {
-
-      img.onload = () => {
-
-        img.hidden = false;
-
-        position();
-
-      };
-
+      img.onload = () => { img.hidden = false; position(); };
       img.src = folder + file + '.png';
-
     }
-
-
     tip.hidden = false;
-
     el.setAttribute('aria-expanded', 'true');
-
-    el.setAttribute('aria-describedby', tip.id);
-
-    position();
-
+    el.setAttribute('aria-describedby', tip.id); position(); 
   }
-
 
   // Click to pin popup
-
-  function toggle(el) {
-
-    if (current === el && lock) {
-
-      closeTip();
-
-    } else {
-
-      show(el, true);
-
-    }
-
-  }
-
-
+  function toggle(el) { if (current === el && lock) { closeTip(); } else { show(el, true); } }
+  
   // Mouse and keyboard interaction
-
   root.querySelectorAll('[data-rc]').forEach(el => {
-
-    el.addEventListener('pointerenter', e => {
-
-      if (e.pointerType === 'mouse' && !lock) {
-
-        show(el);
-
-      }
-
-    });
-
-
-    el.addEventListener('pointerleave', () => {
-
-      if (current === el && !lock) {
-
-        closeTip();
-
-      }
-
-    });
-
-
-    el.addEventListener('focus', () => {
-
-      if (el.matches(':focus-visible')) {
-
-        show(el);
-
-      }
-
-    });
-
-
-    el.addEventListener('blur', () => {
-
-      if (current === el) {
-
-        closeTip();
-
-      }
-
-    });
-
-
-    el.addEventListener('click', () => {
-
-      toggle(el);
-
-    });
-
-
-    el.addEventListener('keydown', e => {
-
-      if (e.key === 'Enter' || e.key === ' ') {
-
-        e.preventDefault();
-
-        toggle(el);
-
-      }
-
-    });
-
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !lock) { show(el); } });
+    el.addEventListener('pointerleave', () => { if (current === el && !lock) { closeTip(); } });
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) { show(el); } });
+    el.addEventListener('blur', () => { if (current === el) { closeTip(); } });
+    el.addEventListener('click', () => { toggle(el); });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(el); }  });
   });
-
-
+  
   // Click outside to close
-
-  document.addEventListener('pointerdown', e => {
-
-    if (current && !current.contains(e.target)) {
-
-      closeTip();
-
-    }
-
-  });
-
-
+  document.addEventListener('pointerdown', e => { if (current && !current.contains(e.target)) { closeTip(); } });
   // ESC to close
-
-  document.addEventListener('keydown', e => {
-
-    if (e.key === 'Escape') {
-
-      closeTip();
-
-    }
-
-  });
-
-
-  window.addEventListener(
-    'scroll',
-    closeTip,
-    true
-  );
-
-  window.addEventListener(
-    'resize',
-    position
-  );
-
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeTip(); } });
+  window.addEventListener( 'scroll', closeTip, true );
+  window.addEventListener( 'resize',  position );
 })();
 
 </script>      
