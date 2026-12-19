@@ -869,7 +869,7 @@
               fragmented free-space regions. Connected component
               analysis is subsequently applied to retain the
               relevant road region.
-              <img src="Fig 6.2-connected" alt="Morphological Processing">
+              <img src="Fig 6.2-connected.png" alt="Morphological Processing">
             </span>
           </li>
           <!-- Step 3 -->
@@ -877,13 +877,13 @@
             <button type="button" aria-describedby="ces-sk-3">
               Euclidean Distance Transform
             </button>
-      
             <span role="tooltip" id="ces-sk-3">
               <strong>Euclidean Distance Transform</strong>
               The Euclidean distance transform (EDT) assigns each
               free-space pixel its shortest distance to the nearest
               background pixel, providing a spatial representation
               of the clearance within the road region.
+              <img src="Fig 6.3-edt.png" alt="Euclidean Distance Transform">
             </span>
           </li>
           <!-- Step 4 -->
@@ -891,13 +891,13 @@
             <button type="button" aria-describedby="ces-sk-4">
               Corridor Extraction
             </button>
-      
             <span role="tooltip" id="ces-sk-4">
               <strong>Corridor Extraction</strong>
               A distance threshold is applied to retain regions
               with sufficient clearance from surrounding obstacles,
               suppressing narrow connections and isolating the
               main road corridor.
+              <img src="Fig 6.4-corridor.png" alt="Corridor Extractio">
             </span>
           </li>
           <!-- Step 5 -->
