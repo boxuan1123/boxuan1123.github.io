@@ -147,9 +147,24 @@
       <h2>Abstract</h2>
 
       <p>
-        Abstract
+        This project was conducted during a six-month internship at Continental Engineering Services (CES) and investigated 
+        radar-based simultaneous localization and mapping (SLAM) with georeferencing to improve vehicle localization accuracy 
+        and mapping consistency.
       </p>
-      
+      <p>
+        An ego-motion estimation pipeline was developed by combining computer vision techniques with inertial measurements. 
+        Sequential radar occupancy grids were subsequently aligned and fused using Dempster–Shafer theory to construct a 
+        consistent radar map. The proposed approach was evaluated against differential GPS (DGPS) ground truth, demonstrating 
+        reduced cumulative drift compared with IMU-only localization and smoother estimates compared with conventional IMU–GPS
+        integration on the evaluated driving sequence.
+      </p>
+      <p>
+        Furthermore, skeleton-based road centerline extraction was explored to establish geometric correspondences between 
+        radar maps and high-definition (HD) maps. Due to the limited robustness of radar-based road detection, georeferencing 
+        was investigated through a trajectory-based simulation using curvature-based Dynamic Time Warping (DTW) and spline 
+        parameter correspondence. The simulation demonstrated the potential to reduce accumulated drift and improve the spatial 
+        consistency of the resulting radar map, while reliable road detection and end-to-end HD map registration remain open challenges.
+      </p>
     </div>
   </section>
 
