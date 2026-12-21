@@ -1011,47 +1011,55 @@
       <h2>Feature Comparison and Georeferencing Correction</h2>
 
       <p>
-       
+        The objective of georeferencing was to correct ego-motion estimation errors by comparing 
+        geometric road features extracted from the stitched radar map with corresponding features 
+        from an HD map, thereby improving localization accuracy, mapping consistency, and overall 
+        system robustness.
       </p>
       <p>
-      
-      
-      <div class="media-grid">
-        <figure>
-          <img src="Fig 5.3.2.jpg"
-               alt=" DST-based stitching with transformation matrices derived from DGPS (ground truth)"
-               loading="lazy">
-          <figcaption>
-            DST-based stitching with transformation matrices derived from DGPS (ground truth).
-          </figcaption>
-        </figure>
-      
-        <figure>
-          <img src="Fig 5.3.12.png"
-               alt="DST-based stitching with transformation matrices derived from proposed ego-motion estimation pipeline"
-               loading="lazy">
-          <figcaption>
-            DST-based stitching with transformation matrices derived from proposed ego-motion estimation pipeline.
-          </figcaption>
-        </figure>
+        Due to the limitations of radar-based road detection and the time constraints of the internship, 
+        the georeferencing approach was investigated exclusively through a simulation experiment. 
+        The trajectory obtained from the proposed ego-motion estimation method and the DGPS reference trajectory 
+        were used as substitutes for the radar-derived  and HD map road centerlines, respectively. 
+        This experiment was intended to evaluate the feasibility of geometric correspondence under simplified conditions.
+      </p>
+      <p>
+        As illustrated below, a curvature-based Dynamic Time Warping (DTW) segment matching approach 
+        was developed to establish point correspondences between two trajectory splines. The geometric 
+        similarity between candidate curve segments was evaluated using the DTW distance between their 
+        curvature sequences. Corresponding segment endpoints, referred to as flag-points, were identified 
+        by minimizing this distance and served as anchors for subsequent point matching. Within each matched 
+        segment, intermediate points were associated by evaluating both splines at identical values of the 
+        normalized spline parameter u, which represents the relative position along each curve.
+      </p>
+      <p>
+        The resulting geometric correspondences were subsequently used to correct excessive deviations 
+        during radar map stitching. Although the simulation demonstrated improved loop closure consistency, 
+        computational efficiency and robustness remained challenges. End-to-end validation using automatically 
+        extracted road centerlines was left for future work.
+      </p>
+      <p>
+        The figure below shows the radar map generated using the proposed ego-motion estimation method after 
+        applying georeferencing correction in the simulation experiment.
+      </p>
       
       </div> 
             <div class="media-grid">
         <figure>
-          <img src="Fig 5.3.5.jpg"
-               alt="DST-based stitching with transformation matrices derived from IMU"
+          <img src="Fig-7.0.3.svg"
+               alt="Illustration of Spline-Based Trajectory Correspondence"
                loading="lazy">
           <figcaption>
-            DST-based stitching with transformation matrices derived from IMU.
+            Illustration of Spline-Based Trajectory Correspondence.
           </figcaption>
         </figure>
       
         <figure>
-          <img src="Fig 5.3.8.jpg"
-               alt="DST-based stitching with transformation matrices derived from IMU + GPS"
+          <img src="Fig 7.5.2.jpg"
+               alt="Radar Map After Simulated Georeferencing Correction"
                loading="lazy">
           <figcaption>
-            DST-based stitching with transformation matrices derived from IMU + GPS.
+            Radar Map After Simulated Georeferencing Correction.
           </figcaption>
         </figure>
       </div>  
