@@ -7,109 +7,33 @@
   <title>Neural Network-Based Image Analysis and Load Classification for Camera-Based Force-Torque Sensors | Boxuan Zhang</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: #fff;
-      color: #203331;
-      font: 17px/1.65 "Segoe UI", Arial, sans-serif;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #203331; font: 17px/1.65 "Segoe UI", Arial, sans-serif; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
     /* title */
-    .hero {
-      padding: 48px 0 32px;
-      text-align: center;
-    }
-
-    h1 {
-      font-size: clamp(26px, 4vw, 38px);
-      line-height: 1.25;
-      margin: 0 0 18px;
-      font-weight: 700;
-    }
-
-
+    .hero { padding: 48px 0 32px; text-align: center; }
+    h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.25; margin: 0 0 18px; font-weight: 700; }
     /* content */
-    section {
-      padding: 38px 0;
-    }
-
-    h2 {
-      font-size: 28px;
-      text-align: center;
-      margin: 0 0 24px;
-    }
-
-    h3 {
-      font-size: 20px;
-      margin-top: 24px;
-    }
-
-    p {
-      margin: 12px 0;
-    }
-
-    .tinted {
-      background: #eff6f3;
-    }
-
+    section { padding: 38px 0; }
+    h2 { font-size: 28px; text-align: center; margin: 0 0 24px; }
+    h3 { font-size: 20px; margin-top: 24px; }
+    p { margin: 12px 0; }
+    .tinted { background: #eff6f3; }
     /* picture and vedio */
-    figure {
-      margin: 20px 0;
-      text-align: center;
-    }
-
-    figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 4px;
-    }
-
-    figcaption {
-      margin-top: 10px;
-      font-size: 14px;
-      color: #666;
-    }
-
-    video {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 600px;
-      background: #000;
-      border-radius: 4px;
-    }
-
+    figure { margin: 20px 0; text-align: center; }
+    figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    figcaption { margin-top: 10px; font-size: 14px; color: #666; }
     /* double image */
-    .media-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-
+    .media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     @media (max-width: 640px) {
-      .media-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding-top: 28px;
-      }
+      .media-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 28px; }
     }
   </style>
+  
 </head>
+
+
 
 
 
@@ -126,7 +50,7 @@
   </header>
 
 
-
+  
   
   <!-- Cover Image -->
   <div class="container">
@@ -143,9 +67,7 @@
   <!-- Abstract -->
   <section class="tinted">
     <div class="container">
-
       <h2>Abstract</h2>
-
       <p>
         This Advanced Design Project was conducted as a team project at TU Darmstadt to investigate the application of neural 
         networks in camera-based force/torque sensors. The overall task was divided into two main components: estimating marker 
