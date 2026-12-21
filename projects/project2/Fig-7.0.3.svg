@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="375" viewBox="0 0 1110 375">
+<rect width="100%" height="100%" fill="white"/>
+<g fill="none" stroke-width="1.6">
+<path stroke="red" d="M22 187 C40 125 55 74 83 74 C117 74 160 207 216 179 C277 150 342 40 398 51 C442 50 483 134 554 145 Q595 151 666 139 Q694 135 698 112"/>
+<path stroke="#3867b0" d="M22 187 Q62 143 84 148 C113 149 113 235 167 240 C218 251 297 214 340 238 L359 255"/>
+<path stroke="black" d="M45 117L54 157M83 74L84 148M132 125L120 193M200 182L158 239M285 127L239 238M398 51L322 231M470 101L359 255"/>
+</g>
+<g fill="black"><circle cx="45" cy="117" r="3.3"/><circle cx="54" cy="157" r="3.3"/><circle cx="83" cy="74" r="3.3"/><circle cx="84" cy="148" r="3.3"/><circle cx="132" cy="125" r="3.3"/><circle cx="120" cy="193" r="3.3"/><circle cx="285" cy="127" r="3.3"/><circle cx="239" cy="238" r="3.3"/><circle cx="398" cy="51" r="3.3"/><circle cx="322" cy="231" r="3.3"/><circle cx="470" cy="101" r="3.3"/><circle cx="359" cy="255" r="3.3"/><circle cx="477" cy="349" r="3.3"/></g>
+<g font-family="Arial, sans-serif" font-size="19">
+<g fill="red"><circle cx="216" cy="179" r="6.3"/><circle cx="422" cy="57" r="6.3"/><circle cx="477" cy="231" r="6.3"/><path stroke="red" stroke-width="2" d="M459 208h36"/><text x="505" y="214">Geo-reference spline</text><text x="505" y="237">Flag-point of geo-reference spline</text></g>
+<g fill="#086eb3"><circle cx="178" cy="241" r="6.3"/><circle cx="340" cy="238" r="6.3"/><circle cx="477" cy="301" r="6.3"/><path stroke="#086eb3" stroke-width="2" d="M459 278h36"/><text x="505" y="284">Proposed ego-motion estimation trajectory spline</text><text x="505" y="308">Flag-point of proposed ego-motion estimation trajectory spline</text></g>
+<text x="505" y="356">Key-point</text></g></svg>
