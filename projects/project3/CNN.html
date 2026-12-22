@@ -851,7 +851,49 @@
           </tbody>
         </table>
 
-
+        <!-- Final Performance -->
+        <h3>Final Performance</h3>
+        
+        <p>
+          The performance of the selected CNN architecture was evaluated
+          using the aforementioned evaluation metrics. As summarized in
+          the table below, classification accuracy decreased progressively
+          from the F-CNN to the T-CNN as the required displacement
+          resolution increased. The complete pipeline achieved an overall
+          displacement estimation error of 5.066%, with an average processing
+          time of 1.3134 seconds per image for all six markers.
+        </p>
+        
+        <table class="cnn-table">
+          <thead>
+            <tr>
+              <th>Evaluation Metric</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>F-CNN Classification Accuracy</td>
+              <td><strong>97.569%</strong></td>
+            </tr>
+            <tr>
+              <td>S-CNN Classification Accuracy</td>
+              <td><strong>89.584%</strong></td>
+            </tr>
+            <tr>
+              <td>T-CNN Classification Accuracy</td>
+              <td><strong>82.636%</strong></td>
+            </tr>
+            <tr>
+              <td>Mean Absolute Percentage Error of Displacement Estimation</td>
+              <td><strong>5.066%</strong></td>
+            </tr>
+            <tr>
+              <td>Processing Time per Image</td>
+              <td><strong>1.3134 s</strong></td>
+            </tr>
+          </tbody>
+        </table>
       
     </div>
   </section>
