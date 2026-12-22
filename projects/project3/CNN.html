@@ -83,7 +83,7 @@
         and torques from these displacements using neural networks.
       </p>
       <p>
-        I was solely responsible for the CNN-based image evaluation component, including algorithm development, image preprocessing, 
+        I was solely responsible for the CNN-based displacement estimation component, including algorithm development, image preprocessing, 
         network architecture design, hyperparameter tuning, and experimental evaluation. The following sections focus exclusively 
         on this contribution.
       </p>
@@ -143,11 +143,32 @@
         required to determine axial forces. Each subset provides two displacement components along the horizontal and vertical 
         axes, resulting in a total of 12 displacement components for subsequent load estimation.
       </p>
-
-
-
-
-
+      <figure style="text-align: center; margin: 30px auto;">
+        <img src="Sensor-Subsets.svg"
+             alt="Captured marker pattern with six selected subsets"
+             style="display: block;
+                    margin: 0 auto;
+                    width: 85%;
+                    max-width: 800px;
+                    height: auto;">
+        <figcaption>
+          Captured marker pattern with six selected subsets.
+        </figcaption>
+      </figure>
+      
+      <p>
+        A commonly used approach for marker displacement estimation is Digital Image Correlation (DIC). Conventional DIC involves 
+        correlation computations, displacement searches, and subpixel position estimation, which can introduce considerable 
+        computational costs. This motivates the following research question: <strong> Can a convolutional neural network estimate 
+        pixel and subpixel displacements directly from image pairs as an alternative to conventional DIC? </strong>
+      </p>
+      
+      <p>
+        The problem was formulated as a supervised learning task, with reference and deformed image pairs serving as inputs and 
+        DIC-derived displacements serving as training labels and evaluation references. However, the available dataset consisted 
+        of only 52 original images, of which 48 were used for training and four for evaluation. Consequently, the central challenge was 
+        to train a CNN capable of accurate pixel and subpixel displacement estimation with such a limited amount of training data.
+      </p>
       
     </div>
   </section>
