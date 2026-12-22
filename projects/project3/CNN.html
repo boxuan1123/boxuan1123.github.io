@@ -45,9 +45,26 @@
     .prep-flow li:last-child button { width: 158px;}
     .prep-flow button:is(:hover, :focus-visible, .active) { background: #def1ea; border-color: #176c55; box-shadow: 0 0 0 1px #176c55; }
     .prep-flow [role="tooltip"] { display: none; position: fixed; z-index: 1000; width: min(400px, 90vw); padding: 14px 16px; background: white; border: 1px solid #97ada5; border-radius: 8px;
-      box-shadow: 0 5px 22px #163c3022; font: 15px/1.5 "Segoe UI", Arial, sans-serif; text-align: left; pointer-events: none; }
+                                  box-shadow: 0 5px 22px #163c3022; font: 15px/1.5 "Segoe UI", Arial, sans-serif; text-align: left; pointer-events: none; }
     .prep-flow strong { display: block; color: #176c55; margin-bottom: 4px; }
     .prep-flow [role="tooltip"] img { display: block; width: 100%; height: auto; margin-top: 10px; }
+    /* Multi-Stage CNN Flowchart */
+    #cnn-cascade { margin: 22px 0; color: #203331; }
+    #cnn-cascade .cc-scroll { overflow-x: auto; }
+    #cnn-cascade .cc-board { position: relative; width: 100%; min-width: 740px; height: 900px; }
+    #cnn-cascade svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #cnn-cascade button { position: absolute; left: 50%; transform: translate(-50%, -50%); width: 32%; height: 56px; padding: 0 5px; color: #203331; background: white; border: 1.6px solid #176c55;
+                          border-radius: 6px; font: 600 16px/1.35 "Segoe UI", Arial, sans-serif; cursor: pointer; }
+    #cnn-cascade button.cc-label { height: 44px; background: transparent; border-color: transparent; font-weight: 400; }
+    #cnn-cascade button.cc-side { width: 19%; height: 62px; }
+    #cnn-cascade button:is(:hover, :focus-visible, .cc-on) { background: #def1ea; border-color: #176c55; box-shadow: 0 0 0 1px #176c55; }
+    #cnn-cascade [role="tooltip"] { position: fixed; z-index: 1000; width: min(400px, 90vw); padding: 14px 16px; background: white; border: 1px solid #97ada5; border-radius: 8px;
+                                    box-shadow: 0 5px 22px #163c3022; color: #203331; font: 15px/1.5 "Segoe UI", Arial, sans-serif; text-align: left; pointer-events: none; }
+    
+    #cnn-cascade [hidden] { display: none; }
+    #cnn-cascade strong { display: block; color: #176c55; margin-bottom: 4px; }
+    #cnn-cascade [role="tooltip"] img { display: block; width: 100%; height: auto; margin-top: 10px; }
+    @media (max-width: 800px) { #cnn-cascade button { font-size: 15px; } }
   </style>
   
 </head>
@@ -207,9 +224,9 @@
 
       <h2>Conceptual Framework</h2>
       
-      
       <!-- Image Preprocessing -->
       <h3>Image Preprocessing</h3>
+      
         <p>
           To estimate the displacements of all six markers using the same CNN pipeline, the raw images were preprocessed in four steps. First, six subsets 
           were cropped from each deformed image using the predefined marker positions in the unloaded reference image as fixed crop centers. Each subset was then 
@@ -326,12 +343,11 @@
         </script>
 
 
-
-
       
 
       <!-- Displacement Estimation -->
       <h3>Displacement Estimation</h3>
+      
         <p>
           According to the technical specifications, the displacement of each marker ranges from −50 to +50 pixels along 
           both axes, with a required resolution of 0.1 pixels. Formulating two-dimensional displacement estimation as a 
@@ -344,6 +360,198 @@
           and <strong>Multi-Stage CNN Architecture</strong>. Both strategies aim to reduce the complexity of the classification 
           task and make more efficient use of the limited training data.
         </p>
+
+        <p class="hint">Hover over a label to see more details.</p>
+
+        <!-- Multi-Stage CNN Flowchart -->
+        <div id="cnn-cascade">
+          <div class="cc-scroll">
+            <div class="cc-board">
+              <!-- Connecting arrows -->
+              <svg viewBox="0 0 1000 900" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <marker id="cc-arrow" markerWidth="15"  markerHeight="14" refX="14" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+                    <path d="M0 0 L14 7 L0 14 Z" fill="#176c55"/>
+                  </marker>
+                </defs>
+                <g fill="none" stroke="#176c55" stroke-width="2" stroke-linejoin="round">
+                  <!-- Input branches -->
+                  <path d="M195 290 H340" marker-end="url(#cc-arrow)"/>
+                  <path d="M265 290 V44 H340" marker-end="url(#cc-arrow)"/>
+                  <path d="M265 290 V618 H340" marker-end="url(#cc-arrow)"/>
+                  <!-- F-CNN -->
+                  <path d="M500 72 V98" marker-end="url(#cc-arrow)"/>
+                  <path d="M500 154 V186" marker-end="url(#cc-arrow)"/>
+                  <path d="M500 230 V262" marker-end="url(#cc-arrow)"/>
+                  <!-- S-CNN -->
+                  <path d="M500 318 V344" marker-end="url(#cc-arrow)"/>
+                  <path d="M500 400 V426" marker-end="url(#cc-arrow)"/>
+                  <path d="M500 482 V514" marker-end="url(#cc-arrow)"/>
+                  <path d="M500 558 V590" marker-end="url(#cc-arrow)"/>
+                  <!-- T-CNN -->
+                  <path d="M500 646 V672" marker-end="url(#cc-arrow)"/>
+                  <path d="M500 728 V754" marker-end="url(#cc-arrow)"/>
+                  <path d="M500 810 V842" marker-end="url(#cc-arrow)"/>
+                  <!-- Output branches -->
+                  <path d="M660 208 H735 V864 H660"/>
+                  <path d="M660 536 H805" marker-end="url(#cc-arrow)"/>
+                </g>
+                <!-- Junction points -->
+                <circle cx="265" cy="290" r="4.5" fill="#176c55"/>
+                <circle cx="735" cy="536" r="4.5" fill="#176c55"/>
+              </svg>
+              <!-- Input -->
+              <button type="button" class="cc-label cc-side" style="top: 290px; left: 10%;" aria-describedby="cc-input"> Preprocessed<br>Subset Pair </button>
+              <span role="tooltip" id="cc-input" hidden>
+                <strong>Preprocessed Subset Pair</strong>
+                Each input consists of a reference subset captured under
+                unloaded conditions and a corresponding deformed subset
+                captured under load. Both subsets are preprocessed and
+                combined into a two-channel input.
+              </span>
+              <!-- Step 1: Subset Rotation -->
+              <button type="button" style="top: 44px;" aria-describedby="cc-1"> Subset Rotation </button>
+              <span role="tooltip" id="cc-1" hidden>
+                <strong>Subset Rotation</strong>
+                Both subsets are rotated by 0°, 90°, 180°, and 270°
+                to transform displacement estimation in four directions
+                into a positive x-direction classification task.
+              </span>
+              <!-- Step 2: F-CNN -->
+              <button type="button" style="top: 126px;" aria-describedby="cc-2"> F-CNN </button>
+              <span role="tooltip" id="cc-2" hidden>
+                <strong>First Convolutional Neural Network</strong>
+                The F-CNN estimates the tens digit of the displacement
+                using five classes (0–4), corresponding to a resolution
+                of 10 pixels.
+              </span>
+              <!-- Tens Digit -->
+              <button type="button" class="cc-label" style="top: 208px;" aria-describedby="cc-3"> Displacement (Tens Digit) </button>
+              <span role="tooltip" id="cc-3" hidden>
+                <strong>Displacement (Tens Digit)</strong>
+                For example, a displacement of 23.4 pixels is classified
+                as class 2, corresponding to an estimated displacement
+                of 20 pixels.
+              </span>
+              <!-- Step 3: Subset Translation -->
+              <button type="button" style="top: 290px;" aria-describedby="cc-4"> Subset Translation </button>
+              <span role="tooltip" id="cc-4" hidden>
+                <strong>Subset Translation</strong>
+                The deformed subset is translated in the opposite
+                direction of the estimated displacement to compensate
+                for the tens digit. For a displacement of 23.4 pixels,
+                the residual displacement is 3.4 pixels.
+              </span>
+              <!-- Step 4: Subset Rotation -->
+              <button type="button" style="top: 372px;"  aria-describedby="cc-5"> Subset Rotation </button>
+              <span role="tooltip" id="cc-5" hidden>
+                <strong>Subset Rotation</strong>
+                The compensated subset and its corresponding reference
+                subset are rotated to estimate the residual displacement
+                components in all four directions.
+              </span>
+              <!-- Step 5: S-CNN -->
+              <button type="button" style="top: 454px;" aria-describedby="cc-6"> S-CNN </button>
+              <span role="tooltip" id="cc-6" hidden>
+                <strong>Second Convolutional Neural Network</strong>
+                The S-CNN estimates the units digit of the remaining
+                displacement using ten classes (0–9), corresponding
+                to a resolution of 1 pixel.
+              </span>
+              <!-- Units Digit -->
+              <button type="button" class="cc-label" style="top: 536px;" aria-describedby="cc-7"> Displacement (Units Digit) </button>
+              <span role="tooltip" id="cc-7" hidden>
+                <strong>Displacement (Units Digit)</strong>
+                A residual displacement of 3.4 pixels is classified
+                as class 3, corresponding to an additional displacement
+                of 3 pixels.
+              </span>
+              <!-- Step 6: Subset Translation -->
+              <button type="button" style="top: 618px;" aria-describedby="cc-8"> Subset Translation </button>
+              <span role="tooltip" id="cc-8" hidden>
+                <strong>Subset Translation</strong>
+                The integer-pixel displacement estimated by the F-CNN
+                and S-CNN is compensated for by translating the original
+                deformed subset in the opposite direction. A residual
+                displacement of 0.4 pixels remains.
+              </span>
+              <!-- Step 7: Subset Rotation -->
+              <button type="button" style="top: 700px;" aria-describedby="cc-9"> Subset Rotation </button>
+              <span role="tooltip" id="cc-9" hidden>
+                <strong>Subset Rotation</strong>
+                The compensated subset and its reference subset are
+                rotated again to enable subpixel displacement estimation
+                in all four directions.
+              </span>
+              <!-- Step 8: T-CNN -->
+              <button type="button" style="top: 782px;" aria-describedby="cc-10"> T-CNN </button>
+              <span role="tooltip" id="cc-10" hidden>
+                <strong>Third Convolutional Neural Network</strong>
+                The T-CNN estimates the tenths digit of the displacement
+                using ten classes (0–9), corresponding to a resolution
+                of 0.1 pixels.
+              </span>
+              <!-- Tenths Digit -->
+              <button type="button" class="cc-label" style="top: 864px;" aria-describedby="cc-11"> Displacement (Tenths Digit) </button>
+              <span role="tooltip" id="cc-11" hidden>
+                <strong>Displacement (Tenths Digit)</strong>
+                A residual displacement of 0.4 pixels is classified
+                as class 4, corresponding to a subpixel displacement
+                of 0.4 pixels.
+              </span>
+              <!-- Output -->
+              <button type="button" class="cc-label cc-side" style="top: 536px; left: 90%;" aria-describedby="cc-output"> Estimated<br>Displacement
+              </button>
+              <span role="tooltip" id="cc-output" hidden>
+                <strong>Estimated Displacement</strong>
+                The displacement components estimated by all three CNNs
+                are combined to reconstruct the final two-dimensional
+                displacement vector.
+                <br><br>
+                For example: 20 + 3 + 0.4 = 23.4 pixels.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Stage CNN Tooltip -->  
+        <script>
+          (() => {
+            const root = document.getElementById('cnn-cascade');
+            const scroller = root.querySelector('.cc-scroll');
+            let active;
+            function hide() {
+              if (!active) return;
+              active.nextElementSibling.hidden = true;
+              active.classList.remove('cc-on');
+              active = null;
+            }
+            function show(button) {
+              hide();
+              active = button;
+              button.classList.add('cc-on');
+              const tooltip = button.nextElementSibling;
+              const rect = button.getBoundingClientRect();
+              tooltip.hidden = false;
+              /* Horizontal positioning */
+              const x = rect.left + (rect.width - tooltip.offsetWidth) / 2;
+              tooltip.style.left = Math.max( 8, Math.min( x, window.innerWidth - tooltip.offsetWidth - 8 ) ) + 'px';
+              /* Vertical positioning */
+              tooltip.style.top = ( rect.bottom + 16 + tooltip.offsetHeight <= window.innerHeight ? rect.bottom + 8 : Math.max(8, rect.top - tooltip.offsetHeight - 8) ) + 'px'; 
+            }
+            root.querySelectorAll('button').forEach(button => {
+              for (const event of ['mouseenter', 'focus', 'click']) { button.addEventListener(event, () => show(button)); }
+              for (const event of ['mouseleave', 'blur']) { button.addEventListener(event, () => { if (active === button) hide(); }); }
+            });
+            document.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
+            document.addEventListener('pointerdown', event => { if (!root.contains(event.target)) hide(); });
+            window.addEventListener('scroll', hide, true);
+            window.addEventListener('resize', hide);
+            scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
+          })();
+        </script>
+
+
       
         <!-- Rotation-Based Directional Decomposition -->
         <div class="subtopic">
@@ -368,7 +576,8 @@
             </figcaption>
           </figure>
         </div>
-  
+
+      
         <!-- Multi-Stage CNN Architecture -->
         <div class="subtopic">
           <h4>Multi-Stage CNN Architecture</h4>
