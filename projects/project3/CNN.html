@@ -232,7 +232,7 @@
               <span role="tooltip" id="prep-1">
                 <strong>Subset Extraction</strong>
                 Six subsets are cropped from each image using the predefined marker positions under unloaded conditions as fixed crop centers.
-                <img src="Sensor-Subsets.svg" alt="Sensor Pattern" style="width: 80%; margin: 10px auto 0;">
+                <img src="Sensor-Subsets.svg" alt="Subsets" style="width: 80%; margin: 10px auto 0;">
               </span>
             </li>
             <!-- Step 2 -->
@@ -240,9 +240,7 @@
               <button type="button" aria-describedby="prep-2"> Grayscale<br>Conversion </button>
               <span role="tooltip" id="prep-2">
                 <strong>Grayscale Conversion</strong>
-                RGB subsets are converted to grayscale images,
-                reducing the input dimensionality while preserving
-                the spatial intensity distribution.
+                RGB subsets are converted to grayscale images, reducing the input dimensionality while preserving the spatial intensity distribution.
               </span>
             </li>
             <!-- Step 3 -->
@@ -250,9 +248,9 @@
               <button type="button" aria-describedby="prep-3"> Intensity<br>Rescaling </button>
               <span role="tooltip" id="prep-3">
                 <strong>Intensity Rescaling</strong>
-                Pixel intensities are independently rescaled for
-                each subset to compensate for brightness differences
-                between the direct and reflected optical paths.
+                Pixel intensities are independently rescaled for each subset to compensate for brightness differences between the direct and 
+                reflected optical paths. The figure below shows Subset 6 before and after intensity rescaling.
+                <img src="Intensity Rescaling.png" alt="Intensity Rescaling" style="width: 80%; margin: 10px auto 0;">
               </span>
             </li>
             <!-- Step 4 -->
@@ -260,19 +258,17 @@
               <button type="button" aria-describedby="prep-4"> Normalization </button>
               <span role="tooltip" id="prep-4">
                 <strong>Normalization</strong>
-                The rescaled pixel values are divided by 255
-                to normalize the input data to the range [0, 1].
+                The rescaled pixel values are divided by 255 to normalize the input data to the range [0, 1].
               </span>
             </li>
             <!-- Output -->
             <li>
-              <button type="button" class="io-label" aria-describedby="prep-output"> Six Preprocessed<br>Subset Pairs
+              <button type="button" class="io-label" aria-describedby="prep-output"> Preprocessed<br>Subset Pairs
               </button>
               <span role="tooltip" id="prep-output">
-                <strong>Six Preprocessed Subset Pairs</strong>
-                Each reference subset and its corresponding
-                deformed subset are combined into a two-channel
-                input for the CNN.
+                <strong> Preprocessed Subset Pairs </strong>
+                Each reference subset and its corresponding deformed subset are combined into a two-channel input for the CNN.
+                <img src="subset pair.png" alt="Subset Pair" style="width: 80%; margin: 10px auto 0;">
               </span>
             </li>
   
