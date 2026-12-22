@@ -29,7 +29,11 @@
       .media-grid { grid-template-columns: 1fr; }
       .hero { padding-top: 28px; }
     }
-
+    /* Subheadings with bullet points */
+    .subtopic { position: relative; padding-left: 26px; margin: 20px 0; }
+    .subtopic h4 { font-size: 17px; font-weight: 600; line-height: 1.65; margin: 0 0 8px; }
+    .subtopic h4::before { content: ""; position: absolute; left: 3px; top: 9px; width: 10px; height: 10px; background: #203331; border-radius: 50%; }
+    .subtopic p { margin: 8px 0; }
     /* Image preprocessing flowchart */
     .hint { text-align: center; font-size: 15px; color: #51655f; margin: 24px auto; }
     .prep-track { overflow-x: auto; padding: 5px 0 12px; }
@@ -197,13 +201,14 @@
 
 
   
-  <!-- Ego-motion Estimation -->
+  <!-- Conceptual Framework -->
   <section class="tinted">
     <div class="container">
 
       <h2>Conceptual Framework</h2>
       
       
+      <!-- Image Preprocessing -->
       <h3>Image Preprocessing</h3>
         <p>
           To estimate the displacements of all six markers using a single CNN pipeline, the raw images were preprocessed in four steps. First, six subsets were 
@@ -324,14 +329,46 @@
 
 
       
-      <h3></h3>
+
+      <!-- Displacement Estimation -->
+      <h3>Displacement Estimation</h3>
+        <p>
+         
+        </p>
       
-       
-
-      <h3>Results and Error Analysis</h3>
-      
-
-
+        <!-- Rotation-Based Directional Decomposition -->
+        <div class="subtopic">
+          <h4>Rotation-Based Directional Decomposition</h4>
+          <p>
+            To reduce the complexity of the learning task and the
+            amount of required training data, the CNN was trained
+            exclusively to estimate displacements in the positive
+            x-direction.
+          </p>
+          <p>
+            By rotating both the reference and deformed subsets
+            by 0°, 90°, 180°, and 270°, displacement components
+            in all four directions can be estimated using the
+            same CNN.
+          </p>
+        </div>
+  
+        <!-- Multi-Stage CNN Architecture -->
+        <div class="subtopic">
+          <h4>Multi-Stage CNN Architecture</h4>
+          <p>
+            A coarse-to-fine CNN architecture was developed to
+            decompose displacement estimation into three successive
+            classification tasks, corresponding to tens of pixels,
+            individual pixels, and tenths of a pixel.
+          </p>
+          <p>
+            After each of the first two stages, the estimated
+            displacement is compensated for by shifting the
+            deformed subset in the opposite direction, allowing
+            the subsequent CNN to estimate the residual displacement.
+          </p>
+        </div>
   
       
     </div>
@@ -348,7 +385,7 @@
   <section>
     <div class="container">
 
-      <h2>Stitching</h2>
+      <h2>Hyperparameter Tuning</h2>
 
       <p>
 
@@ -369,7 +406,7 @@
   <section class="tinted">
     <div class="container">
 
-      <h2>Road Detection</h2>
+      <h2>Experimental Results and Discussion</h2>
 
       <p> 
       </p>
@@ -380,24 +417,6 @@
 
 
 
-
-
-
-
-
-    
- <!-- Feature Comparison and Georeferencing Correction -->
-  <section>
-    <div class="container">
-
-      <h2>Feature Comparison and Georeferencing Correction</h2>
-
-      <p>
-       
-      </p>
-      
-    </div>
-  </section>
 
 </body>
 </html>
