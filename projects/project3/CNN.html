@@ -723,8 +723,169 @@
           </li>
         </ul>
 
+        <!-- Hyperparameter Tuning Strategy -->
+        <h3>Hyperparameter Tuning Strategy</h3>
 
-
+        <p>
+          A One-Factor-at-a-Time (OFAT) parameter study was conducted to systematically investigate the influence of six hyperparameters
+          on classification accuracy, overall displacement estimation accuracy, and computational efficiency. In each experiment,
+          one hyperparameter was varied while the remaining parameters were kept constant.
+        </p>
+        <ul>
+          <li>
+            <strong>Subset Size:</strong>
+            The influence of input image dimensions on displacement estimation accuracy and computational complexity was investigated.
+          </li>
+          <li>
+            <strong>Number of Basic Units:</strong> 
+            A Basic Unit was defined as a sequence of one or more convolutional layers followed by a max pooling layer. The number of Basic Units
+            was varied to investigate the influence of network depth.
+          </li>
+          <li>
+            <strong>Convolutional Layers per Basic Unit:</strong>
+            The number of convolutional layers within each Basic Unit was varied to investigate the feature extraction capability of the CNN.
+          </li>
+          <li>
+            <strong>Number of Fully Connected Layers:</strong>
+            The influence of the depth of the classification stage on classification performance was investigated.
+          </li>        
+          <li>
+            <strong>Number of Convolutional Filters:</strong>
+            The number of feature channels was varied to investigate the relationship between feature representation capacity and
+            computational complexity.
+          </li
+          <li>
+            <strong>Convolutional Kernel Size:</strong>
+            The spatial dimensions of the convolutional kernels were varied to investigate the influence of the local receptive field on
+            the extraction of displacement-related features.
+          </li>
+        </ul>
+        <p>
+            An additional experiment was conducted to investigate whether individually optimizing the subset size for each CNN would improve
+            the overall displacement estimation accuracy. For this purpose, the subset size yielding the highest classification accuracy for
+            each individual CNN was selected. Interestingly, combining these individually optimized subset sizes resulted in a slightly higher
+            overall displacement error than using a common subset size across all three CNNs. This observation suggests that the combination 
+            of individually optimal hyperparameters does not necessarily yield better overall performance than a common hyperparameter 
+            configuration in a cascaded CNN architecture.
+        </p>
+        
+        <table class="cnn-table">
+          <thead>
+            <tr>
+              <th>Subset Size Configuration</th>
+              <th>Overall Displacement Error</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Identical Subset Size for All Three CNNs</td>
+              <td><strong>4.712%</strong></td>
+            </tr>
+            <tr>
+              <td>Individually Optimized Subset Sizes</td>
+              <td>4.819%</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <p>
+          Interestingly, the individually optimized configuration resulted
+          in a slightly higher overall displacement estimation error.
+          This observation indicates that
+          <strong>optimizing each individual CNN independently does not
+          necessarily lead to optimal performance of the complete
+          cascaded system.</strong>
+          Therefore, the overall displacement estimation accuracy was
+          considered alongside the classification accuracy of each
+          individual CNN during hyperparameter selection.
+        </p>
+        
+        
+        <!-- Selected CNN Architecture -->
+        <h3>Selected CNN Architecture</h3>
+        
+        <p>
+          Following systematic hyperparameter tuning, a common network
+          architecture and hyperparameter configuration were selected
+          for all three CNNs, taking into account the aforementioned
+          evaluation metrics, including classification accuracy, overall
+          displacement estimation accuracy, and computational efficiency.
+          The resulting network architecture is illustrated in the figure
+          and summarized in the table below.
+        </p>
+        
+        <figure style="text-align: center; margin: 30px auto;">
+          <img src="CNN-Architecture.svg"
+               alt="Selected CNN architecture for displacement estimation"
+               loading="lazy"
+               style="display: block;
+                      margin: 0 auto;
+                      width: 100%;
+                      max-width: 900px;
+                      height: auto;">
+          <figcaption>
+            Selected network architecture for the F-CNN, S-CNN, and T-CNN.
+          </figcaption>
+        </figure>
+        
+        <table class="cnn-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Configuration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Input</td>
+              <td>Reference Image + Deformed Image</td>
+            </tr>
+            <tr>
+              <td>Input Channels</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td>Basic Units</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <td>Convolutional Layers per Basic Unit</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td>Total Convolutional Layers</td>
+              <td>6</td>
+            </tr>
+            <tr>
+              <td>Filters in Basic Unit 1</td>
+              <td>16</td>
+            </tr>
+            <tr>
+              <td>Filters in Basic Unit 2</td>
+              <td>32</td>
+            </tr>
+            <tr>
+              <td>Filters in Basic Unit 3</td>
+              <td>64</td>
+            </tr>
+            <tr>
+              <td>Pooling</td>
+              <td>Max Pooling</td>
+            </tr>
+            <tr>
+              <td>Fully Connected Layers</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <td>Output Activation</td>
+              <td>Softmax</td>
+            </tr>
+            <tr>
+              <td>Output Classes</td>
+              <td>5 (F-CNN), 10 (S-CNN), 10 (T-CNN)</td>
+            </tr>
+          </tbody>
+        </table>
 
 
       
