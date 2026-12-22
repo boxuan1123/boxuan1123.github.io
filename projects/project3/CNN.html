@@ -211,8 +211,8 @@
       <!-- Image Preprocessing -->
       <h3>Image Preprocessing</h3>
         <p>
-          To estimate the displacements of all six markers using a single CNN pipeline, the raw images were preprocessed in four steps. First, six subsets were 
-          cropped from each deformed image using the predefined marker positions in the unloaded reference image as fixed crop centers. Each subset was then 
+          To estimate the displacements of all six markers using the same CNN pipeline, the raw images were preprocessed in four steps. First, six subsets 
+          were cropped from each deformed image using the predefined marker positions in the unloaded reference image as fixed crop centers. Each subset was then 
           converted to grayscale. Since the reflected optical path produced darker images, the pixel intensities of each subset were rescaled independently to 
           bring both optical paths into a comparable brightness range. Finally, the pixel values were normalized to the range [0, 1].
         </p>
@@ -349,17 +349,24 @@
         <div class="subtopic">
           <h4>Rotation-Based Directional Decomposition</h4>
           <p>
-            To reduce the complexity of the learning task and the
-            amount of required training data, the CNN was trained
-            exclusively to estimate displacements in the positive
-            x-direction.
+            To reduce the complexity of the learning task and the amount of required training data, the CNN was trained exclusively 
+            to estimate displacements in the positive x-direction of the image coordinate system. By rotating both the reference and 
+            deformed subsets by 0°, 90°, 180°, and 270°, displacement components in all four directions could be estimated using the 
+            same CNN. This approach reformulated the two-dimensional classification problem as a one-dimensional task. Furthermore, 
+            assigning a label of zero to negative x-direction displacements reduced the number of required classes by approximately half.
           </p>
-          <p>
-            By rotating both the reference and deformed subsets
-            by 0°, 90°, 180°, and 270°, displacement components
-            in all four directions can be estimated using the
-            same CNN.
-          </p>
+          <figure style="text-align: center; margin: 30px auto;">
+            <img src="Directional-Decomposition.svg"
+                 alt="Directional Decomposition"
+                 style="display: block;
+                        margin: 0 auto;
+                        width: 65%;
+                        max-width: 800px;
+                        height: auto;">
+            <figcaption>
+              Directional Decomposition.
+            </figcaption>
+          </figure>
         </div>
   
         <!-- Multi-Stage CNN Architecture -->
