@@ -186,18 +186,32 @@
   <section class="tinted">
     <div class="container">
 
-      <h2>Ego-motion Estimation</h2>
-
-      <h3>Conceptual Flowchart</h3>
+      <h2>Conceptual Framework</h2>
       
-<p class="hint">Hover over a label to see more details.</p>
+      
+      <h3>Image Preprocessing</h3>
+        <p>
+          To estimate the displacements of all six markers using a single CNN pipeline, 
+          the raw images were preprocessed in four steps. First, six subsets were 
+          cropped from each deformed image using the predefined marker positions in 
+          the unloaded reference image as fixed crop centers. Each subset was then 
+          converted to grayscale. Since the reflected optical path produced darker images, 
+          the pixel intensities of each subset were rescaled independently to bring both 
+          optical paths into a comparable brightness range. Finally, the pixel values were 
+          normalized to the range [0, 1].
+        </p>
 
+        <p class="hint">Hover over a label to see more details.</p>
+
+      
+
+      <h3></h3>
+      
+       
 
       <h3>Results and Error Analysis</h3>
       
-      <p>
 
-      </p>
 
   
       
