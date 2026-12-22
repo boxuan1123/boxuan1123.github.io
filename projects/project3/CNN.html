@@ -419,100 +419,78 @@
               <button type="button" style="top: 44px;" aria-describedby="cc-1"> Subset Rotation </button>
               <span role="tooltip" id="cc-1" hidden>
                 <strong>Subset Rotation</strong>
-                Both subsets are rotated by 0°, 90°, 180°, and 270°
-                to transform displacement estimation in four directions
-                into a positive x-direction classification task.
+                Both subsets are rotated by 0°, 90°, 180°, and 270° to transform displacement estimation in four directions into a positive x-direction classification task.
               </span>
               <!-- Step 2: F-CNN -->
               <button type="button" style="top: 126px;" aria-describedby="cc-2"> F-CNN </button>
               <span role="tooltip" id="cc-2" hidden>
                 <strong>First Convolutional Neural Network</strong>
-                The F-CNN estimates the tens digit of the displacement
-                using five classes (0–4), corresponding to a resolution
-                of 10 pixels.
+                The F-CNN estimates the tens digit of the displacement using five classes (0–4), corresponding to a resolution of 10 pixels.
               </span>
               <!-- Tens Digit -->
               <button type="button" class="cc-label" style="top: 208px;" aria-describedby="cc-3"> Displacement (Tens Digit) </button>
               <span role="tooltip" id="cc-3" hidden>
                 <strong>Displacement (Tens Digit)</strong>
-                For example, a displacement of 23.4 pixels is classified
-                as class 2, corresponding to an estimated displacement
-                of 20 pixels.
+                For example, a displacement of 23.4 pixels is classified as class 2, corresponding to an estimated displacement of 20 pixels.
               </span>
               <!-- Step 3: Subset Translation -->
               <button type="button" style="top: 290px;" aria-describedby="cc-4"> Subset Translation </button>
               <span role="tooltip" id="cc-4" hidden>
                 <strong>Subset Translation</strong>
-                The deformed subset is translated in the opposite
-                direction of the estimated displacement to compensate
-                for the tens digit. For a displacement of 23.4 pixels,
+                The deformed subset is translated in the opposite direction of the estimated displacement to compensate for the tens digit. For a displacement of 23.4 pixels,
                 the residual displacement is 3.4 pixels.
+                <img src="S-CNN-Subset-Pair.svg" alt="S-CNN Subset Pair" style="width: 80%; margin: 10px auto 0;">
               </span>
               <!-- Step 4: Subset Rotation -->
               <button type="button" style="top: 372px;"  aria-describedby="cc-5"> Subset Rotation </button>
               <span role="tooltip" id="cc-5" hidden>
                 <strong>Subset Rotation</strong>
-                The compensated subset and its corresponding reference
-                subset are rotated to estimate the residual displacement
-                components in all four directions.
+                The compensated subset and its corresponding reference subset are rotated to estimate the residual displacement components in all four directions.
               </span>
               <!-- Step 5: S-CNN -->
               <button type="button" style="top: 454px;" aria-describedby="cc-6"> S-CNN </button>
               <span role="tooltip" id="cc-6" hidden>
                 <strong>Second Convolutional Neural Network</strong>
-                The S-CNN estimates the units digit of the remaining
-                displacement using ten classes (0–9), corresponding
-                to a resolution of 1 pixel.
+                The S-CNN estimates the units digit of the remaining displacement using ten classes (0–9), corresponding to a resolution of 1 pixel.
               </span>
               <!-- Units Digit -->
               <button type="button" class="cc-label" style="top: 536px;" aria-describedby="cc-7"> Displacement (Units Digit) </button>
               <span role="tooltip" id="cc-7" hidden>
                 <strong>Displacement (Units Digit)</strong>
-                A residual displacement of 3.4 pixels is classified
-                as class 3, corresponding to an additional displacement
-                of 3 pixels.
+                A residual displacement of 3.4 pixels is classified as class 3, corresponding to an additional displacement of 3 pixels.
               </span>
               <!-- Step 6: Subset Translation -->
               <button type="button" style="top: 618px;" aria-describedby="cc-8"> Subset Translation </button>
               <span role="tooltip" id="cc-8" hidden>
                 <strong>Subset Translation</strong>
-                The integer-pixel displacement estimated by the F-CNN
-                and S-CNN is compensated for by translating the original
-                deformed subset in the opposite direction. A residual
-                displacement of 0.4 pixels remains.
+                The integer-pixel displacement estimated by the F-CNN and S-CNN is compensated for by translating the original
+                deformed subset in the opposite direction. A residual displacement of 0.4 pixels remains.
+                <img src="T-CNN-Subset-Pair.svg" alt="T-CNN Subset Pair" style="width: 80%; margin: 10px auto 0;">
               </span>
               <!-- Step 7: Subset Rotation -->
               <button type="button" style="top: 700px;" aria-describedby="cc-9"> Subset Rotation </button>
               <span role="tooltip" id="cc-9" hidden>
                 <strong>Subset Rotation</strong>
-                The compensated subset and its reference subset are
-                rotated again to enable subpixel displacement estimation
-                in all four directions.
+                The compensated subset and its reference subset are rotated again to enable subpixel displacement estimation in all four directions.
               </span>
               <!-- Step 8: T-CNN -->
               <button type="button" style="top: 782px;" aria-describedby="cc-10"> T-CNN </button>
               <span role="tooltip" id="cc-10" hidden>
                 <strong>Third Convolutional Neural Network</strong>
-                The T-CNN estimates the tenths digit of the displacement
-                using ten classes (0–9), corresponding to a resolution
-                of 0.1 pixels.
+                The T-CNN estimates the tenths digit of the displacement using ten classes (0–9), corresponding to a resolution of 0.1 pixels.
               </span>
               <!-- Tenths Digit -->
               <button type="button" class="cc-label" style="top: 864px;" aria-describedby="cc-11"> Displacement (Tenths Digit) </button>
               <span role="tooltip" id="cc-11" hidden>
                 <strong>Displacement (Tenths Digit)</strong>
-                A residual displacement of 0.4 pixels is classified
-                as class 4, corresponding to a subpixel displacement
-                of 0.4 pixels.
+                A residual displacement of 0.4 pixels is classified as class 4, corresponding to a subpixel displacement of 0.4 pixels.
               </span>
               <!-- Output -->
               <button type="button" class="cc-label cc-side" style="top: 536px; left: 90%;" aria-describedby="cc-output"> Estimated<br>Displacement
               </button>
               <span role="tooltip" id="cc-output" hidden>
                 <strong>Estimated Displacement</strong>
-                The displacement components estimated by all three CNNs
-                are combined to reconstruct the final two-dimensional
-                displacement vector.
+                The displacement components estimated by all three CNNs are combined to reconstruct the final two-dimensional displacement vector.
                 <br><br>
                 For example: 20 + 3 + 0.4 = 23.4 pixels.
               </span>
