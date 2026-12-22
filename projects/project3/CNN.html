@@ -60,11 +60,18 @@
     #cnn-cascade button:is(:hover, :focus-visible, .cc-on) { background: #def1ea; border-color: #176c55; box-shadow: 0 0 0 1px #176c55; }
     #cnn-cascade [role="tooltip"] { position: fixed; z-index: 1000; width: min(400px, 90vw); padding: 14px 16px; background: white; border: 1px solid #97ada5; border-radius: 8px;
                                     box-shadow: 0 5px 22px #163c3022; color: #203331; font: 15px/1.5 "Segoe UI", Arial, sans-serif; text-align: left; pointer-events: none; }
-    
     #cnn-cascade [hidden] { display: none; }
     #cnn-cascade strong { display: block; color: #176c55; margin-bottom: 4px; }
     #cnn-cascade [role="tooltip"] img { display: block; width: 100%; height: auto; margin-top: 10px; }
     @media (max-width: 800px) { #cnn-cascade button { font-size: 15px; } }
+    /* CNN comparison table */
+    .table-container { width: 100%; margin: 24px auto; overflow-x: auto; }
+    .cnn-table { width: 100%; min-width: 600px; border-collapse: collapse; table-layout: fixed; font-size: 16px; text-align: center; background: #fff; color: #203331; }
+    .cnn-table th,
+    .cnn-table td { padding: 12px 16px; border: 1px solid #c5d9d2; vertical-align: middle; }
+    .cnn-table thead th { background: #176c55; color: #fff; font-weight: 600; }
+    .cnn-table tbody th { background: #e2efea; font-weight: 600; text-align: left; }
+    .cnn-table tbody tr:hover td { background: #f0f7f4; }
   </style>
   
 </head>
@@ -582,19 +589,66 @@
         <div class="subtopic">
           <h4>Multi-Stage CNN Architecture</h4>
           <p>
-            A coarse-to-fine CNN architecture was developed to
-            decompose displacement estimation into three successive
-            classification tasks, corresponding to tens of pixels,
-            individual pixels, and tenths of a pixel.
-
-            After each of the first two stages, the estimated
-            displacement is compensated for by shifting the
-            deformed subset in the opposite direction, allowing
-            the subsequent CNN to estimate the residual displacement.
+            A coarse-to-fine CNN architecture was developed to decompose displacement estimation into three successive classification tasks, 
+            each responsible for a specific digit of the displacement value, as summarized in the table below.
+            After each of the first two stages, the estimated displacement is compensated for by shifting the deformed subset in the opposite 
+            direction, allowing the subsequent CNN to estimate the residual displacement.
           </p>
+    
+          <!-- Multi-Stage CNN Comparison -->
+          <div class="table-container">
+            <table class="cnn-table">
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>F-CNN</th>
+                  <th>S-CNN</th>
+                  <th>T-CNN</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Network</th>
+                  <td>First CNN</td>
+                  <td>Second CNN</td>
+                  <td>Third CNN</td>
+                </tr>
+                <tr>
+                  <th>Target Digit</th>
+                  <td>Tens digit</td>
+                  <td>Units digit</td>
+                  <td>Tenths digit</td>
+                </tr>
+                <tr>
+                  <th>Resolution</th>
+                  <td>10 pixels</td>
+                  <td>1 pixel</td>
+                  <td>0.1 pixel</td>
+                </tr>
+                <tr>
+                  <th>Number of Classes</th>
+                  <td>5</td>
+                  <td>10</td>
+                  <td>10</td>
+                </tr>
+                <tr>
+                  <th>Function</th>
+                  <td>Coarse estimation</td>
+                  <td>Fine estimation</td>
+                  <td>Subpixel estimation</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
         </div>
-  
-      
+        
+        <p>
+          By combining these two strategies, the original classification problem with approximately 1,000,000 
+          possible classes was reduced to three hierarchical classification tasks comprising a total of 25 classes (5 + 10 + 10), 
+          making CNN training feasible with the limited experimental dataset.
+        </p>
+        
     </div>
   </section>
 
