@@ -219,12 +219,11 @@
           <ol class="prep-flow">
             <!-- Input -->
             <li>
-              <button type="button" class="io-label" aria-describedby="prep-input"> Raw Image<br>Pair </button>
+              <button type="button" class="io-label" aria-describedby="prep-input"> Raw Image </button>
               <span role="tooltip" id="prep-input">
-                <strong>Raw Image Pair</strong>
-                A reference image captured under unloaded conditions
-                and a deformed image captured under external loads
-                serve as the input pair.
+                <strong>Raw Image</strong>
+                The raw image pair consists of a reference pattern image captured under unloaded conditions and a deformed pattern image captured under load.
+                <img src="Sensor-Pattern.svg" alt="Sensor Pattern" style="width: 80%; margin: 10px auto 0;">
               </span>
             </li>
             <!-- Step 1 -->
@@ -232,9 +231,8 @@
               <button type="button" aria-describedby="prep-1"> Subset<br>Extraction </button>
               <span role="tooltip" id="prep-1">
                 <strong>Subset Extraction</strong>
-                Six subsets are extracted from both images using
-                the predefined marker positions in the unloaded
-                reference image as fixed crop centers.
+                Six subsets are cropped from each image using the predefined marker positions under unloaded conditions as fixed crop centers.
+                <img src="Sensor-Subsets.svg" alt="Sensor Pattern" style="width: 80%; margin: 10px auto 0;">
               </span>
             </li>
             <!-- Step 2 -->
