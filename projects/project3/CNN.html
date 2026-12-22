@@ -333,7 +333,16 @@
       <!-- Displacement Estimation -->
       <h3>Displacement Estimation</h3>
         <p>
-         
+          According to the technical specifications, the displacement of each marker ranges from −50 to +50 pixels along 
+          both axes, with a required resolution of 0.1 pixels. Formulating two-dimensional displacement estimation as a 
+          single CNN-based classification task would therefore result in approximately 1,000,000 possible classes.
+        </p>
+        <p>
+          However, as discussed in the Problem Statement, the primary challenge was the extremely limited dataset, consisting 
+          of only 52 deformed pattern images captured under different loading conditions. To address these constraints, a dedicated 
+          computational architecture was designed around two key strategies: <strong>Rotation-Based Directional Decomposition</strong> 
+          and <strong>Multi-Stage CNN Architecture</strong>. Both strategies aim to reduce the complexity of the classification 
+          task and make more efficient use of the limited training data.
         </p>
       
         <!-- Rotation-Based Directional Decomposition -->
