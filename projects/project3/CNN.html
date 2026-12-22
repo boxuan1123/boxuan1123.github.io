@@ -699,7 +699,29 @@
           </tbody>
         </table>
               
-
+        <h3>Evaluation Metrics</h3>
+        <p>
+          The performance of the proposed multi-stage CNN pipeline was evaluated using three metrics, covering the classification
+          accuracy of each individual CNN, the overall displacement estimation accuracy, and computational efficiency.
+        </p>
+        <ul>
+          <li>
+            <strong>Classification Accuracy:</strong>
+            The percentage of correctly classified displacement labels was calculated individually for the F-CNN, S-CNN, and T-CNN
+            to assess the classification performance of each stage.
+          </li>
+        
+          <li>
+            <strong>Mean Absolute Percentage Error (MAPE):</strong>
+            The relative deviation between the final displacement estimates obtained from the complete CNN pipeline and the corresponding
+            DIC-derived reference displacements was evaluated to assess the overall displacement estimation accuracy.
+          </li>
+          <li>
+            <strong>Computational Efficiency:</strong>
+            The average processing time per image was measured to evaluate the computational efficiency of the complete pipeline, including
+            displacement estimation for all six markers.
+          </li>
+        </ul>
 
 
 
