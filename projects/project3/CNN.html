@@ -29,6 +29,21 @@
       .media-grid { grid-template-columns: 1fr; }
       .hero { padding-top: 28px; }
     }
+
+    /* Image preprocessing flowchart */
+    .hint { text-align: center; font-size: 15px; color: #51655f; margin: 24px auto; }
+    .prep-track { overflow-x: auto; padding: 5px 0 12px; }
+    .prep-flow { display: grid; grid-template-columns: 110fr 157fr 157fr 157fr 157fr 214fr; list-style: none; padding: 0; margin: 0; min-width: 920px; }
+    .prep-flow li { display: flex; align-items: center; padding: 2px; }
+    .prep-flow li + li::before { content: ""; flex: 1; background: #176c55; height: 13px; clip-path: polygon( 0 43%, 60% 43%, 60% 0, 100% 50%, 60% 100%, 60% 57%, 0 57% ); }
+    .prep-flow button { font: 600 15px/1.35 "Segoe UI", Arial, sans-serif; color: #203331; width: 128px; height: 58px; background: white; border: 1.6px solid #176c55; border-radius: 6px; cursor: pointer; padding: 0; }
+    .prep-flow button.io-label { background: transparent; border-color: transparent; width: 105px; font-weight: 400; }
+    .prep-flow li:last-child button { width: 158px;}
+    .prep-flow button:is(:hover, :focus-visible, .active) { background: #def1ea; border-color: #176c55; box-shadow: 0 0 0 1px #176c55; }
+    .prep-flow [role="tooltip"] { display: none; position: fixed; z-index: 1000; width: min(400px, 90vw); padding: 14px 16px; background: white; border: 1px solid #97ada5; border-radius: 8px;
+      box-shadow: 0 5px 22px #163c3022; font: 15px/1.5 "Segoe UI", Arial, sans-serif; text-align: left; pointer-events: none; }
+    .prep-flow strong { display: block; color: #176c55; margin-bottom: 4px; }
+    .prep-flow [role="tooltip"] img { display: block; width: 100%; height: auto; margin-top: 10px; }
   </style>
   
 </head>
@@ -203,8 +218,122 @@
 
         <p class="hint">Hover over a label to see more details.</p>
 
-      
+        <!-- Image Preprocessing Flowchart -->
+        <div class="prep-track">
+          <ol class="prep-flow">
+            <!-- Input -->
+            <li>
+              <button type="button" class="io-label" aria-describedby="prep-input"> Raw Image<br>Pair </button>
+              <span role="tooltip" id="prep-input">
+                <strong>Raw Image Pair</strong>
+                A reference image captured under unloaded conditions
+                and a deformed image captured under external loads
+                serve as the input pair.
+              </span>
+            </li>
+            <!-- Step 1 -->
+            <li>
+              <button type="button" aria-describedby="prep-1"> Subset<br>Extraction </button>
+              <span role="tooltip" id="prep-1">
+                <strong>Subset Extraction</strong>
+                Six subsets are extracted from both images using
+                the predefined marker positions in the unloaded
+                reference image as fixed crop centers.
+              </span>
+            </li>
+            <!-- Step 2 -->
+            <li>
+              <button type="button" aria-describedby="prep-2"> Grayscale<br>Conversion </button>
+              <span role="tooltip" id="prep-2">
+                <strong>Grayscale Conversion</strong>
+                RGB subsets are converted to grayscale images,
+                reducing the input dimensionality while preserving
+                the spatial intensity distribution.
+              </span>
+            </li>
+            <!-- Step 3 -->
+            <li>
+              <button type="button" aria-describedby="prep-3"> Intensity<br>Rescaling </button>
+              <span role="tooltip" id="prep-3">
+                <strong>Intensity Rescaling</strong>
+                Pixel intensities are independently rescaled for
+                each subset to compensate for brightness differences
+                between the direct and reflected optical paths.
+              </span>
+            </li>
+            <!-- Step 4 -->
+            <li>
+              <button type="button" aria-describedby="prep-4"> Normalization </button>
+              <span role="tooltip" id="prep-4">
+                <strong>Normalization</strong>
+                The rescaled pixel values are divided by 255
+                to normalize the input data to the range [0, 1].
+              </span>
+            </li>
+            <!-- Output -->
+            <li>
+              <button type="button" class="io-label" aria-describedby="prep-output"> Six Preprocessed<br>Subset Pairs
+              </button>
+              <span role="tooltip" id="prep-output">
+                <strong>Six Preprocessed Subset Pairs</strong>
+                Each reference subset and its corresponding
+                deformed subset are combined into a two-channel
+                input for the CNN.
+              </span>
+            </li>
+  
+          </ol>
+        </div>
+        
+       <!-- Image Preprocessing Tooltip -->
+        <script>
+          (() => {
+            const root = document.querySelector('.prep-flow');
+            function hide() {
+                root.querySelectorAll('button.active').forEach(button => {
+                button.classList.remove('active');
+                button.nextElementSibling.style.display = 'none';
+              });
+            }
+            function show(button) {
+              hide();
+              const tooltip = button.nextElementSibling;
+              const rect = button.getBoundingClientRect();
+              button.classList.add('active');
+              tooltip.style.display = 'block';
+              tooltip.style.left = Math.max(
+                8,
+                Math.min( window.innerWidth - tooltip.offsetWidth - 8,  rect.left + (rect.width - tooltip.offsetWidth) / 2
+                )
+              ) + 'px';
+              tooltip.style.top = (
+                rect.bottom + 10 + tooltip.offsetHeight < window.innerHeight
+                  ? rect.bottom + 8
+                  : Math.max(8, rect.top - tooltip.offsetHeight - 8)
+              ) + 'px';
+            }
+            root.querySelectorAll('button').forEach(button => {
+              for (const event of ['mouseenter', 'focus', 'click']) {
+                button.addEventListener(event, () => show(button));
+              }
+              button.addEventListener('mouseleave', hide);
+              button.addEventListener('blur', hide);
+            });
+            document.addEventListener('scroll', hide, true);
+            window.addEventListener('resize', hide);
+            document.addEventListener('keydown', event => {
+              if (event.key === 'Escape') hide();
+            });
+            document.addEventListener('pointerdown', event => {
+              if (!root.contains(event.target)) hide();
+            });
+          })();
+        </script>
 
+
+
+
+      
       <h3></h3>
       
        
