@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="448" viewBox="0 0 880 448">
+<title>Test rig for applying axial, bending and torsional loads</title>
+<rect width="880" height="448" fill="white"/>
+<g fill="#f2f2f2" stroke="black" stroke-width="3" stroke-linejoin="round">
+<rect x="460" y="20" width="22" height="248"/><rect x="455" y="30" width="32" height="227"/><rect x="450" y="40" width="47" height="42"/><rect x="450" y="206" width="47" height="42"/><rect x="147" y="50" width="550" height="22"/><rect x="230" y="132" width="230" height="25"/><rect x="450" y="92" width="47" height="94"/><rect x="155" y="100" width="64" height="88"/><rect x="219" y="98" width="21" height="92"/><rect x="240" y="116" width="31" height="56"/><rect x="340" y="116" width="30" height="56"/><rect x="370" y="98" width="21" height="92"/><rect x="391" y="98" width="11" height="92"/><rect x="518" y="129" width="94" height="30"/><rect x="547" y="124" width="39" height="41"/><rect x="587" y="122" width="25" height="43"/><rect x="612" y="135" width="105" height="18"/><rect x="670" y="122" width="34" height="46"/><rect x="704" y="122" width="13" height="46"/><rect x="134" y="40" width="21" height="363"/><rect x="497" y="40" width="21" height="363"/><rect x="684" y="40" width="21" height="363"/><rect x="72" y="403" width="694" height="21"/>
+<path d="M629 135H670V153H629ZM717 135H754V153H717Z" fill="black"/>
+<circle cx="471" cy="144" r="16" fill="white"/><path d="M471 133L481 139V150L471 156L461 150V139Z" stroke-width="2"/></g>
+<path d="M104 115L181 141M304 143V187M404 235L471 177M566 170V204M693 144L736 99" stroke="#111" stroke-width="1.6"/>
+<g text-anchor="middle" font-family="Georgia,serif" font-size="21">
+<text x="58" y="108">Reference<tspan x="58" dy="24">sensor</tspan></text>
+<text x="304" y="210">Optical<tspan x="304" dy="24">measurement system</tspan></text>
+<text x="403" y="262">Bending<tspan x="403" dy="24">fixture</tspan></text>
+<text x="576" y="226">Torsion<tspan x="576" dy="24">fixture</tspan></text>
+<text x="798" y="72">Tension and<tspan x="798" dy="24">compression</tspan><tspan x="798" dy="24">fixture</tspan></text></g></svg>

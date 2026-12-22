@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 755 431" width="755" height="431">
+<title>Optical layout of the camera-based force/torque sensor</title>
+<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="black" stroke-width="1.5"/></pattern><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 1L5 3L0 5Z" fill="#092654"/></marker></defs>
+<rect width="755" height="431" fill="white"/>
+<path d="M0 62H755V89H0ZM0 331H755V359H0Z" fill="url(#h)" stroke="black"/>
+<path d="M21 62C50 175 -10 237 13 359M735 62C763 175 705 237 727 359" stroke="black" stroke-width="6" fill="none"/>
+<path d="M21 62C50 175 -10 237 13 359M735 62C763 175 705 237 727 359" stroke="white" stroke-width="4" fill="none"/>
+<path fill="#808080" d="M109 119H432L337 174H268V308H109Z"/>
+<path fill="#606060" d="M445 122H642V307H342L437 252H574L625 236V209L575 193H445L520 173V142Z"/>
+<path d="M129 216L252 202H569V245H252L129 249Z" fill="#0baf5b" opacity=".52"/>
+<path d="M129 250H355V137H442V184H405V296H252L129 278Z" fill="#99d34d" opacity=".85"/>
+<path d="M252 194H267C288 194 289 307 267 307H252Z" fill="#00b2ea"/>
+<path d="M337 175L432 121M342 305L437 252" stroke="#00b2ea" stroke-width="3"/>
+<path d="M446 137V184M571 194V252" stroke="black" stroke-width="3" stroke-dasharray="9 3"/>
+<path fill="#ffc400" d="M515 143Q486 143 486 158T515 172ZM622 208Q593 208 593 223T622 237Z"/>
+<path fill="#00aa58" d="M514 135H524V182H514ZM621 200H631V246H621Z"/>
+<rect x="119" y="215" width="12" height="64" fill="#031627"/>
+<g fill="#404040"><rect x="98" y="73" width="22" height="275" rx="9"/><rect x="633" y="74" width="21" height="274" rx="9"/></g>
+<g stroke="#092654" stroke-width="2" marker-end="url(#a)"><path d="M131 34V60"/><path d="M446 34V127"/><path d="M661 157H525"/><path d="M128 380V286"/><path d="M389 383L392 283"/></g>
+<g font-family="Georgia,serif" font-size="24" font-style="italic" text-anchor="middle"><text x="131" y="24">Tube</text><text x="446" y="24">Photomask</text><text x="701" y="165">LED</text><text x="128" y="410">Image sensor</text><text x="389" y="410">Mirror</text></g></svg>
