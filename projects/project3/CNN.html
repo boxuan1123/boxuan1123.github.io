@@ -645,7 +645,7 @@
       
         <h3>Dataset Organization</h3>
         <p> 
-          The original dataset consisted of only 52 deformed pattern images, each containing six subsets. By applying rotation-based directional
+          The original dataset consisted of 52 deformed pattern images, each containing six subsets. By applying rotation-based directional
           decomposition at 0°, 90°, 180°, and 270°, each subset pair generated four directional input samples, resulting in a total of 1,248 samples.
           These samples were randomly divided into three datasets: 750 samples for training, 249 samples for validation during hyperparameter tuning,
           and 249 samples for final performance evaluation.
@@ -769,49 +769,13 @@
             configuration in a cascaded CNN architecture.
         </p>
         
-        <table class="cnn-table">
-          <thead>
-            <tr>
-              <th>Subset Size Configuration</th>
-              <th>Overall Displacement Error</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Identical Subset Size for All Three CNNs</td>
-              <td><strong>4.712%</strong></td>
-            </tr>
-            <tr>
-              <td>Individually Optimized Subset Sizes</td>
-              <td>4.819%</td>
-            </tr>
-          </tbody>
-        </table>
-        
-        <p>
-          Interestingly, the individually optimized configuration resulted
-          in a slightly higher overall displacement estimation error.
-          This observation indicates that
-          <strong>optimizing each individual CNN independently does not
-          necessarily lead to optimal performance of the complete
-          cascaded system.</strong>
-          Therefore, the overall displacement estimation accuracy was
-          considered alongside the classification accuracy of each
-          individual CNN during hyperparameter selection.
-        </p>
-        
-        
         <!-- Selected CNN Architecture -->
         <h3>Selected CNN Architecture</h3>
         
         <p>
-          Following systematic hyperparameter tuning, a common network
-          architecture and hyperparameter configuration were selected
-          for all three CNNs, taking into account the aforementioned
-          evaluation metrics, including classification accuracy, overall
-          displacement estimation accuracy, and computational efficiency.
-          The resulting network architecture is illustrated in the figure
-          and summarized in the table below.
+          Following systematic hyperparameter tuning, a common network architecture and hyperparameter configuration were selected
+          for all three CNNs, taking into account the aforementioned evaluation metrics.
+          The resulting network architecture is illustrated in the figure and summarized in the table below.
         </p>
         
         <figure style="text-align: center; margin: 30px auto;">
