@@ -900,5 +900,81 @@
 
 
 
+
+
+
+
+
+
+<!-- Limitations and Future Work -->
+<section class="tinted">
+  <div class="container">
+
+    <h2>Limitations and Future Work</h2>
+
+    <p>
+      Following the completion of the Advanced Design Project,
+      I continued working on this topic as a student research
+      assistant, primarily focusing on code optimization and
+      further hyperparameter tuning of the CNN-based displacement
+      estimation pipeline.
+    </p>
+
+    <p>
+      Despite the promising results, several limitations remained
+      and provided opportunities for further investigation.
+    </p>
+
+    <ul>
+      <li>
+        <strong>Hyperparameter Interactions:</strong>
+        The One-Factor-at-a-Time (OFAT) approach provided insights
+        into the influence of individual hyperparameters. However,
+        potential dependencies and interactions between hyperparameters
+        were not systematically investigated. For example, the
+        optimal number of convolutional layers may depend on the
+        number of filters and the size of the convolutional kernels.
+        Future work could explore joint hyperparameter optimization
+        using Random Search, Bayesian Optimization, or factorial
+        experimental designs.
+      </li>
+
+      <li>
+        <strong>Limited Training Data and Generalization:</strong>
+        Although rotation-based directional decomposition increased
+        the number of available input samples, the diversity of the
+        original experimental data remained limited. Training and
+        validating the proposed architecture on a substantially
+        larger and more diverse dataset would have been of particular
+        interest. However, this investigation could not be completed
+        within the scope of the project. Future studies could also
+        incorporate grouped cross-validation and an independent
+        test set to provide a more reliable assessment of model
+        generalization.
+      </li>
+
+      <li>
+        <strong>Computational Efficiency:</strong>
+        With a processing time of 1.3134 seconds per image,
+        the proposed pipeline remained unsuitable for many
+        real-time force and torque measurement applications.
+        Further improvements could be achieved through batched
+        inference, GPU acceleration, model pruning, quantization,
+        and the investigation of lightweight CNN architectures.
+      </li>
+    </ul>
+
+  </div>
+</section>
+
+
+
+
+
+
+
+
+  
+
 </body>
 </html>
