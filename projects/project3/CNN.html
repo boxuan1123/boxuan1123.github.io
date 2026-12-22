@@ -641,39 +641,73 @@
   <section>
     <div class="container">
 
-      <h2>Hyperparameter Tuning</h2>
+      <h2>Hyperparameter Tuning and Experimental Evaluation</h2>
+      
+        <h3>Dataset Organization</h3>
+        <p> 
+          The original dataset consisted of only 52 deformed pattern images, each containing six subsets. By applying rotation-based directional
+          decomposition at 0°, 90°, 180°, and 270°, each subset pair generated four directional input samples, resulting in a total of 1,248 samples.
+          These samples were randomly divided into three datasets: 750 samples for training, 249 samples for validation during hyperparameter tuning,
+          and 249 samples for final performance evaluation.
+        </p>
 
-      <p>
-        The original dataset consisted of only 52 deformed pattern images, each containing six subsets. By applying rotation-based directional
-        decomposition at 0°, 90°, 180°, and 270°, each subset pair generated four directional input samples, resulting in a total of 1,248 samples.
-        These samples were randomly divided into three datasets: 750 samples for training, 249 samples for validation during hyperparameter tuning,
-        and 249 samples for final performance evaluation.
-      </p>
-  
+        <h3>Fixed Training Parameters</h3>
+        <p>
+          The following parameters were kept constant throughout the hyperparameter tuning experiments to ensure consistent training 
+          conditions and facilitate comparisons between different network configurations.
+        </p>
+        <table class="cnn-table">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Setting</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Activation Function</td>
+              <td>ReLU</td>
+            </tr>
+            <tr>
+              <td>Kernel Initializer</td>
+              <td>He Uniform</td>
+            </tr>
+            <tr>
+              <td>Convolution Padding</td>
+              <td>Same</td>
+            </tr>
+            <tr>
+              <td>Pooling</td>
+              <td>Max Pooling</td>
+            </tr>
+            <tr>
+              <td>Output Activation</td>
+              <td>Softmax</td>
+            </tr>
+            <tr>
+              <td>Learning Rate</td>
+              <td>0.001</td>
+            </tr>
+            <tr>
+              <td>Momentum</td>
+              <td>0.9</td>
+            </tr>
+            <tr>
+              <td>Loss Function</td>
+              <td>Categorical Cross-Entropy</td>
+            </tr>
+          </tbody>
+        </table>
+              
+
+
+
+
+
+
       
     </div>
   </section>
-
-
-
-
-
-
-  
-
-  <!-- Experimental Results and Discussion -->
-  <section class="tinted">
-    <div class="container">
-
-      <h2>Experimental Results and Discussion</h2>
-
-      <p> 
-      </p>
-      
- 
-    </div>
-  </section>
-
 
 
 
