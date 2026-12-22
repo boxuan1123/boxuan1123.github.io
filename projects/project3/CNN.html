@@ -39,6 +39,12 @@
 
 
 
+
+
+  
+
+
+
   
 <body>
 
@@ -48,9 +54,6 @@
       Neural Network-Based Image Analysis and Load Classification for Camera-Based Force-Torque Sensors
     </h1>
   </header>
-
-
-  
   
   <!-- Cover Image -->
   <div class="container">
@@ -62,7 +65,12 @@
   </div>
 
 
-  
+
+
+
+
+
+
   
   <!-- Abstract -->
   <section class="tinted">
@@ -92,212 +100,67 @@
 
 
 
-  <!-- Problem Statement -->
-  <section id="ces-flow" aria-labelledby="ces-heading">
-    <h2 id="ces-heading">Conceptual Framework</h2>
-    <p class="hint">Hover over a label to see more details.</p>
-    <div class="canvas">
-    <svg viewBox="0 0 1100 472" xmlns="http://www.w3.org/2000/svg" aria-label="Radar SLAM with georeferencing">
-      <defs>
-        <marker id="ces-arrow" markerWidth="7" markerHeight="7" refX="6.8" refY="3.5" orient="auto-start-reverse">
-          <path d="M0 0L7 3.5L0 7Z" fill="#176957"/>
-        </marker>
-      </defs>
-      <!-- Coordinate systems -->
-      <g class="zones">
-        <path d="M182 10H868V143H1075V448H880V226H182Z" fill="#eff6f3" stroke="#8baaa0" stroke-width="1.5" stroke-dasharray="6 5"/>
-        <path d="M169 10H10V460H1090V10H888V135H486V235H169Z" fill="none" stroke="#b4855b" stroke-width="1.5" stroke-dasharray="6 5"/>
-        <text x="24" y="34" fill="#86582e">World coordinates</text>
-        <text x="24" y="56" fill="#86582e">Lat./Lon. or UTM</text>
-        <text x="202" y="35" fill="#176957">Image coordinates</text>
-      </g>
-      <!-- Connections -->
-      <g fill="none" stroke="#176957" stroke-width="2.1" stroke-linejoin="round">
-        <path d="M125 152H230" marker-end="url(#ces-arrow)"/>
-        <path d="M191 152V85H765V148" marker-end="url(#ces-arrow)"/>
-        <path d="M430 182H515" marker-end="url(#ces-arrow)"/>
-        <path d="M115 212H230" marker-end="url(#ces-arrow)"/>
-        <path d="M637 182H698" marker-end="url(#ces-arrow)"/>
-        <path d="M832 182H911" marker-end="url(#ces-arrow)"/>
-        <path d="M576 162V107H904" marker-end="url(#ces-arrow)"/>
-        <path d="M978 52V87" marker-end="url(#ces-arrow)" marker-start="url(#ces-arrow)"/>
-        <path d="M978 202V357" marker-end="url(#ces-arrow)"/>
-        <path d="M898 391H839" marker-end="url(#ces-arrow)"/>
-        <path d="M80 361H160" marker-end="url(#ces-arrow)"/>
-        <path d="M110 421H160" marker-end="url(#ces-arrow)"/>
-        <path d="M336 391H381" marker-end="url(#ces-arrow)"/>
-        <path d="M470 364V333" marker-end="url(#ces-arrow)"/>
-        <path d="M753 364V333" marker-end="url(#ces-arrow)"/>
-        <path d="M576 265V202" marker-end="url(#ces-arrow)"/>
-        <circle cx="191" cy="152" r="3" fill="#176957"/>
-      </g>
-      <g class="step" data-detail="tiles" tabindex="0" role="button" aria-label="Radar tiles" aria-describedby="ces-tiles" transform="translate(90 152)">
-        <desc id="ces-tiles">Successive radar images provide the input for both motion estimation and map stitching.</desc>
-        <rect x="-63" y="-20" width="95" height="40" rx="6"/>
-        <text x="-55" y="0">Radar tiles</text>
-      </g>
-      <g class="step process" data-detail="motion" tabindex="0" role="button" aria-label="Ego-motion Estimation" aria-describedby="ces-motion" transform="translate(330 182)">
-        <desc id="ces-motion">Changes between consecutive radar tiles are used to estimate how the vehicle moves relative to its surroundings.</desc>
-        <rect x="-100" y="-34" width="200" height="68" rx="6"/>
-        <text y="0">Ego-motion Estimation</text>
-      </g>
-      <g class="step" data-detail="dynamics" tabindex="0" role="button" aria-label="IMU data" aria-describedby="ces-dynamics" transform="translate(119 212)">
-        <desc id="ces-dynamics">Inertial Measurement Unit (IMU)-based vehicle motion measurements complement the ego-motion estimated from radar images.</desc>
-        <rect x="-92" y="-20" width="85" height="40" rx="6"/>
-        <text x="-84" y="0">IMU data</text>
-      </g>
-      <g class="step" data-detail="ego" tabindex="0" role="button" aria-label="Ego-motion" aria-describedby="ces-ego-desc" transform="translate(576 182)">
-        <desc id="ces-ego-desc">The estimated change in vehicle pose is used to align radar tiles and update the vehicle location.</desc>
-        <rect x="-61" y="-20" width="122" height="40" rx="6"/>
-        <text y="0">Ego-motion</text>
-      </g>
-      <g class="step process" data-detail="stitch" tabindex="0" role="button" aria-label="Stitching" aria-describedby="ces-stitch" transform="translate(765 182)">
-        <desc id="ces-stitch">Radar tiles are spatially aligned using the estimated ego-motion and subsequently fused using Dempster–Shafer Theory (DST).</desc>
-        <rect x="-67" y="-34" width="134" height="68" rx="6"/>
-        <text y="0">Stitching</text>
-      </g>
-      <g class="step" data-detail="map" tabindex="0" role="button" aria-label="Radar map" aria-describedby="ces-map" transform="translate(978 182)">
-        <desc id="ces-map">The stitched occupancy grid map provides a wider view of the road than a single radar tile.</desc>
-        <rect x="-67" y="-20" width="134" height="40" rx="6"/>
-        <text y="0">Radar map</text>
-      </g>
-      <g class="step" data-detail="location" tabindex="0" role="button" aria-label="Localization" aria-describedby="ces-location" transform="translate(978 107)">
-        <desc id="ces-location">The vehicle position is updated from the estimated motion and compared with the DGPS reference.</desc>
-        <rect x="-74" y="-20" width="148" height="40" rx="6"/>
-        <text y="0">Localization</text>
-      </g>
-      <g class="step" data-detail="dgps" tabindex="0" role="button" aria-label="DGPS" aria-describedby="ces-dgps" transform="translate(978 32)">
-        <desc id="ces-dgps">As the ground truth, differential GPS (DGPS) provides a reference trajectory for evaluating localization accuracy.</desc>
-        <rect x="-52" y="-20" width="104" height="40" rx="6"/>
-        <text y="0">DGPS</text>
-      </g>
-      <g class="step process" data-detail="detect" tabindex="0" role="button" aria-label="Road Detection" aria-describedby="ces-detect" transform="translate(978 391)">
-        <desc id="ces-detect"> The road centerline was selected as a geometric feature to represent road orientation and curvature
-                               for potential alignment with the HD map. A skeleton-based approach was explored to extract
-                               the centerline from the free-space regions of the stitched radar map. The magenta line illustrates
-                               the estimated road centerline in a closed-loop driving scenario.
-        </desc>
-        <rect x="-80" y="-34" width="160" height="68" rx="6"/>
-        <text y="0">Road Detection</text>
-      </g>
-      <g class="step" data-detail="observed" tabindex="0" role="button" aria-label="Road features from radar" aria-describedby="ces-observed" transform="translate(753 391)">
-        <desc id="ces-observed"> The white line illustrates the estimated road centerline derived from the stitched radar map,
-                                 representing the observed road geometry for potential alignment with the HD map.
-        </desc>
-        <rect x="-86" y="-27" width="172" height="54" rx="6"/>
-        <text y="-11">Road features</text>
-        <text y="11">from radar</text>
-      </g>
-      <g class="step" data-detail="gps" tabindex="0" role="button" aria-label="GPS" aria-describedby="ces-gps" transform="translate(71 361)">
-        <desc id="ces-gps">The GPS position identifies the relevant area of the HD map.</desc>
-        <rect x="-44" y="-20" width="50" height="40" rx="6"/>
-        <text x="-36" y="0">GPS</text>
-      </g>
-      <g class="step" data-detail="hd" tabindex="0" role="button" aria-label="HD map" aria-describedby="ces-hd" transform="translate(71 421)">
-        <desc id="ces-hd">The high-definition map provides georeferenced road geometry.</desc>
-        <rect x="-44" y="-20" width="80" height="40" rx="6"/>
-        <text x="-36" y="0">HD map</text>
-      </g>
-      <g class="step process" data-detail="extract" tabindex="0" role="button" aria-label="Road Feature Extraction" aria-describedby="ces-extract" transform="translate(248 391)">
-        <desc id="ces-extract"> The vehicle's GPS position is used to identify relevant road segments within the HD map.
-                                Georeferenced road reference lines are extracted from the corresponding road links to represent
-                                road geometry, including orientation and curvature, and serve as a reference for potential alignment
-                                with the radar-derived road centerline.
-        </desc>
-        <rect x="-88" y="-34" width="176" height="68" rx="6"/>
-        <text y="-11">Road Feature</text>
-        <text y="11">Extraction</text>
-      </g>
-      <g class="step" data-detail="reference" tabindex="0" role="button" aria-label="Road features from the HD map" aria-describedby="ces-reference" transform="translate(470 391)">
-        <desc id="ces-reference"> The black line illustrates the road reference geometry obtained from the HD map, representing
-                                  the road's geographic position, orientation, and curvature.
-        </desc>
-        <rect x="-89" y="-27" width="178" height="54" rx="6"/>
-        <text y="-11">Road features</text>
-        <text y="11">from the HD map</text>
-      </g>
-      <g class="step process" data-detail="correct" tabindex="0" role="button" aria-label="Feature Comparison and Georeferencing Correction" aria-describedby="ces-correct" transform="translate(610 299)">
-        <desc id="ces-correct">Road features detected in the radar map are compared with the HD map reference. The resulting correction feeds back into the motion estimate.</desc>
-        <rect x="-171" y="-34" width="342" height="68" rx="6"/>
-        <text y="-11">Feature Comparison and</text>
-        <text y="11">Georeferencing Correction</text>
-      </g>
-    </svg>
-    </div>
-    <div class="tip" hidden aria-hidden="true"></div>
-  </section>
-  <script>
-  (() => {
-    const root = document.getElementById('ces-flow');
-    const tip = root.querySelector('.tip');
-    const images = {
-      ego: ['Fig 2.2.2.PNG', 'Ego-motion estimation'],
-      tiles: ['Fig 1.0.1.jpg', 'Radar tiles'],
-      map: ['Fig 5.3.12.png', 'Radar map'],
-      hd: ['HD map.png', 'HD map'],
-      detect: ['Fig 6.10-previous.png', 'Road Detection'],
-      observed: ['Fig 7.0.1.a.png', 'Road features from radar'],
-      reference: ['Fig 7.0.1.b.PNG', 'Road features from the HD map'],
-    };
-    let current;
-    function hide() {
-      current?.classList.remove('active');
-      current = null;
-      tip.hidden = true;
-      tip.replaceChildren();
-    }
-    function position() {
-      if (!current) return;
-      const r = current.getBoundingClientRect();
-      const w = tip.offsetWidth, h = tip.offsetHeight;
-      const x = Math.max(12, Math.min(innerWidth-w-12, r.left+(r.width-w)/2));
-      const y = r.bottom+h+20 < innerHeight ? r.bottom+9 : r.top-h-9;
-      tip.style.left = x+'px';
-      tip.style.top = Math.max(8,y)+'px';
-    }
-    function show(node) {
-      hide();
-      current = node;
-      tip.dataset.detail = node.dataset.detail;
-      node.classList.add('active');
-      const title = document.createElement('strong');
-      title.textContent = node.getAttribute('aria-label');
-      tip.append(title, node.querySelector('desc').textContent);
-      const photo = images[node.dataset.detail];
-      if (photo) {
-        const img = new Image();
-        img.alt = photo[1];
-        img.onload = position;
-        img.onerror = () => { img.remove(); position(); };
-        img.src = photo[0];
-        tip.append(img);
-      }
-      tip.hidden = false;
-      position();
-    }
-    root.querySelectorAll('.step').forEach(node => {
-      node.onpointerenter = e => { if (e.pointerType === 'mouse') show(node); };
-      node.onpointerleave = e => { if (e.pointerType === 'mouse' && current === node) hide(); };
-      node.onfocus = () => { if (node.matches(':focus-visible')) show(node); };
-      node.onblur = () => { if (current === node) hide(); };
-      node.onclick = e => current === node && e.pointerType === 'touch' ? hide() : show(node);
-      node.onkeydown = e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(node); }
-      };
-    });
-    document.addEventListener('pointerdown', e => { if (!root.contains(e.target) || !e.target.closest('.step')) hide(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
-    window.addEventListener('resize', hide);
-    window.addEventListener('scroll', () => { if (current) hide(); }, true);
-  })();
-  </script>
-  <!-- CES FLOWCHART END -->
 
 
 
 
   
 
+  <!-- Problem Statement -->
+  <section id="ces-flow" aria-labelledby="ces-heading">
+    <div class="container">
+      <h2 id="ces-heading">Problem Statement</h2>
+
+      <p>
+        As illustrated in the figures below, the experimental setup consists of a camera-based force/torque sensor 
+        and a mechanical test rig designed to apply axial forces, bending moments, and torsional moments. The optical 
+        measurement system incorporates LEDs, photomasks, mirrors, and an image sensor. External loads cause mechanical 
+        deformation, resulting in displacements of the projected marker patterns. 
+      </p>
+      <div class="media-grid">
+         <figure>
+          <img src="Optical-Sensor-EN.svg"
+               alt="Schematic representation of the camera-based force/torque sensor"
+               loading="lazy">
+          <figcaption>
+            Schematic representation of the camera-based force/torque sensor.
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="Test-Rig-EN.svg"
+               alt="Experimental test rig for applying mechanical loads."
+               loading="lazy">
+          <figcaption>
+            Experimental test rig for applying mechanical loads.
+          </figcaption>
+        </figure>
+      </div>  
+
+      <p>
+        As illustrated in the figure below, six regions of interest (subsets) were selected from the captured image. 
+        Subsets 1–3 originate from the direct optical path and provide information about transverse forces, bending moments, 
+        and torsional moments, while subsets 4–6 originate from the reflected optical path and provide additional information 
+        required to determine axial forces. Each subset provides two displacement components along the horizontal and vertical 
+        axes, resulting in a total of 12 displacement components for subsequent load estimation.
+      </p>
+
+
+
+
+
+      
+    </div>
+  </section>
+  
+
+
+
+
+
+
+
+
+  
   <!-- Ego-motion Estimation -->
   <section class="tinted">
     <div class="container">
@@ -306,7 +169,7 @@
 
       <h3>Conceptual Flowchart</h3>
       
-
+<p class="hint">Hover over a label to see more details.</p>
 
 
       <h3>Results and Error Analysis</h3>
@@ -338,8 +201,7 @@
       </p>
   
       
-      </div> 
-            <div class="media-grid">
+      <div class="media-grid">
         <figure>
           <img src="Fig 5.3.5.jpg"
                alt="DST-based stitching with transformation matrices derived from IMU"
